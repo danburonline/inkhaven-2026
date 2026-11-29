@@ -40,7 +40,7 @@ TERMS = [
             'and is distinguished from classical mind uploading, which treats a copy as survival.'
         ),
         short='The mission: biological and engineered parts carrying one and the same process, with gradual replacement instead of copying.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme'],
     ),
     dict(
         slug='classical-mind-uploading',
@@ -55,7 +55,7 @@ TERMS = [
             'a separate instance reconstructed this way as the survival of the original consciousness.'
         ),
         short='Scan, store and simulate a brain on a computer; the series does not treat the resulting copy as survival.',
-        sources=['1-causa-finalis', '2-hybrid-mind-uploading'],
+        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme'],
     ),
     dict(
         slug='mind-uploading',
@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -173,7 +173,7 @@ TERMS = [
             'means the remaining risk keeps falling fast enough that all the yearly risks add up to a finite total.'
         ),
         short='The goal that no one has to end; halting ageing stops dying but does not solve death.',
-        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence'],
+        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme'],
     ),
     dict(
         slug='functional-brain-isolation',
@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme'],
     ),
     dict(
         slug='deprivation-view',
@@ -553,7 +553,7 @@ TERMS = [
             'are, or about where you end up. That the world-line really goes on through such changes is a hypothesis.'
         ),
         short='The world-line never breaks, and nothing is traded against it, enhancement included; at every step it has to be still you.',
-        sources=['5-transcending-biology'],
+        sources=['5-transcending-biology', '17-synconetics-programme'],
     ),
     dict(
         slug='substrate-independence',
@@ -848,7 +848,7 @@ TERMS = [
         slug='operational-and-axiomatic-requirements',
         name='Operational and axiomatic requirements',
         also=['requirement'],
-        pattern=r'operational and axiomatic|axiomatic requirement',
+        pattern=r'operational and axiomatic|axiomatic requirement|four operational and four axiomatic',
         sameAs=[],
         text=(
             'A requirement is something that has to be true about brains for hybrid mind uploading to have a chance at '
@@ -906,7 +906,7 @@ TERMS = [
             'robs you of it.'
         ),
         short='How the move has to go so that it is still you who arrives; in 10/30, the continuity of the human brain.',
-        sources=['10-continuer-migration', '12-distributed-unification'],
+        sources=['10-continuer-migration', '12-distributed-unification', '17-synconetics-programme'],
     ),
     dict(
         slug='morphological-independence',
@@ -1230,7 +1230,7 @@ TERMS = [
             'it is, "Capital-F Functionalism", the abstraction fallacy.'
         ),
         short='Experience from computation alone; listed in the Ontology under what Synconetics rejects.',
-        sources=['14-methodological-physicalism', '15-non-organicism', '16-scale-separation'],
+        sources=['14-methodological-physicalism', '15-non-organicism', '16-scale-separation', '17-synconetics-programme'],
     ),
     dict(
         slug='abstraction-fallacy',
@@ -1380,11 +1380,108 @@ TERMS = [
         short='Quantum effects matter for consciousness; in 16/30 an open question with thin evidence.',
         sources=['16-scale-separation'],
     ),
+    dict(
+        slug='synconetics',
+        proper='Synconetics',
+        name='Synconetics',
+        also=['Synconetics programme'],
+        pattern=r'Synconetics',
+        sameAs=[],
+        text=(
+            'A programme under the mission of hybrid mind uploading (17/30), not a scientific discipline and not the same '
+            'as the Synconetics Organisation. It sits between the goals "solve death" and "understand consciousness", '
+            'and between the outcomes "substrate independence" and "augmented cognition". It is held together by three '
+            'principles (world-line fidelity, empirical primacy, near-term urgency) and three rejections (copy-based '
+            'survival, computational functionalism, existential gambling). Anybody who accepts those can work on it. '
+            'The Synconetics Organisation is the venture body that does research to progress the programme; the '
+            'programme does not belong to the Organisation.'
+        ),
+        short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
+        sources=['17-synconetics-programme'],
+    ),
+    dict(
+        slug='phenometronics',
+        proper='Phenometronics',
+        name='Phenometronics',
+        also=['Phenometronics programme'],
+        pattern=r'Phenometronics',
+        sameAs=[],
+        text=(
+            'The second programme in the Ontology (17/30), much less clear than Synconetics. It sits between the goals '
+            '"understand consciousness" and "transcending humanity", and between the outcomes "augmented cognition" '
+            'and "collective mind": what comes after solving death, the steering (a substrate we can build is a '
+            'substrate we can steer).'
+        ),
+        short='The programme for what comes after solving death: the steering, on to collective mind.',
+        sources=['17-synconetics-programme'],
+    ),
+    dict(
+        slug='empirical-primacy',
+        name='Empirical primacy',
+        also=[],
+        pattern=r'empirical primacy',
+        sameAs=[],
+        text=(
+            'One of the three Synconetics principles (17/30): the rule from 14/30, now for a whole programme. If '
+            'somebody says that something matters for consciousness, the question is what could be measured, or what '
+            'could be done to a brain, so that it shows up (a report counts). "Primacy" adds an order: if two arguments '
+            'disagree and both sound nice, it should be decided at the bench. What cannot be decided that way remains open.'
+        ),
+        short='If it matters for consciousness, show what could be measured; when arguments disagree, decide at the bench.',
+        sources=['14-methodological-physicalism', '17-synconetics-programme'],
+    ),
+    dict(
+        slug='near-term-urgency',
+        name='Near-term urgency',
+        also=[],
+        pattern=r'near-term urgency',
+        sameAs=[],
+        text=(
+            'One of the three Synconetics principles (17/30): the programme is about the deaths of people who are still '
+            'alive today, so it must work with technology that is somewhat foreseeable now, even if something more elegant '
+            'becomes available in 50 or 100 years. Urgency does not trump first principles: if the two pull in opposing '
+            'directions, world-line fidelity wins, time included.'
+        ),
+        short='Work with technology foreseeable today; urgency never trumps world-line fidelity.',
+        sources=['17-synconetics-programme'],
+    ),
+    dict(
+        slug='copy-based-survival',
+        name='Copy-based survival',
+        also=[],
+        pattern=r'copy-based survival',
+        sameAs=[],
+        text=(
+            'One of the three Synconetics rejections (17/30). A copy is a new someone with a head start, the same way a '
+            'baby is a new world-line (5/30); a backup is a copy too (3/30). The programme will not treat scanning, '
+            'storing and simulating a brain as the survival of the original.'
+        ),
+        short='A copy is a new someone with a head start; a backup is a copy too.',
+        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme'],
+    ),
+    dict(
+        slug='existential-gambling',
+        name='Existential gambling',
+        also=[],
+        pattern=r'existential gambling',
+        sameAs=[],
+        text=(
+            'One of the three Synconetics rejections (17/30), and what the post says holds the other two together. Nobody '
+            'should be forced to gamble their existence on untested metaphysics: a "solution" that only produces a copy, '
+            'or something that merely behaves like them. 3/30 called that worse than no solution at all, because people '
+            'would walk into it believing that they would go on.'
+        ),
+        short='Nobody should have to gamble their existence on a copy, or on something that merely behaves like them.',
+        sources=['3-solving-death', '17-synconetics-programme'],
+    ),
 ]
+
 
 # Things a post may mention that are not glossary terms but have a clear
 # external identity. Used only in JSON-LD 'mentions'.
 MENTIONS = [
     dict(name='Artificial consciousness', pattern=r'artificial consciousness',
          sameAs=['https://en.wikipedia.org/wiki/Artificial_consciousness', 'https://www.wikidata.org/wiki/Q2993663']),
+    dict(name='Imre Lakatos', pattern=r'Lakatos',
+         sameAs=['https://en.wikipedia.org/wiki/Imre_Lakatos', 'https://www.wikidata.org/wiki/Q187204']),
 ]
