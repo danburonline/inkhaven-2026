@@ -49,7 +49,8 @@ THEME_HEAD = '''  <meta name="color-scheme" content="light dark">
   <script>(function(){var r=document.documentElement;window.__inkTheme=function(t){var x=t==='light'||t==='dark',m=document.querySelectorAll('meta[name="theme-color"]'),c=document.querySelector('meta[name="color-scheme"]');if(x){r.setAttribute('data-theme',t);r.style.colorScheme=t}else{r.removeAttribute('data-theme');r.style.removeProperty('color-scheme')}for(var i=0;i<m.length;i++){m[i].content=x?(t==='dark'?'#15130f':'#f6f1e8'):(i===0?'#f6f1e8':'#15130f');if(x)m[i].removeAttribute('media');else m[i].setAttribute('media','(prefers-color-scheme: '+(i===0?'light':'dark')+')')}if(c)c.content=x?t:'light dark'};var t='auto';try{t=localStorage.getItem('theme')||'auto'}catch(e){}window.__inkTheme(t)})()</script>
   <style>%s</style>''' % CSS_INLINE
 VIEW_HEAD = (
-    '  <script>(function(){try{var m=location.search.match(/[?&]view=(grid|list)(?:&|$)/),'
+    '  <script>(function(){document.documentElement.classList.add("js");'
+    'try{var m=location.search.match(/[?&]view=(grid|list)(?:&|$)/),'
     'v=m?m[1]:(localStorage.getItem("home-view")||"");'
     'if(v==="grid")document.documentElement.setAttribute("data-home-view","grid")}'
     'catch(e){}})()</script>'
@@ -1166,7 +1167,7 @@ view_sync = (
     '})();</script>\n'
 )
 block = ('<!-- posts:start -->\n'
-         f'      <div class="list-tools"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><select class="sort" aria-label="Sort meditations"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select>{view_toggle}<span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
+         f'      <div class="list-tools"><div class="filter-wrap"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><div class="sort-wrap"><select class="sort" aria-label="Sort meditations"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select><button type="button" class="sort-btn" aria-label="Sort" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4"/></svg></button></div></div>{view_toggle}<span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
          '      <ul class="post-list">\n' + '\n'.join(items) + '\n      </ul>\n'
          + view_sync +
          '      <p class="no-match" hidden>No meditations match that.</p>\n'
