@@ -773,6 +773,15 @@ body { transition: background-color 0.2s ease, color 0.2s ease; }
   overflow: hidden;
   background: var(--rule);
   margin-top: 0.2rem;
+  box-shadow: 0 0 0 1px rgba(28, 25, 22, 0.1);
+}
+:root[data-theme="dark"] .post-list .thumb {
+  box-shadow: 0 0 0 1px rgba(232, 225, 213, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .post-list .thumb {
+    box-shadow: 0 0 0 1px rgba(232, 225, 213, 0.12);
+  }
 }
 .post-list .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
 .post-list li:hover .thumb img { transform: scale(1.04); }
@@ -820,8 +829,14 @@ body { transition: background-color 0.2s ease, color 0.2s ease; }
   left: 0;
   z-index: 50;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: min(30rem, 100%);
   max-width: 100%;
+  /* 100% is the positioned ancestor (the sticky post-nav). --nm-max is
+     set on open from the pop's viewport top so the cap also holds when
+     the nav has not yet stuck to the top of the screen. */
+  max-height: min(70vh, var(--nm-max, calc(100dvh - 100% - 8px - 3rem)));
   padding: 0.4rem;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -832,11 +847,21 @@ body { transition: background-color 0.2s ease, color 0.2s ease; }
   line-height: 1.35;
   letter-spacing: 0;
   white-space: normal;
+  overflow: hidden;
   overflow-wrap: break-word;
+  overscroll-behavior: contain;
   opacity: 0;
   transform: translateY(-4px);
   pointer-events: none;
   transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.nm-top { flex: none; background: var(--surface); }
+.nm-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .num-wrap.open .num-menu-pop { opacity: 1; transform: none; pointer-events: auto; }
 .num-menu-dim {
@@ -946,6 +971,47 @@ body:has(.num-wrap.open) .post-nav::before {
 }
 .sort:focus { border-color: var(--text); }
 .list-count { flex-basis: 100%; }
+
+.view-toggle {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.view-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 2.4rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.view-btn + .view-btn { border-left: 1px solid var(--rule); }
+.view-btn[aria-pressed="true"] { color: var(--text); background: var(--rule); }
+.view-btn:hover { color: var(--text); }
+.view-btn:focus { outline: none; }
+.view-btn:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+.view-btn svg { display: block; }
+@media (pointer: coarse) {
+  .view-btn { width: 2.75rem; height: 2.75rem; }
+}
+@media (max-width: 40rem) {
+  .filter { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-list .thumb img { transition: none; }
+  .post-list li:hover .thumb img { transform: none; }
+}
 a.copy-all {
   font: inherit;
   color: inherit;
@@ -1427,6 +1493,155 @@ main:has(.post-list) { overflow-x: visible; }
   .post-list li::before,
   .post-list a.title::after { border-radius: 0; }
 }
+
+
+/* Home gallery grid: one clipped rounded card. The 3:2 thumb is
+   unobscured (no fade). A title bar below it holds the N/30 kicker
+   and a 2-line title. List view is unchanged (html has no data-home-view). */
+html[data-home-view="grid"] .post-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 0.75rem;
+}
+@media (min-width: 36rem) {
+  html[data-home-view="grid"] .post-list { grid-template-columns: 1fr 1fr 1fr; }
+}
+html[data-home-view="grid"] .post-list li {
+  --grid-bar: var(--surface);
+  --grid-title-size: 0.85rem;
+  --grid-title-lh: 1.22;
+  --grid-day: 0.65rem;
+  --grid-day-lh: 1.2;
+  --grid-day-gap: 0.14rem;
+  --grid-caption-h: calc(var(--grid-day) * var(--grid-day-lh) + var(--grid-day-gap) + var(--grid-title-size) * var(--grid-title-lh) * 2);
+  --grid-pad-x: 0.65rem;
+  --grid-pad-y: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: visible;
+  background-color: var(--grid-bar);
+  box-shadow: 0 0 0 1px rgba(28, 25, 22, 0.1);
+}
+html[data-home-view="grid"][data-theme="dark"] .post-list li {
+  box-shadow: 0 0 0 1px rgba(232, 225, 213, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-home-view="grid"]:not([data-theme="light"]) .post-list li {
+    box-shadow: 0 0 0 1px rgba(232, 225, 213, 0.12);
+  }
+}
+html[data-home-view="grid"] .post-list li:last-child { border: 0; }
+html[data-home-view="grid"] .post-list li[hidden] { display: none !important; }
+html[data-home-view="grid"] .post-list li::before {
+  display: block;
+  inset: -0.5rem;
+  z-index: -1;
+  border-radius: calc(var(--radius) + 0.5rem);
+  background: var(--surface);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+html[data-home-view="grid"] .post-list li:hover::before,
+html[data-home-view="grid"] .post-list li:has(a.title:focus-visible)::before {
+  opacity: 1;
+}
+html[data-home-view="grid"] .post-list a.title::after {
+  inset: 0;
+  border-radius: var(--radius);
+  z-index: 3;
+}
+@media (max-width: 40rem) {
+  html[data-home-view="grid"] .post-list li { margin: 0; padding: 0; }
+  html[data-home-view="grid"] .post-list a.title::after { border-radius: var(--radius); }
+}
+html[data-home-view="grid"] .post-list .thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0 0 -1px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: none;
+  background: var(--grid-bar);
+  flex: none;
+  overflow: hidden;
+}
+html[data-home-view="grid"] .post-list .thumb img {
+  border-radius: 0;
+}
+html[data-home-view="grid"] .post-list .thumb::after { content: none; }
+html[data-home-view="grid"] .post-list .meta { display: none; }
+html[data-home-view="grid"] .post-list .post-info {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 100%;
+  margin: 0;
+  padding: var(--grid-pad-y) var(--grid-pad-x);
+  min-height: calc(var(--grid-caption-h) + var(--grid-pad-y) * 2);
+  background-color: var(--grid-bar);
+  color: var(--text);
+  box-sizing: border-box;
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+}
+html[data-home-view="grid"] .post-list .title-h {
+  position: static;
+  font-size: inherit;
+  line-height: var(--grid-title-lh);
+  margin: 0;
+}
+html[data-home-view="grid"] .post-list a.title {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  font-size: var(--grid-title-size);
+  font-weight: 600;
+  line-height: var(--grid-title-lh);
+  text-shadow: none;
+}
+html[data-home-view="grid"] .post-list a.title:hover,
+html[data-home-view="grid"] .post-list li:hover a.title {
+  text-decoration: none;
+  color: var(--link-hover);
+}
+html[data-home-view="grid"] .post-list .day {
+  display: block;
+  font-size: var(--grid-day);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 var(--grid-day-gap);
+  line-height: var(--grid-day-lh);
+  white-space: nowrap;
+}
+html[data-home-view="grid"] .post-list .title-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: var(--grid-title-lh);
+  min-height: calc(var(--grid-title-size) * var(--grid-title-lh) * 2);
+}
+html[data-home-view="grid"] .post-list a.title:focus { outline: none; }
+html[data-home-view="grid"] .post-list a.title:focus-visible::after {
+  outline: 2px solid var(--muted);
+  outline-offset: -2px;
+}
+html[data-home-view="grid"] .post-list li:hover .thumb img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-home-view="grid"] .post-list li:hover .thumb img { transform: none; }
+  html[data-home-view="grid"] .post-list li::before { transition: none; }
+}
+
 
 /* A meditation published in parts: the text fades out over its last lines and
    a quiet note says the rest follows (tools/meta.json "continued"). */

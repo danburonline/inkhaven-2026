@@ -48,6 +48,12 @@ CSS_INLINE = min_css(open(os.path.join(ROOT, 'styles.css'), encoding='utf-8').re
 THEME_HEAD = '''  <meta name="color-scheme" content="light dark">
   <script>(function(){var r=document.documentElement;window.__inkTheme=function(t){var x=t==='light'||t==='dark',m=document.querySelectorAll('meta[name="theme-color"]'),c=document.querySelector('meta[name="color-scheme"]');if(x){r.setAttribute('data-theme',t);r.style.colorScheme=t}else{r.removeAttribute('data-theme');r.style.removeProperty('color-scheme')}for(var i=0;i<m.length;i++){m[i].content=x?(t==='dark'?'#15130f':'#f6f1e8'):(i===0?'#f6f1e8':'#15130f');if(x)m[i].removeAttribute('media');else m[i].setAttribute('media','(prefers-color-scheme: '+(i===0?'light':'dark')+')')}if(c)c.content=x?t:'light dark'};var t='auto';try{t=localStorage.getItem('theme')||'auto'}catch(e){}window.__inkTheme(t)})()</script>
   <style>%s</style>''' % CSS_INLINE
+VIEW_HEAD = (
+    '  <script>(function(){try{var m=location.search.match(/[?&]view=(grid|list)(?:&|$)/),'
+    'v=m?m[1]:(localStorage.getItem("home-view")||"");'
+    'if(v==="grid")document.documentElement.setAttribute("data-home-view","grid")}'
+    'catch(e){}})()</script>'
+)
 FEED_LINK = '  <link rel="alternate" type="application/rss+xml" title="%s" href="%s/feed.xml">' % (
     html.escape(SITE_TITLE), SITE_URL)
 # Crimson Pro is close to the site's Iowan/Palatino stack and supports weight axes.
@@ -414,6 +420,14 @@ def compose_glossary_og():
     y += og_fh(title) + gap2
     dr.text((cx(OG_BYLINE, by), y), OG_BYLINE, font=by, fill=OG_MUTED)
     return _og_down(im)
+
+def write_thumb(im, dest, w, h, quality=82):
+    """Center-crop a JPEG thumbnail to exactly w by h."""
+    scale = max(w / im.width, h / im.height)
+    thumb = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left, top = (thumb.width - w) // 2, (thumb.height - h) // 2
+    thumb.crop((left, top, left + w, top + h)).save(dest, quality=quality, optimize=True)
+
 
 def write_og(im, directory):
     """Save a content-hashed og-<hash>.jpg and remove stale share images."""
@@ -935,12 +949,12 @@ for d in sorted(os.listdir(ROOT)):
     src_path = os.path.join(ROOT, d, src_file)
     os.makedirs(os.path.join(ROOT, 'thumbs'), exist_ok=True)
     im = Image.open(src_path).convert('RGB')
-    W, H = 360, 240
-    s = max(W / im.width, H / im.height)
-    thumb = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    l, tp = (thumb.width - W) // 2, (thumb.height - H) // 2
-    thumb.crop((l, tp, l + W, tp + H)).save(
-        os.path.join(ROOT, 'thumbs', d + '.jpg'), quality=82, optimize=True)
+    t360 = os.path.join(ROOT, 'thumbs', d + '.jpg')
+    t720 = os.path.join(ROOT, 'thumbs', d + '-720.jpg')
+    write_thumb(im, t360, 360, 240)
+    write_thumb(im, t720, 720, 480)
+    h360 = hashlib.sha1(open(t360, 'rb').read()).hexdigest()[:8]
+    h720 = hashlib.sha1(open(t720, 'rb').read()).hexdigest()[:8]
     og_name = write_og(compose_post_og(num, short, t.get_text(strip=True)), os.path.join(ROOT, d))
     text = body_text(art)
     words = len(re.findall(r"[\w'’-]+", text))
@@ -994,7 +1008,7 @@ for d in sorted(os.listdir(ROOT)):
     posts.append(dict(preload=preload,
         n=num, slug=d, title=title, short=short, page_title=page_title,
         date=t.get_text(strip=True), iso=t['datetime'], modified=modified, words=words,
-        thumb='/thumbs/%s.jpg?v=%s' % (d, hashlib.sha1(open(os.path.join(ROOT, 'thumbs', d + '.jpg'), 'rb').read()).hexdigest()[:8]), desc=desc, alt=alt, og_alt=og_alt, url=url, og=og_url,
+        thumb='/thumbs/%s.jpg?v=%s' % (d, h360), thumb_srcset='/thumbs/%s.jpg?v=%s 360w, /thumbs/%s-720.jpg?v=%s 720w' % (d, h360, d, h720), desc=desc, alt=alt, og_alt=og_alt, url=url, og=og_url,
         video=video_src, video_poster=video_poster, hero_img=hero_img, vw=video.get('width') if video else None,
         vh=video.get('height') if video else None, topics=topics, mentions=mentions,
         x=xc['href'] if xc else None, html=absolutize(clean.decode_contents().strip()),
@@ -1118,16 +1132,43 @@ for q in posts:
 items = []
 for q in posts:
     items.append(f'''        <li data-n="{q['n']}" data-words="{q['words']}" data-search="{html.escape((q['title'] + ' ' + q['date']).lower())}">
-          <div class="thumb"><img src="{q['thumb']}" width="180" height="120" alt="" loading="lazy"></div>
+          <div class="thumb"><img src="{q['thumb']}" srcset="{q['thumb_srcset']}" sizes="(max-width: 520px) 84px, 108px" width="360" height="240" alt="" loading="lazy" decoding="async"></div>
           <div class="post-info">
-            <h2 class="title-h"><a class="title" href="/{q['slug']}/">{q['n']}/30 {html.escape(q['short'])}</a></h2>
+            <h2 class="title-h"><a class="title" href="/{q['slug']}/" title="{q['n']}/30 {html.escape(q['short'])}"><span class="day">{q['n']}/30</span> <span class="title-text">{html.escape(q['short'])}</span></a></h2>
             <span class="meta"><time datetime="{q['iso']}">{q['date']}</time><span class="dot" aria-hidden="true">&middot;</span>{q['words']:,} words</span>
           </div>
         </li>''')
 total = sum(q['words'] for q in posts)
+view_toggle = (
+    '<div class="view-toggle" role="group" aria-label="View">'
+    '<button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-label="List view">'
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+    '<path d="M3 4h10M3 8h10M3 12h10"/></svg></button>'
+    '<button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="Grid view">'
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'
+    '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="0.6"/>'
+    '<rect x="9" y="2.5" width="4.5" height="4.5" rx="0.6"/>'
+    '<rect x="2.5" y="9" width="4.5" height="4.5" rx="0.6"/>'
+    '<rect x="9" y="9" width="4.5" height="4.5" rx="0.6"/></svg></button>'
+    '</div>'
+)
+view_sync = (
+    '      <script>(function(){'
+    'var grid=document.documentElement.getAttribute("data-home-view")==="grid";'
+    'if(grid){var s="(max-width: 35.99rem) calc(50vw - 1.7rem), 13rem",'
+    'imgs=document.querySelectorAll(".post-list .thumb img");'
+    'for(var i=0;i<imgs.length;i++)imgs[i].sizes=s;}'
+    'var btns=document.querySelectorAll(".view-btn");'
+    'for(var i=0;i<btns.length;i++)'
+    'btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-view")===(grid?"grid":"list")?"true":"false");'
+    '})();</script>\n'
+)
 block = ('<!-- posts:start -->\n'
-         f'      <div class="list-tools"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><select class="sort" aria-label="Sort meditations"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select><span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
+         f'      <div class="list-tools"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><select class="sort" aria-label="Sort meditations"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select>{view_toggle}<span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
          '      <ul class="post-list">\n' + '\n'.join(items) + '\n      </ul>\n'
+         + view_sync +
          '      <p class="no-match" hidden>No meditations match that.</p>\n'
          '      <!-- posts:end -->')
 ip = os.path.join(ROOT, 'index.html')
@@ -1213,6 +1254,7 @@ set_head(ip, common_head(HOME_TITLE, home_desc, SITE_URL + '/') + [
     '  <meta name="twitter:image:alt" content="%s">' % html.escape(SITE_TITLE),
     ld(home_ld),
     THEME_HEAD,
+    VIEW_HEAD,
 ])
 
 for q in posts:
