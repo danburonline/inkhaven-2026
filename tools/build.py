@@ -20,6 +20,20 @@ INKHAVEN_LINK = ('<a class="inkhaven" href="%s" target="_blank" rel="noopener">I
                  % INKHAVEN_URL)
 PT = timezone(timedelta(hours=-8))
 OG_W, OG_H = 1200, 630
+
+def image_obj(url, width=None, height=None, name=None, description=None):
+    """A complete schema.org ImageObject: url plus contentUrl, optional size and alt."""
+    obj = {'@type': 'ImageObject', 'url': url, 'contentUrl': url}
+    if width is not None:
+        obj['width'] = int(width)
+    if height is not None:
+        obj['height'] = int(height)
+    if name:
+        obj['name'] = name
+    if description:
+        obj['description'] = description
+    return obj
+
 OG_SITE = '  <meta property="og:site_name" content="%s">\n' % SITE
 def min_css(css):
     """Small, safe minifier: comments and whitespace only (selectors are left alone)."""
@@ -955,9 +969,12 @@ for d in sorted(os.listdir(ROOT)):
         if img_el.get('width') and img_el.get('height'):
             hero_img.update(width=int(img_el['width']), height=int(img_el['height']))
     elif video and video.get('poster'):
-        hero_img = {'@type': 'ImageObject', 'url': SITE_URL + video['poster'],
-                    'contentUrl': SITE_URL + video['poster'],
-                    'name': 'Video poster for %s/30 %s' % (num, short), 'description': alt}
+        poster_url = SITE_URL + video['poster']
+        hero_img = image_obj(poster_url, name='Video poster for %s/30 %s' % (num, short), description=alt)
+        poster_path = os.path.join(ROOT, video['poster'].lstrip('/'))
+        if os.path.isfile(poster_path):
+            with Image.open(poster_path) as im:
+                hero_img.update(width=im.width, height=im.height)
     video_poster = SITE_URL + video['poster'] if video is not None and video.get('poster') else None
     # full article HTML for the feed and plain text for llms-full.txt
     clean = BeautifulSoup(str(art), 'html.parser').find('article')
@@ -1005,7 +1022,7 @@ for q in posts:
         'inLanguage': 'en-GB',
         'author': {'@id': PERSON_ID},
         'publisher': {'@id': PERSON_ID},
-        'image': [{'@type': 'ImageObject', 'url': q['og'], 'width': OG_W, 'height': OG_H}] + ([q['hero_img']] if q.get('hero_img') else []),
+        'image': [image_obj(q['og'], OG_W, OG_H, q['og_alt'], q['og_alt'])] + ([q['hero_img']] if q.get('hero_img') else []),
         'mainEntityOfPage': {'@id': q['url']},
         'isPartOf': {'@id': BLOG_ID},
         'articleSection': SITE_TITLE,
@@ -1040,7 +1057,7 @@ for q in posts:
         {'@type': 'WebPage', '@id': q['url'], 'url': q['url'], 'name': q['page_title'],
          'description': q['desc'], 'datePublished': q['iso'], 'dateModified': q['modified'],
          'isPartOf': {'@id': WEBSITE_ID}, 'inLanguage': 'en-GB',
-         'primaryImageOfPage': {'@type': 'ImageObject', 'url': q['og'], 'width': OG_W, 'height': OG_H},
+         'primaryImageOfPage': image_obj(q['og'], OG_W, OG_H, q['og_alt'], q['og_alt']),
          'breadcrumb': {'@id': q['url'] + '#breadcrumb'}},
         crumbs,
         {'@type': ['Blog', 'CreativeWorkSeries'], '@id': BLOG_ID, 'name': SITE_TITLE, 'url': SITE_URL + '/'},
@@ -1159,7 +1176,7 @@ home_ld = {
             '@type': ['Blog', 'CreativeWorkSeries'], '@id': BLOG_ID, 'name': SITE_TITLE, 'url': SITE_URL + '/',
             'description': home_desc, 'inLanguage': 'en-GB', 'isPartOf': {'@id': WEBSITE_ID},
             'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID},
-            'image': home_og_url, 'dateModified': last_mod, 'numberOfItems': len(posts),
+            'image': image_obj(home_og_url, OG_W, OG_H, SITE_TITLE, home_desc), 'dateModified': last_mod, 'numberOfItems': len(posts),
             'keywords': ', '.join(topic_name(x) for x in TERMS),
             'about': about_terms,
             'blogPost': [{'@type': 'BlogPosting', '@id': q['url'] + '#post', 'headline': q['title'][:110],
@@ -1169,7 +1186,7 @@ home_ld = {
         {'@type': 'WebPage', '@id': SITE_URL + '/', 'url': SITE_URL + '/', 'name': HOME_TITLE,
          'description': home_desc, 'dateModified': last_mod,
          'isPartOf': {'@id': WEBSITE_ID}, 'about': {'@id': BLOG_ID}, 'inLanguage': 'en-GB',
-         'primaryImageOfPage': {'@type': 'ImageObject', 'url': home_og_url, 'width': OG_W, 'height': OG_H}},
+         'primaryImageOfPage': image_obj(home_og_url, OG_W, OG_H, SITE_TITLE, home_desc)},
         PERSON,
         {'@type': 'DefinedTermSet', '@id': TERMSET_ID, 'name': 'Glossary', 'url': GLOSSARY_URL},
     ] + [term_ref(x) for x in TERMS],
@@ -1185,6 +1202,7 @@ set_head(ip, common_head(HOME_TITLE, home_desc, SITE_URL + '/') + [
     '  <meta property="og:image" content="%s">' % home_og_url,
     '  <meta property="og:image:width" content="%s">' % OG_W,
     '  <meta property="og:image:height" content="%s">' % OG_H,
+    '  <meta property="og:image:type" content="image/jpeg">',
     '  <meta property="og:image:alt" content="%s">' % html.escape(SITE_TITLE),
     '  <meta name="twitter:card" content="summary_large_image">',
     '  <meta name="twitter:site" content="@danburonline">',
@@ -1267,18 +1285,19 @@ gl_body = f'''<body>
 </body>
 </html>
 '''
-gl_ld = {'@context': 'https://schema.org', '@graph': [
-    {'@type': ['DefinedTermSet', 'WebPage'], '@id': TERMSET_ID, 'url': GLOSSARY_URL, 'name': 'Glossary',
-     'description': gl_desc, 'inLanguage': 'en-GB', 'isPartOf': {'@id': WEBSITE_ID},
-     'author': {'@id': PERSON_ID}, 'dateModified': last_mod,
-     'hasDefinedTerm': [{'@id': GLOSSARY_URL + '#' + x['slug']} for x in TERMS]},
-    PERSON,
-] + [term_ref(x, full=True) for x in TERMS]}
 gdir = os.path.join(ROOT, 'glossary')
 os.makedirs(gdir, exist_ok=True)
 gl_og_name = write_og(compose_glossary_og(), gdir)
 gl_og_url = SITE_URL + '/glossary/' + gl_og_name
 gl_og_alt = 'Glossary · ' + SERIES
+gl_ld = {'@context': 'https://schema.org', '@graph': [
+    {'@type': ['DefinedTermSet', 'WebPage'], '@id': TERMSET_ID, 'url': GLOSSARY_URL, 'name': 'Glossary',
+     'description': gl_desc, 'inLanguage': 'en-GB', 'isPartOf': {'@id': WEBSITE_ID},
+     'author': {'@id': PERSON_ID}, 'dateModified': last_mod,
+     'hasDefinedTerm': [{'@id': GLOSSARY_URL + '#' + x['slug']} for x in TERMS],
+     'primaryImageOfPage': image_obj(gl_og_url, OG_W, OG_H, gl_og_alt, gl_desc)},
+    PERSON,
+] + [term_ref(x, full=True) for x in TERMS]}
 gl_head = common_head(gl_title, gl_desc, GLOSSARY_URL) + [
     '  <meta name="keywords" content="%s">' % html.escape(', '.join(topic_name(x) for x in TERMS)),
     '  <meta property="og:type" content="website">',
@@ -1290,6 +1309,7 @@ gl_head = common_head(gl_title, gl_desc, GLOSSARY_URL) + [
     '  <meta property="og:image" content="%s">' % gl_og_url,
     '  <meta property="og:image:width" content="%s">' % OG_W,
     '  <meta property="og:image:height" content="%s">' % OG_H,
+    '  <meta property="og:image:type" content="image/jpeg">',
     '  <meta property="og:image:alt" content="%s">' % html.escape(gl_og_alt),
     '  <meta name="twitter:card" content="summary_large_image">',
     '  <meta name="twitter:site" content="@danburonline">',
@@ -1309,6 +1329,7 @@ nf_head = [
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     '  <title>Page not found · Meditations on Synthetic Consciousness</title>',
+    '  <meta name="description" content="There is nothing at this address. The meditations are listed on the home page, and the terms they use are in the glossary.">',
     '  <meta name="robots" content="noindex">',
     ICONS,
     THEME_HEAD,
@@ -1497,6 +1518,7 @@ off_head = [
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1">',
     '  <title>Offline · Meditations on Synthetic Consciousness</title>',
+    '  <meta name="description" content="This page has not been saved for reading without a connection yet. Meditations already opened, plus the home page and the glossary, stay available offline.">',
     '  <meta name="robots" content="noindex">',
     ICONS,
     THEME_HEAD,

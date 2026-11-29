@@ -1,6 +1,6 @@
 {
  "home": {
-  "description": "Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one question worked through each day, not settled claims."
+  "description": "Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one question a day, not settled claims."
  },
  "0-the-start": {
   "description": "Day 0 of 30: why I am working through my ontology of synthetic consciousness and hybrid mind uploading in public, one item a day, as Cartesian meditations."
@@ -13,16 +13,16 @@
   "description": "Day 2 of 30, the mission: hybrid mind uploading versus classical mind uploading and whole brain emulation, and what \"hybrid\" means for the process world-line."
  },
  "3-solving-death": {
-  "description": "Day 3 of 30: why I want to solve death, cause versus reason, the lightbulb analogy and where it breaks, and the deprivation view of why death is bad for the one who dies."
+  "description": "Day 3 of 30: why I want to solve death, cause versus reason, where the lightbulb analogy breaks, and the deprivation view of why death is bad."
  },
  "4-measurements-models-theories": {
-  "description": "Day 4 of 30: the second goal of the Ontology, understand consciousness, and why measurement comes before models and models before any theory of what consciousness is."
+  "description": "Day 4 of 30: the second goal of the Ontology, understand consciousness, and why measurement comes before models, and models before any theory of consciousness."
  },
  "5-transcending-biology": {
-  "description": "Day 5 of 30: the third goal of the Ontology, renamed \"transcend humanity\": going beyond the limits that human biology sets for us, while the limits of physics stay where they are."
+  "description": "Day 5 of 30: the third goal of the Ontology, renamed \"transcend humanity\": going beyond human biology's limits, while the limits of physics stay where they are."
  },
  "6-substrate-independence": {
-  "description": "Day 6 of 30: the first outcome of the Ontology, substrate independence, and why I mean physical rather than computational substrate independence: independent of biology, never of physics."
+  "description": "Day 6 of 30: the first outcome, substrate independence, in the physical rather than computational sense: independent of biology, never of physics."
  },
  "7-augmented-cognition": {
   "description": "Day 7 of 30: the second outcome of the Ontology, augmented cognition, and why augmentation comes last: a baseline first, so we can see what changed."
@@ -64,13 +64,13 @@
   "x": "2126204047166513391"
  },
  "16-scale-separation": {
-  "description": "Day 16 of 30: scale separation, the fourth and last axiomatic requirement. Physical intrinsicality, the measurement problem of the brain, and the butcher number.",
+  "description": "Day 16 of 30: scale separation, the last axiomatic requirement. Physical intrinsicality, the measurement problem of the brain, and the butcher number.",
   "video_duration": "PT27S",
   "video_description": "Animation of nine scales of the brain, from experience, brain, areas, circuits, neurons, synapses, microtubules and proteins down to atoms and spins, comparing full separation, hybrid separation and no separation, with zooms into areas, circuits, neurons, synapses, proteins and atoms.",
   "x": "2126567528952717451"
  },
  "17-synconetics-programme": {
-  "description": "Day 17 of 30: the Synconetics programme. What a programme is, how it sits under the mission of hybrid mind uploading, and the principles and rejections it holds onto.",
+  "description": "Day 17 of 30: the Synconetics programme. What a programme is, how it sits under hybrid mind uploading, and the principles and rejections it holds onto.",
   "x": "2126928707759825320"
  }
 }
