@@ -949,11 +949,15 @@ for d in sorted(os.listdir(ROOT)):
     # the post's own top image (or video poster) for BlogPosting.image
     hero_img = None
     if img_el and img_el.get('src'):
-        hero_img = {'@type': 'ImageObject', 'url': SITE_URL + img_el['src']}
+        hero_img = {'@type': 'ImageObject', 'url': SITE_URL + img_el['src'],
+                    'contentUrl': SITE_URL + img_el['src'],
+                    'name': '%s/30 %s' % (num, short), 'description': alt}
         if img_el.get('width') and img_el.get('height'):
             hero_img.update(width=int(img_el['width']), height=int(img_el['height']))
     elif video and video.get('poster'):
-        hero_img = {'@type': 'ImageObject', 'url': SITE_URL + video['poster']}
+        hero_img = {'@type': 'ImageObject', 'url': SITE_URL + video['poster'],
+                    'contentUrl': SITE_URL + video['poster'],
+                    'name': 'Video poster for %s/30 %s' % (num, short), 'description': alt}
     video_poster = SITE_URL + video['poster'] if video is not None and video.get('poster') else None
     # full article HTML for the feed and plain text for llms-full.txt
     clean = BeautifulSoup(str(art), 'html.parser').find('article')
@@ -1004,6 +1008,7 @@ for q in posts:
         'image': [{'@type': 'ImageObject', 'url': q['og'], 'width': OG_W, 'height': OG_H}] + ([q['hero_img']] if q.get('hero_img') else []),
         'mainEntityOfPage': {'@id': q['url']},
         'isPartOf': {'@id': BLOG_ID},
+        'articleSection': SITE_TITLE,
         'position': q['n'],
         'keywords': ', '.join(kw),
         'about': [{'@id': GLOSSARY_URL + '#' + x['slug']} for x in q['topics']],
@@ -1023,14 +1028,21 @@ for q in posts:
             posting['video']['duration'] = vmeta['video_duration']
         if q.get('vw') and q.get('vh'):
             posting['video'].update(width=int(q['vw']), height=int(q['vh']))
+    crumbs = {
+        '@type': 'BreadcrumbList', '@id': q['url'] + '#breadcrumb',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': SITE, 'item': SITE_URL + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': q['title'], 'item': q['url']},
+        ],
+    }
     graph = {'@context': 'https://schema.org', '@graph': [
         posting,
         {'@type': 'WebPage', '@id': q['url'], 'url': q['url'], 'name': q['page_title'],
+         'description': q['desc'], 'datePublished': q['iso'], 'dateModified': q['modified'],
          'isPartOf': {'@id': WEBSITE_ID}, 'inLanguage': 'en-GB',
-         'primaryImageOfPage': {'@type': 'ImageObject', 'url': q['og']},
-         'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
-             {'@type': 'ListItem', 'position': 1, 'name': SITE, 'item': SITE_URL + '/'},
-             {'@type': 'ListItem', 'position': 2, 'name': q['title'], 'item': q['url']}]}},
+         'primaryImageOfPage': {'@type': 'ImageObject', 'url': q['og'], 'width': OG_W, 'height': OG_H},
+         'breadcrumb': {'@id': q['url'] + '#breadcrumb'}},
+        crumbs,
         {'@type': ['Blog', 'CreativeWorkSeries'], '@id': BLOG_ID, 'name': SITE_TITLE, 'url': SITE_URL + '/'},
         PERSON,
     ] + [term_ref(x) for x in q['topics']]}
@@ -1051,6 +1063,7 @@ for q in posts:
         '  <meta property="og:image" content="%s">' % q['og'],
         '  <meta property="og:image:width" content="%s">' % OG_W,
         '  <meta property="og:image:height" content="%s">' % OG_H,
+        '  <meta property="og:image:type" content="image/jpeg">',
         '  <meta property="og:image:alt" content="%s">' % html.escape(q['og_alt']),
     ]
     if q['video']:
@@ -1146,7 +1159,7 @@ home_ld = {
             '@type': ['Blog', 'CreativeWorkSeries'], '@id': BLOG_ID, 'name': SITE_TITLE, 'url': SITE_URL + '/',
             'description': home_desc, 'inLanguage': 'en-GB', 'isPartOf': {'@id': WEBSITE_ID},
             'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID},
-            'image': home_og_url, 'dateModified': last_mod,
+            'image': home_og_url, 'dateModified': last_mod, 'numberOfItems': len(posts),
             'keywords': ', '.join(topic_name(x) for x in TERMS),
             'about': about_terms,
             'blogPost': [{'@type': 'BlogPosting', '@id': q['url'] + '#post', 'headline': q['title'][:110],
@@ -1154,7 +1167,9 @@ home_ld = {
                          for q in posts],
         },
         {'@type': 'WebPage', '@id': SITE_URL + '/', 'url': SITE_URL + '/', 'name': HOME_TITLE,
-         'isPartOf': {'@id': WEBSITE_ID}, 'about': {'@id': BLOG_ID}, 'inLanguage': 'en-GB'},
+         'description': home_desc, 'dateModified': last_mod,
+         'isPartOf': {'@id': WEBSITE_ID}, 'about': {'@id': BLOG_ID}, 'inLanguage': 'en-GB',
+         'primaryImageOfPage': {'@type': 'ImageObject', 'url': home_og_url, 'width': OG_W, 'height': OG_H}},
         PERSON,
         {'@type': 'DefinedTermSet', '@id': TERMSET_ID, 'name': 'Glossary', 'url': GLOSSARY_URL},
     ] + [term_ref(x) for x in TERMS],
