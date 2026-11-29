@@ -946,7 +946,15 @@ body:has(.num-wrap.open) .post-nav::before {
 }
 .sort:focus { border-color: var(--text); }
 .list-count { flex-basis: 100%; }
-a.copy-all { font: inherit; }
+a.copy-all {
+  font: inherit;
+  color: inherit;
+  text-decoration-color: inherit;
+}
+a.copy-all:hover, a.copy-all:active, a.copy-all:focus-visible {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
 a.copy-all[aria-busy] { cursor: progress; }
 a.copy-all:focus { outline: none; }
 a.copy-all:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
