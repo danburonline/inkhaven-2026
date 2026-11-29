@@ -4,10 +4,13 @@
   var link = document.querySelector('a.copy-all');
   if (!link) return;
   var status = document.querySelector('.copy-all-status');
+  var label = link.querySelector('.copy-all-label') || link;
   var src = link.getAttribute('href') || '/meditations.txt';
-  var idle = link.textContent;
-  var idleLabel = link.getAttribute('aria-label') || idle;
+  var idle = label.textContent;
+  var idleAria = link.getAttribute('aria-label') || idle;
   var timer = 0, busy = false;
+  var ICON_COPY = '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/><path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3.5A1.5 1.5 0 0 0 2 3v6.5A1.5 1.5 0 0 0 3.5 11H4"/></g></svg>';
+  var ICON_CHECK = '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M3.2 8.4 6.5 11.6 12.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function fetchText() {
     return fetch(src, { cache: 'no-cache' }).then(function (r) {
@@ -38,13 +41,18 @@
       legacyCopy(t);
     });
   }
+  function setIcon(html) {
+    var icon = link.querySelector('.copy-all-icon');
+    if (icon) icon.outerHTML = html;
+  }
   function show(state, text) {
     clearTimeout(timer);
-    link.textContent = state === 'idle' ? idle : text;
+    label.textContent = state === 'idle' ? idle : text;
+    setIcon(state === 'done' ? ICON_CHECK : ICON_COPY);
     link.classList.toggle('done', state === 'done');
     link.classList.toggle('fail', state === 'fail');
     if (status) status.textContent = state === 'idle' ? '' : text;
-    if (state === 'idle') link.setAttribute('aria-label', idleLabel);
+    if (state === 'idle') link.setAttribute('aria-label', idleAria);
     else link.setAttribute('aria-label', text);
     if (state !== 'idle') timer = setTimeout(function () { show('idle', idle); }, 2500);
   }

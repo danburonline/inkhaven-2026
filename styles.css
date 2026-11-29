@@ -950,6 +950,15 @@ a.copy-all { font: inherit; }
 a.copy-all[aria-busy] { cursor: progress; }
 a.copy-all:focus { outline: none; }
 a.copy-all:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+a.copy-all .copy-all-phrase { white-space: nowrap; }
+a.copy-all .copy-all-icon {
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.2em;
+  display: inline;
+  vertical-align: -0.15em;
+  overflow: visible;
+}
 .copy-all-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Topics line under a post, and the glossary page. Plain text, no boxes. */

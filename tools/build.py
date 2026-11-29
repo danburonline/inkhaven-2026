@@ -1113,7 +1113,13 @@ if 'class="copy-all"' not in s:
     _copy = (
         ' Copy all meditations as plain text by '
         '<a class="copy-all" href="/meditations.txt" '
-        'aria-label="Copy all meditations as plain text to the clipboard">clicking here</a>.'
+        'aria-label="Copy all meditations as plain text to the clipboard">'
+        '<span class="copy-all-phrase"><span class="copy-all-label">clicking here</span>'
+        '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
+        '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/>'
+        '<path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3.5A1.5 1.5 0 0 0 2 3v6.5A1.5 1.5 0 0 0 3.5 11H4"/>'
+        '</g></svg></span></a>.'
         '<span class="copy-all-status" role="status" aria-live="polite"></span>'
     )
     s2, ncopy = re.subn(r'(<p class="intro">.*?)(</p>)', lambda m: m.group(1) + _copy + m.group(2), s, count=1, flags=re.S)
