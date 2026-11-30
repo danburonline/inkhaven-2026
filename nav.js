@@ -246,7 +246,7 @@
     location.href = '/' + to.slug + '/';
   });
 
-  fetch('/posts.json?v=456bfdc940').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
+  fetch('/posts.json?v=4689c83a35').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
     order = posts.slice().sort(function (a, b) { return a.n - b.n; });
     build(posts);
   }).catch(function () {});
