@@ -151,7 +151,7 @@ def rewrite_post_chrome(path, num, short, iso, date_text, words, part=None):
     num_wrap = re.sub(r'>\d+/30<', '>%s/30<' % num, m.group(1), count=1) if m else (DEFAULT_NUM_WRAP % num)
     s = re.sub(r'\s*<p class="masthead">.*?</p>', '', s, count=1, flags=re.S)
     s = re.sub(r'\s*<p class="back">.*?</p>', '', s, count=1, flags=re.S)
-    s = re.sub(r'\s*<nav class="post-nav"[^>]*>.*?</nav>', '', s, count=1, flags=re.S)
+    s = re.sub(r'\s*<nav\b(?=[^>]*\bclass="post-nav")[^>]*>.*?</nav>', '', s, flags=re.S)
     s = re.sub(r'\s*<header class="post-header">.*?</header>', '', s, count=1, flags=re.S)
     s = re.sub(
         r'\s*<h1>(?:<span class="num-wrap">.*?</span>\s*)?'
@@ -740,7 +740,7 @@ def responsive_images(path, slug):
 # a sticky sidebar on wide screens and a bottom sheet on narrow ones.
 OUTLINE_PATH = os.path.join(ROOT, 'tools', 'outline.json')
 OUTLINE = {k: v for k, v in json.load(open(OUTLINE_PATH, encoding='utf-8')).items() if not k.startswith('_')}
-TOC_RE = re.compile(r'\s*<nav class="toc"[^>]*>.*?</nav>', re.S)
+TOC_RE = re.compile(r'\s*<nav\b(?=[^>]*\bclass="toc")[^>]*>.*?</nav>', re.S)
 SEC_ID_RE = re.compile(r'<p id="sec-[^"]*"')
 P_RE = re.compile(r'<p(\s[^>]*)?>(.*?)</p>', re.S)
 
@@ -853,7 +853,7 @@ def apply_outline(path, slug):
     <span class="sec-at"> before a sentence inside it) plus the Sections nav."""
     s = open(path, encoding='utf-8').read()
     orig = s
-    s = TOC_RE.sub('', s, count=1)
+    s = TOC_RE.sub('', s)
     s = SEC_ID_RE.sub('<p', s)
     s = SEC_AT_RE.sub('', s)
     entries = OUTLINE.get(slug)
