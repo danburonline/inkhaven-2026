@@ -937,12 +937,19 @@ for d in sorted(os.listdir(ROOT)):
     desc = meta.get('description') or excerpt(first_para(art))
     img_el = art.find('img')
     video = art.find('video')
-    if img_el and img_el.get('src'):
-        src_file = img_el['src'].rsplit('/', 1)[-1]
-        alt = img_el.get('alt') or short
+    lead_img = art.select_one('figure.post-media img') or img_el
+    # List thumbs come from an optional 3:2 thumb.jpg, else the lead
+    # media (video poster, or the post-media image). A later inline
+    # figure must not win, or a wide image gets center-cropped badly.
+    if os.path.isfile(os.path.join(ROOT, d, 'thumb.jpg')):
+        src_file = 'thumb.jpg'
+        alt = 'Video poster for %s/30 %s' % (num, short) if video else (lead_img.get('alt') if lead_img else short) or short
     elif video and video.get('poster'):
         src_file = video['poster'].rsplit('/', 1)[-1]
         alt = 'Video poster for %s/30 %s' % (num, short)
+    elif lead_img and lead_img.get('src'):
+        src_file = lead_img['src'].rsplit('/', 1)[-1]
+        alt = lead_img.get('alt') or short
     else:
         ogm = soup.find('meta', property='og:image')
         src_file = ogm['content'].rsplit('/', 1)[-1]
