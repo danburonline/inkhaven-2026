@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -553,7 +553,7 @@ TERMS = [
             'are, or about where you end up. That the world-line really goes on through such changes is a hypothesis.'
         ),
         short='The world-line never breaks, and nothing is traded against it, enhancement included; at every step it has to be still you.',
-        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line'],
+        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism'],
     ),
     dict(
         slug='substrate-independence',
@@ -1397,7 +1397,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism'],
     ),
     dict(
         slug='phenometronics',
@@ -1428,7 +1428,7 @@ TERMS = [
             'disagree and both sound nice, it should be decided at the bench. What cannot be decided that way remains open.'
         ),
         short='If it matters for consciousness, show what could be measured; when arguments disagree, decide at the bench.',
-        sources=['14-methodological-physicalism', '17-synconetics-programme'],
+        sources=['14-methodological-physicalism', '17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism'],
     ),
     dict(
         slug='near-term-urgency',
