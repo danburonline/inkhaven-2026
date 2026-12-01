@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -553,7 +553,7 @@ TERMS = [
             'are, or about where you end up. That the world-line really goes on through such changes is a hypothesis.'
         ),
         short='The world-line never breaks, and nothing is traded against it, enhancement included; at every step it has to be still you.',
-        sources=['5-transcending-biology', '17-synconetics-programme'],
+        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line'],
     ),
     dict(
         slug='substrate-independence',
@@ -1457,7 +1457,7 @@ TERMS = [
             'storing and simulating a brain as the survival of the original.'
         ),
         short='A copy is a new someone with a head start; a backup is a copy too.',
-        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme'],
+        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme', '18-process-world-line'],
     ),
     dict(
         slug='existential-gambling',
