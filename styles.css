@@ -410,6 +410,12 @@ article .essence-text { margin: 0; font-size: 1.05rem; line-height: 1.6; color: 
   border-top: 1px solid var(--rule);
 }
 .post-list li:last-child { border-bottom: 1px solid var(--rule); }
+/* Homepage export footer already has a top rule. A second, slightly wider
+   line under the last list item (it bleeds out with the row's negative
+   margin) is redundant. Grid already zeroes this border. */
+body:has(footer.site a.export-epub) .post-list li:last-child {
+  border-bottom: 0;
+}
 .post-list a.title { font-weight: 600; }
 .post-list .meta { display: block; font-size: 0.9rem; margin-top: 0.15rem; }
 .post-list h2.title-h { margin: 0; font: inherit; letter-spacing: inherit; }
