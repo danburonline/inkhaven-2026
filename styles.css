@@ -1142,18 +1142,7 @@ body:has(.num-wrap.open) .post-nav::before {
 }
 .num-menu-pop a:hover, .num-menu-pop a:focus-visible { background: var(--bg); }
 .num-menu-pop a.current {
-  position: relative;
   background: var(--bg);
-}
-.num-menu-pop a.current::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--text);
 }
 .num-menu-pop a.current:hover,
 .num-menu-pop a.current:focus-visible {
