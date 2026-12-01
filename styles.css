@@ -744,11 +744,12 @@ body { transition: background-color 0.2s ease, color 0.2s ease; }
 /* Home: intro, filter, thumbnails and word counts */
 .about, .about-fade { color: var(--muted); font-size: 0.98rem; margin: 0.6rem 0 0; }
 header.site:has(.about-fade) .intro { margin-bottom: 0.35rem; }
-.site-byline {
-  margin: 0 0 1.1rem;
-  color: var(--muted);
+/* A little more space than the previous 0.35rem gap under the title. */
+header.site .site-title { margin-bottom: 0.85rem; }
+.about-items {
+  margin: 0.85rem 0 0;
 }
-header.site:has(.site-byline) .site-title { margin-bottom: 0.35rem; }
+.about-items-sep { color: var(--muted); }
 .about-fade > summary {
   display: block;
   list-style: none;
@@ -1202,47 +1203,8 @@ body:has(.num-wrap.open) .post-nav::before {
   .post-list .thumb img { transition: none; }
   .post-list li:hover .thumb img { transform: none; }
 }
-a.copy-all {
-  font: inherit;
-  color: inherit;
-  text-decoration-color: inherit;
-}
-a.copy-all:hover, a.copy-all:active, a.copy-all:focus-visible {
-  color: inherit;
-  text-decoration-thickness: 2px;
-}
 a.copy-all[aria-busy] { cursor: progress; }
-a.copy-all:focus { outline: none; }
-a.copy-all:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
-a.copy-all .copy-all-phrase { white-space: nowrap; }
-a.copy-all .copy-all-icon {
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.2em;
-  display: inline;
-  vertical-align: -0.15em;
-  overflow: visible;
-}
 .copy-all-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.export-all {
-  margin: 1.6rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.export-all a {
-  font: inherit;
-  color: inherit;
-  text-decoration-color: inherit;
-  white-space: nowrap;
-}
-.export-all a:hover,
-.export-all a:active,
-.export-all a:focus-visible {
-  color: inherit;
-  text-decoration-thickness: 2px;
-}
-.export-all a:focus { outline: none; }
-.export-all a:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 
 /* Topics line under a post, and the glossary page. Plain text, no boxes. */
 .topics {

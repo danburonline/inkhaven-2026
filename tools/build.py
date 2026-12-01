@@ -1178,14 +1178,6 @@ block = ('<!-- posts:start -->\n'
          '      <ul class="post-list">\n' + '\n'.join(items) + '\n      </ul>\n'
          + view_sync +
          '      <p class="no-match" hidden>No meditations match that.</p>\n'
-         '      <p class="export-all">'
-         '<a class="copy-all" href="/meditations.txt" '
-         'aria-label="Copy all meditations as plain text to the clipboard">'
-         '<span class="copy-all-label">Copy all meditations as plain text</span></a>'
-         '<span class="copy-all-status" role="status" aria-live="polite"></span>'
-         '<span class="export-sep" aria-hidden="true"> · </span>'
-         '<a class="export-epub" href="/meditations.epub">Download all as EPUB</a>'
-         '</p>\n'
          '      <!-- posts:end -->')
 ip = os.path.join(ROOT, 'index.html')
 s = open(ip, encoding='utf-8').read()
@@ -1195,9 +1187,60 @@ if 'href="/glossary/"' not in s:
                   '<a href="https://github.com/danburonline/inkhaven-2026">GitHub</a><a href="/glossary/">Glossary</a>', 1)
 if 'copyall.js' not in s:
     s = re.sub(r'(\s*<script src="/nav\.js)', '\n  <script src="/copyall.js" defer></script>\\1', s, count=1)
-# The copy-all / EPUB row is part of the posts block above, not the intro.
+# Homepage footer uses the same footer.site pill links as the article pages
+# (Glossary, socials): copy-all and the EPUB download, centred and wrapping.
+HOME_FOOTER = (
+    '<footer class="site">\n'
+    '<a class="copy-all" href="/meditations.txt" '
+    'aria-label="Copy all meditations as plain text to the clipboard">'
+    '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
+    '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/>'
+    '<path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3.5A1.5 1.5 0 0 0 2 3v6.5A1.5 1.5 0 0 0 3.5 11H4"/>'
+    '</g></svg>'
+    '<span class="copy-all-label">Copy all meditations as plain text</span></a>'
+    '<span class="copy-all-status" role="status" aria-live="polite"></span>'
+    '<a class="export-epub" href="/meditations.epub">'
+    '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
+    '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M3 13.5h10"/>'
+    '</g></svg>'
+    '<span>Download all as EPUB</span></a>\n'
+    '</footer>'
+)
+if '<footer class="site">' in s:
+    s, nfoot = re.subn(r'<footer class="site">.*?</footer>', HOME_FOOTER, s, count=1, flags=re.S)
+    if not nfoot:
+        print('WARNING: could not refresh the home footer')
+else:
+    s2, nfoot = re.subn(r'</main>(\s*</div>)', '</main>\n    ' + HOME_FOOTER + r'\1', s, count=1)
+    if nfoot:
+        s = s2
+    else:
+        print('WARNING: could not insert the home footer')
 if 'class="copy-all"' not in s:
-    print('WARNING: home export row is missing a copy-all link')
+    print('WARNING: home footer is missing a copy-all link')
+
+# Linked ontology items in the expanded home explainer, from tools/meta.json "item".
+item_links = []
+for q in sorted(posts, key=lambda x: x['n']):
+    name = META.get(q['slug'], {}).get('item')
+    if name:
+        item_links.append('<a class="int" href="/%s/">%s</a>' % (q['slug'], html.escape(name)))
+if item_links:
+    items_html = ('<p class="about-items">'
+                  + '<span class="about-items-sep" aria-hidden="true"> · </span>'.join(item_links)
+                  + '</p>\n          ')
+else:
+    items_html = ''
+s2, nitems = re.subn(
+    r'<!-- ontology-items:start -->.*?<!-- ontology-items:end -->',
+    '<!-- ontology-items:start -->\n          ' + items_html + '<!-- ontology-items:end -->',
+    s, count=1, flags=re.S)
+if nitems:
+    s = s2
+else:
+    print('WARNING: could not insert ontology items into the home explainer')
 
 open(ip, 'w', encoding='utf-8').write(s)
 
