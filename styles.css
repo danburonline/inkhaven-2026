@@ -764,11 +764,23 @@ header.site .site-title { margin-bottom: 0.85rem; }
   outline-offset: 2px;
   border-radius: 2px;
 }
-.about-lead { display: block; }
-.about-fade:not([open]) .about-lead {
+.about-clip { display: block; }
+.about-lead { display: inline; }
+/* Continuation is only for the collapsed preview; the same paragraph lives in .about-extra when open. */
+.about-fade[open] .about-lead-more { display: none; }
+/* 3 lines at line-height 1.65. Fade the last 3 lines. Desktop was a 2-line lead, so this
+   is one line taller; mobile already wraps the lead to 4 lines and stays at that height. */
+.about-fade:not([open]) .about-clip {
+  max-height: 4.95em;
+  overflow: hidden;
   position: relative;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4.95em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 4.95em), transparent);
+}
+@media (max-width: 40rem) {
+  .about-fade:not([open]) .about-clip {
+    max-height: 6.6em;
+  }
 }
 .about-toggle {
   display: inline-flex;
