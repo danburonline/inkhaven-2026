@@ -155,7 +155,7 @@
       return '<a href="/' + p.slug + '/" data-search="' + esc(search) + '"' + (cur ? ' class="current" aria-current="page"' : '') + '>' +
         '<span class="nm-n">' + p.n + '/30</span><span class="nm-t">' + esc(p.short) + '</span>' +
         '<span class="nm-d">' + esc(p.date.replace(/ \d{4}$/, '')) + ' &middot; ' + p.words.toLocaleString('en') + ' words' +
-        (cur ? '<span class="nm-now"> &middot; Reading</span>' : '') + '</span></a>';
+        (cur ? '<span class="nm-now"> &middot; Current</span>' : '') + '</span></a>';
     }).join('') + '<p class="nm-none" hidden>No matches</p></div>' +
       '<a class="nm-all" href="/">View all on the home page</a>';
     wrap.appendChild(pop);
@@ -188,12 +188,9 @@
     if (top > 0) pop.style.setProperty('--nm-max', 'calc(100dvh - ' + Math.round(top) + 'px - 1.25rem)');
   }
   function revealCurrent() {
-    var list = pop.querySelector('.nm-list');
     var cur = pop.querySelector('a.current');
-    if (!list || !cur) return;
-    var l = list.getBoundingClientRect(), c = cur.getBoundingClientRect();
-    if (c.top < l.top) list.scrollTop -= (l.top - c.top) + 8;
-    else if (c.bottom > l.bottom) list.scrollTop += (c.bottom - l.bottom) + 8;
+    if (!cur) return;
+    cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   function open() {
     if (!pop) return;

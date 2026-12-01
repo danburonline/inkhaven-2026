@@ -615,6 +615,12 @@ footer.site {
   gap: 0.5rem;
   padding-top: 1.5rem;
 }
+@media (max-width: 40rem) {
+  footer.site:has(a.export-epub) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
 
 /* Theme toggle (Auto / Light / Dark) */
 .back { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
@@ -1135,6 +1141,24 @@ body:has(.num-wrap.open) .post-nav::before {
   min-width: 0;
 }
 .num-menu-pop a:hover, .num-menu-pop a:focus-visible { background: var(--bg); }
+.num-menu-pop a.current {
+  position: relative;
+  background: var(--bg);
+}
+.num-menu-pop a.current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--text);
+}
+.num-menu-pop a.current:hover,
+.num-menu-pop a.current:focus-visible {
+  background: var(--bg);
+}
 .nm-n { grid-row: span 2; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .num-menu-pop a.current .nm-n { color: var(--text); }
 .nm-t {
@@ -1142,8 +1166,9 @@ body:has(.num-wrap.open) .post-nav::before {
   min-width: 0;
   overflow-wrap: break-word;
 }
+.num-menu-pop a.current .nm-t { color: var(--text); font-weight: 700; }
 .nm-d { grid-column: 2; font-size: 0.8rem; color: var(--muted); min-width: 0; }
-.nm-now { white-space: nowrap; }
+.nm-now { white-space: nowrap; color: var(--text); font-weight: 650; }
 .num-menu-pop a[hidden] { display: none; }
 /* footer link: bleeds into the pop's bottom padding so the space above and
    below the text (between divider and pop edge) is the same */
@@ -1217,6 +1242,18 @@ body:has(.num-wrap.open) .post-nav::before {
 }
 a.copy-all[aria-busy] { cursor: progress; }
 .copy-all-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer.site a.copy-all,
+footer.site a.export-epub { max-width: 100%; box-sizing: border-box; }
+.copy-all-text {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-width: 0;
+}
+.copy-all-text > * { grid-area: 1 / 1; }
+a.copy-all.done .copy-all-label,
+a.copy-all.fail .copy-all-label { visibility: hidden; }
+a.copy-all:not(.done):not(.fail) .copy-all-feedback { visibility: hidden; }
 
 /* Topics line under a post, and the glossary page. Plain text, no boxes. */
 .topics {

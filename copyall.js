@@ -45,9 +45,15 @@
     var icon = link.querySelector('.copy-all-icon');
     if (icon) icon.outerHTML = html;
   }
+  var feedback = link.querySelector('.copy-all-feedback');
   function show(state, text) {
     clearTimeout(timer);
-    label.textContent = state === 'idle' ? idle : text;
+    // Keep the idle label in the layout so the pill does not resize or reflow.
+    if (feedback) {
+      feedback.textContent = state === 'idle' ? '' : text;
+      if (state === 'idle') feedback.setAttribute('aria-hidden', 'true');
+      else feedback.removeAttribute('aria-hidden');
+    }
     setIcon(state === 'done' ? ICON_CHECK : ICON_COPY);
     link.classList.toggle('done', state === 'done');
     link.classList.toggle('fail', state === 'fail');

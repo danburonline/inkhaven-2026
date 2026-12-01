@@ -1188,9 +1188,17 @@ if 'href="/glossary/"' not in s:
 if 'copyall.js' not in s:
     s = re.sub(r'(\s*<script src="/nav\.js)', '\n  <script src="/copyall.js" defer></script>\\1', s, count=1)
 # Homepage footer uses the same footer.site pill links as the article pages
-# (Glossary, socials): copy-all and the EPUB download, centred and wrapping.
+# (Glossary, socials): EPUB first, then copy-all, centred and wrapping
+# (stacked on small screens). The copy label stays in the layout when the
+# button shows "Copied", so the pill does not change size.
 HOME_FOOTER = (
     '<footer class="site">\n'
+    '<a class="export-epub" href="/meditations.epub">'
+    '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
+    '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M3 13.5h10"/>'
+    '</g></svg>'
+    '<span>Download all as EPUB</span></a>'
     '<a class="copy-all" href="/meditations.txt" '
     'aria-label="Copy all meditations as plain text to the clipboard">'
     '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
@@ -1198,14 +1206,10 @@ HOME_FOOTER = (
     '<rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/>'
     '<path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3.5A1.5 1.5 0 0 0 2 3v6.5A1.5 1.5 0 0 0 3.5 11H4"/>'
     '</g></svg>'
-    '<span class="copy-all-label">Copy all meditations as plain text</span></a>'
-    '<span class="copy-all-status" role="status" aria-live="polite"></span>'
-    '<a class="export-epub" href="/meditations.epub">'
-    '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
-    '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M3 13.5h10"/>'
-    '</g></svg>'
-    '<span>Download all as EPUB</span></a>\n'
+    '<span class="copy-all-text">'
+    '<span class="copy-all-label">Copy all meditations as plain text</span>'
+    '<span class="copy-all-feedback" aria-hidden="true"></span></span></a>'
+    '<span class="copy-all-status" role="status" aria-live="polite"></span>\n'
     '</footer>'
 )
 if '<footer class="site">' in s:
@@ -1505,8 +1509,8 @@ for q in chron:
 llms += ['', '## Optional', '',
          '- [Glossary](%s): working definitions of every term above' % GLOSSARY_URL,
          '- [Full text of all meditations](%s/llms-full.txt)' % SITE_URL,
-         '- [All meditations as a single plain-text file](%s/meditations.txt)' % SITE_URL,
          '- [All meditations as EPUB](%s/meditations.epub)' % SITE_URL,
+         '- [All meditations as a single plain-text file](%s/meditations.txt)' % SITE_URL,
          '- [RSS feed with full content](%s/feed.xml)' % SITE_URL,
          '- [Source on GitHub](https://github.com/danburonline/inkhaven-2026)', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
