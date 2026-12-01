@@ -767,8 +767,8 @@ header.site .site-title { margin-bottom: 0.85rem; }
 .about-lead { display: block; }
 .about-fade:not([open]) .about-lead {
   position: relative;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8em), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8em), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), transparent);
 }
 .about-toggle {
   display: inline-flex;
