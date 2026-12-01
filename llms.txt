@@ -131,5 +131,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 
 - [Glossary](https://consciousness.ink/glossary/): working definitions of every term above
 - [Full text of all meditations](https://consciousness.ink/llms-full.txt)
+- [All meditations as a single plain-text file](https://consciousness.ink/meditations.txt)
+- [All meditations as EPUB](https://consciousness.ink/meditations.epub)
 - [RSS feed with full content](https://consciousness.ink/feed.xml)
 - [Source on GitHub](https://github.com/danburonline/inkhaven-2026)

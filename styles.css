@@ -744,6 +744,11 @@ body { transition: background-color 0.2s ease, color 0.2s ease; }
 /* Home: intro, filter, thumbnails and word counts */
 .about, .about-fade { color: var(--muted); font-size: 0.98rem; margin: 0.6rem 0 0; }
 header.site:has(.about-fade) .intro { margin-bottom: 0.35rem; }
+.site-byline {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+header.site:has(.site-byline) .site-title { margin-bottom: 0.35rem; }
 .about-fade > summary {
   display: block;
   list-style: none;
@@ -759,19 +764,37 @@ header.site:has(.about-fade) .intro { margin-bottom: 0.35rem; }
   border-radius: 2px;
 }
 .about-lead { display: block; }
-.about-lead a { white-space: nowrap; }
 .about-fade:not([open]) .about-lead {
   position: relative;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8em), transparent);
 }
 .about-toggle {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
   margin-top: 0.2rem;
   color: inherit;
+  text-decoration: none;
+}
+.about-toggle .about-more,
+.about-toggle .about-less,
+.about-fade .about-less-end > span {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
+}
+.about-chevron {
+  display: block;
+  flex: none;
+  transform: rotate(0deg);
+  transition: transform 0.2s ease;
+}
+.about-fade[open] .about-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-chevron { transition: none; }
 }
 .about-fade:not([open]) .about-less { display: none; }
 .about-fade[open] .about-more { display: none; }
@@ -793,9 +816,7 @@ header.site:has(.about-fade) .intro { margin-bottom: 0.35rem; }
   line-height: inherit;
   color: inherit;
   text-align: left;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -811,8 +832,8 @@ header.site:has(.about-fade) .intro { margin-bottom: 0.35rem; }
   outline: 2px solid var(--muted);
   outline-offset: 2px;
 }
-html.js .about-fade[open] .about-less-end { display: block; }
-html.js .about-fade[open] > summary .about-less { display: none; }
+html.js .about-fade[open] .about-less-end { display: inline-flex; align-items: center; gap: 0.28em; }
+html.js .about-fade[open] > summary .about-toggle { display: none; }
 .list-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; margin: 0 0 0.9rem; }
 .filter-wrap {
   position: relative;
@@ -1203,6 +1224,25 @@ a.copy-all .copy-all-icon {
   overflow: visible;
 }
 .copy-all-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.export-all {
+  margin: 1.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.export-all a {
+  font: inherit;
+  color: inherit;
+  text-decoration-color: inherit;
+  white-space: nowrap;
+}
+.export-all a:hover,
+.export-all a:active,
+.export-all a:focus-visible {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+.export-all a:focus { outline: none; }
+.export-all a:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 
 /* Topics line under a post, and the glossary page. Plain text, no boxes. */
 .topics {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild the home page list, thumbnails, share images, SEO tags, sitemap and feed.
 Run from the repo root after adding or editing a post: python3 tools/build.py"""
-import html, json, os, re, io, hashlib
+import html, json, os, re, io, hashlib, zipfile
 from datetime import datetime, timezone, timedelta
 from xml.sax.saxutils import escape as xml_esc
 from bs4 import BeautifulSoup
@@ -1178,6 +1178,14 @@ block = ('<!-- posts:start -->\n'
          '      <ul class="post-list">\n' + '\n'.join(items) + '\n      </ul>\n'
          + view_sync +
          '      <p class="no-match" hidden>No meditations match that.</p>\n'
+         '      <p class="export-all">'
+         '<a class="copy-all" href="/meditations.txt" '
+         'aria-label="Copy all meditations as plain text to the clipboard">'
+         '<span class="copy-all-label">Copy all meditations as plain text</span></a>'
+         '<span class="copy-all-status" role="status" aria-live="polite"></span>'
+         '<span class="export-sep" aria-hidden="true"> · </span>'
+         '<a class="export-epub" href="/meditations.epub">Download all as EPUB</a>'
+         '</p>\n'
          '      <!-- posts:end -->')
 ip = os.path.join(ROOT, 'index.html')
 s = open(ip, encoding='utf-8').read()
@@ -1187,25 +1195,9 @@ if 'href="/glossary/"' not in s:
                   '<a href="https://github.com/danburonline/inkhaven-2026">GitHub</a><a href="/glossary/">Glossary</a>', 1)
 if 'copyall.js' not in s:
     s = re.sub(r'(\s*<script src="/nav\.js)', '\n  <script src="/copyall.js" defer></script>\\1', s, count=1)
-# Keep the intro's copy-all sentence if it is ever missing from index.html.
+# The copy-all / EPUB row is part of the posts block above, not the intro.
 if 'class="copy-all"' not in s:
-    _copy = (
-        ' Copy all meditations as plain text by '
-        '<a class="copy-all" href="/meditations.txt" '
-        'aria-label="Copy all meditations as plain text to the clipboard">'
-        '<span class="copy-all-phrase"><span class="copy-all-label">clicking here</span>'
-        '<svg class="copy-all-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">'
-        '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-        '<rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/>'
-        '<path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H3.5A1.5 1.5 0 0 0 2 3v6.5A1.5 1.5 0 0 0 3.5 11H4"/>'
-        '</g></svg></span></a>.'
-        '<span class="copy-all-status" role="status" aria-live="polite"></span>'
-    )
-    s2, ncopy = re.subn(r'(<p class="intro">.*?)(</p>)', lambda m: m.group(1) + _copy + m.group(2), s, count=1, flags=re.S)
-    if ncopy:
-        s = s2
-    else:
-        print('WARNING: could not insert copy-all sentence into the home intro')
+    print('WARNING: home export row is missing a copy-all link')
 
 open(ip, 'w', encoding='utf-8').write(s)
 
@@ -1404,6 +1396,8 @@ smap = ['<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 smap.append('  <url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>' % (SITE_URL, last_mod))
 smap.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (GLOSSARY_URL, last_mod))
+smap.append('  <url><loc>%s/meditations.txt</loc><lastmod>%s</lastmod></url>' % (SITE_URL, last_mod))
+smap.append('  <url><loc>%s/meditations.epub</loc><lastmod>%s</lastmod></url>' % (SITE_URL, last_mod))
 for q in posts:
     smap.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (xml_esc(q['url']), q['modified']))
 smap.append('</urlset>\n')
@@ -1468,6 +1462,8 @@ for q in chron:
 llms += ['', '## Optional', '',
          '- [Glossary](%s): working definitions of every term above' % GLOSSARY_URL,
          '- [Full text of all meditations](%s/llms-full.txt)' % SITE_URL,
+         '- [All meditations as a single plain-text file](%s/meditations.txt)' % SITE_URL,
+         '- [All meditations as EPUB](%s/meditations.epub)' % SITE_URL,
          '- [RSS feed with full content](%s/feed.xml)' % SITE_URL,
          '- [Source on GitHub](https://github.com/danburonline/inkhaven-2026)', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
@@ -1475,7 +1471,7 @@ open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms
 
 # ---------------------------------------------------------------------------
 # meditations.txt: every post as plain text (day number, title, body), in order,
-# for the "clicking here" link in the home intro. Same rules as the "Copy text"
+# for the home export row. Same rules as the "Copy text"
 # control on a post title (titlecopy.js): links as written in the original post
 # ([domain] stand-ins become the raw URL), site-added links as text only.
 def plain_text(article_html):
@@ -1543,6 +1539,212 @@ allp = []
 for q in chron:
     allp.append('%d/30 %s\n\n%s' % (q['n'], q['short'], plain_text(q['html'])))
 open(os.path.join(ROOT, 'meditations.txt'), 'w', encoding='utf-8').write('\n\n\n'.join(allp) + '\n')
+
+# meditations.epub: EPUB 3, one chapter per published day, in order. Text follows
+# the same plain-text rules as meditations.txt.
+def write_meditations_epub(path, chapters, title, author, modified, ident):
+    def xf(s):
+        return xml_esc(s)
+
+    def chapter_xhtml(ch_title, body):
+        paras = []
+        for block in body.split('\n\n'):
+            block = block.strip()
+            if not block:
+                continue
+            paras.append('<p>%s</p>' % xf(block).replace('\n', '<br/>\n'))
+        inner = '\n'.join(paras) or '<p></p>'
+        return (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<!DOCTYPE html>\n'
+            '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-GB" lang="en-GB">\n'
+            '<head>\n'
+            '<meta charset="utf-8"/>\n'
+            '<title>%s</title>\n'
+            '<link rel="stylesheet" type="text/css" href="style.css"/>\n'
+            '</head>\n'
+            '<body>\n'
+            '<h1>%s</h1>\n'
+            '%s\n'
+            '</body>\n'
+            '</html>\n'
+        ) % (xf(ch_title), xf(ch_title), inner)
+
+    css = (
+        'body { font-family: Palatino, Palatino Linotype, Book Antiqua, Georgia, serif; '
+        'line-height: 1.5; margin: 1.2em; }\n'
+        'h1 { font-size: 1.35em; line-height: 1.25; font-weight: 650; margin: 0 0 0.8em; }\n'
+        'p { margin: 0 0 0.9em; }\n'
+        'nav ol { list-style: none; padding-left: 0; }\n'
+        'nav li { margin: 0 0 0.4em; }\n'
+    )
+    nav_items = '\n'.join(
+        '<li><a href="%s">%s</a></li>' % (ch['href'], xf(ch['title'])) for ch in chapters
+    )
+    nav = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!DOCTYPE html>\n'
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" '
+        'xml:lang="en-GB" lang="en-GB">\n'
+        '<head>\n'
+        '<meta charset="utf-8"/>\n'
+        '<title>Contents</title>\n'
+        '<link rel="stylesheet" type="text/css" href="style.css"/>\n'
+        '</head>\n'
+        '<body>\n'
+        '<nav epub:type="toc" id="toc" role="doc-toc">\n'
+        '<h1>Contents</h1>\n'
+        '<ol>\n%s\n</ol>\n'
+        '</nav>\n'
+        '</body>\n'
+        '</html>\n'
+    ) % nav_items
+    manifest_items = [
+        '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        '<item id="css" href="style.css" media-type="text/css"/>',
+    ]
+    spine_items = []
+    for ch in chapters:
+        manifest_items.append(
+            '<item id="%s" href="%s" media-type="application/xhtml+xml"/>' % (ch['id'], ch['href'])
+        )
+        spine_items.append('<itemref idref="%s"/>' % ch['id'])
+    # dcterms:modified must be UTC with seconds
+    if 'T' not in modified:
+        modified_iso = modified + 'T00:00:00Z'
+    else:
+        modified_iso = modified
+        if not modified_iso.endswith('Z') and '+' not in modified_iso:
+            modified_iso += 'Z'
+    opf = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="en-GB">\n'
+        '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+        '<dc:identifier id="pub-id">%s</dc:identifier>\n'
+        '<dc:title>%s</dc:title>\n'
+        '<dc:creator>%s</dc:creator>\n'
+        '<dc:language>en-GB</dc:language>\n'
+        '<meta property="dcterms:modified">%s</meta>\n'
+        '</metadata>\n'
+        '<manifest>\n%s\n</manifest>\n'
+        '<spine>\n%s\n</spine>\n'
+        '</package>\n'
+    ) % (
+        xf(ident), xf(title), xf(author), xf(modified_iso),
+        '\n'.join(manifest_items), '\n'.join(spine_items)
+    )
+    container = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">\n'
+        '<rootfiles>\n'
+        '<rootfile full-path="EPUB/package.opf" media-type="application/oebps-package+xml"/>\n'
+        '</rootfiles>\n'
+        '</container>\n'
+    )
+    with zipfile.ZipFile(path, 'w') as zf:
+        zi = zipfile.ZipInfo('mimetype')
+        zi.compress_type = zipfile.ZIP_STORED
+        zi.external_attr = 0o644 << 16
+        zf.writestr(zi, b'application/epub+zip')
+        def add(name, data):
+            info = zipfile.ZipInfo(name)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            if isinstance(data, str):
+                data = data.encode('utf-8')
+            zf.writestr(info, data)
+        add('META-INF/container.xml', container)
+        add('EPUB/package.opf', opf)
+        add('EPUB/nav.xhtml', nav)
+        add('EPUB/style.css', css)
+        for ch in chapters:
+            add('EPUB/' + ch['href'], chapter_xhtml(ch['title'], ch['body']))
+
+
+def check_epub(path):
+    """Structural check for a valid EPUB 3 zip. Returns a list of error strings."""
+    from xml.etree import ElementTree as ET
+    errs = []
+    with zipfile.ZipFile(path) as zf:
+        infos = zf.infolist()
+        names = zf.namelist()
+        if not infos or infos[0].filename != 'mimetype':
+            errs.append('mimetype is not the first zip entry')
+        elif infos[0].compress_type != zipfile.ZIP_STORED:
+            errs.append('mimetype must be stored uncompressed')
+        elif zf.read('mimetype') != b'application/epub+zip':
+            errs.append('mimetype payload is not application/epub+zip')
+        if 'META-INF/container.xml' not in names:
+            errs.append('missing META-INF/container.xml')
+            return errs
+        try:
+            root = ET.fromstring(zf.read('META-INF/container.xml'))
+        except ET.ParseError as e:
+            errs.append('container.xml is not well-formed: %s' % e)
+            return errs
+        ns = {'c': 'urn:oasis:names:tc:opendocument:xmlns:container'}
+        rf = root.find('.//c:rootfile', ns)
+        if rf is None or not rf.get('full-path'):
+            errs.append('container.xml has no rootfile')
+            return errs
+        opf_path = rf.get('full-path')
+        if opf_path not in names:
+            errs.append('package document %s is missing' % opf_path)
+            return errs
+        try:
+            pkg = ET.fromstring(zf.read(opf_path))
+        except ET.ParseError as e:
+            errs.append('package.opf is not well-formed: %s' % e)
+            return errs
+        opf_ns = {'o': 'http://www.idpf.org/2007/opf'}
+        if pkg.get('version') != '3.0':
+            errs.append('package version is %s, expected 3.0' % pkg.get('version'))
+        hrefs = []
+        for item in pkg.findall('.//o:manifest/o:item', opf_ns):
+            href = item.get('href')
+            if href:
+                hrefs.append(href)
+                # resolve relative to the OPF directory
+                base = opf_path.rsplit('/', 1)[0] + '/' if '/' in opf_path else ''
+                full = base + href
+                if full not in names:
+                    errs.append('manifest item missing from zip: %s' % full)
+                else:
+                    if href.endswith(('.xhtml', '.opf', '.xml', '.ncx')) or item.get('media-type', '').endswith('xml'):
+                        try:
+                            ET.fromstring(zf.read(full))
+                        except ET.ParseError as e:
+                            errs.append('%s is not well-formed XML: %s' % (full, e))
+        if not any(item.get('properties') and 'nav' in item.get('properties', '').split()
+                   for item in pkg.findall('.//o:manifest/o:item', opf_ns)):
+            errs.append('no EPUB 3 nav document in the manifest')
+        spine = pkg.findall('.//o:spine/o:itemref', opf_ns)
+        if not spine:
+            errs.append('spine is empty')
+    return errs
+
+
+epub_chapters = []
+for q in chron:
+    heading = '%d/30 %s' % (q['n'], q['short'])
+    epub_chapters.append({
+        'id': 'day-%d' % q['n'],
+        'href': 'day-%d.xhtml' % q['n'],
+        'title': heading,
+        'body': plain_text(q['html']),
+    })
+epub_path = os.path.join(ROOT, 'meditations.epub')
+write_meditations_epub(
+    epub_path, epub_chapters, SITE_TITLE, AUTHOR, last_mod,
+    SITE_URL + '/meditations.epub')
+epub_errs = check_epub(epub_path)
+if epub_errs:
+    print('WARNING: meditations.epub structural checks failed:')
+    for e in epub_errs:
+        print('  ', e)
+else:
+    print('meditations.epub: %d chapters, structural check ok' % len(epub_chapters))
+
 
 full = ['# %s' % SITE_TITLE, '', 'By %s. %s' % (AUTHOR, SITE_URL + '/'), '', '## Glossary', '']
 for x in TERMS:

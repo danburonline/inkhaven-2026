@@ -1,5 +1,5 @@
-/* Home intro: "clicking here" copies meditations.txt (every published
-   meditation as plain text, written by tools/build.py) to the clipboard. */
+/* Home export row: copies meditations.txt (every published meditation,
+   written by tools/build.py) to the clipboard. The href is the no-JS fallback. */
 (function () {
   var link = document.querySelector('a.copy-all');
   if (!link) return;
