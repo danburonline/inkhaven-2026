@@ -1443,7 +1443,7 @@ TERMS = [
             'directions, world-line fidelity wins, time included.'
         ),
         short='Work with technology foreseeable today; urgency never trumps world-line fidelity.',
-        sources=['17-synconetics-programme'],
+        sources=['17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='copy-based-survival',

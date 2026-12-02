@@ -101,5 +101,10 @@
   "description": "Day 19 of 30: empirical primacy, the second Synconetics principle. Don't assume what you cannot know; a YES for replacement is a prediction that can be checked.",
   "x": "2127611527545184370",
   "item": "empirical primacy"
+ },
+ "20-insane-maniacal-sense-of-urgency-to-solve-death": {
+  "description": "Day 20 of 30: near-term urgency, the third Synconetics principle. If it exists only in the lab, it doesn't exist; the hurry decides what to work on today.",
+  "x": "2128001064737866157",
+  "item": "near-term urgency"
  }
 }

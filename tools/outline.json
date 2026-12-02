@@ -1151,5 +1151,35 @@
    "label": "Every step a measurement",
    "starts": "OK, so back to the Synconetics programme"
   }
+ ],
+ "20-insane-maniacal-sense-of-urgency-to-solve-death": [
+  {
+   "label": "Near-term urgency",
+   "starts": "The third and final principle"
+  },
+  {
+   "label": "Work on it today",
+   "starts": "As part of the Synconetics programme"
+  },
+  {
+   "label": "The waiting isn't free",
+   "starts": "The example that I'm usually giving"
+  },
+  {
+   "label": "If it exists in the lab",
+   "starts": "The one thing that I usually say here"
+  },
+  {
+   "label": "What I can book today",
+   "starts": "So what can I book today?"
+  },
+  {
+   "label": "I'm dying",
+   "starts": "Now the personal part"
+  },
+  {
+   "label": "Most people are not urgent enough",
+   "starts": "And to bring it back"
+  }
  ]
 }
