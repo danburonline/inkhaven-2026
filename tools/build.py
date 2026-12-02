@@ -814,6 +814,38 @@ def top_anchor(s):
         return m.end()
     return s.index('</header>', a0) + len('</header>')
 
+
+# Optional first-occurrence links in a TL;DR. Wording in essence.json stays plain;
+# test_essence compares .text, so tags are fine as long as the words do not change.
+ESSENCE_LINKS = {
+    '17-synconetics-programme': [
+        ('world-line fidelity', '/18-process-world-line/', 'int'),
+        ('empirical primacy', '/19-abracadabra-is-not-a-brain-mechanism/', 'int'),
+        ('near-term urgency', '/20-insane-maniacal-sense-of-urgency-to-solve-death/', 'int'),
+    ],
+    '20-insane-maniacal-sense-of-urgency-to-solve-death': [
+        ('Near-term urgency', '/glossary/#near-term-urgency', 'ref'),
+        ('fidelity wins', '/18-process-world-line/', 'int', 'fidelity'),
+    ],
+}
+
+def link_essence(escaped, slug):
+    """Wrap listed phrases in escaped essence text. First match only; no rewrite of words."""
+    for item in ESSENCE_LINKS.get(slug, []):
+        needle, href, cls = item[0], item[1], item[2]
+        wrap = item[3] if len(item) > 3 else needle
+        i = escaped.find(needle)
+        if i < 0:
+            print('WARNING: essence link %r not found in %s' % (needle, slug))
+            continue
+        w = escaped.find(wrap, i, i + len(needle))
+        if w < 0:
+            print('WARNING: essence link wrap %r not in %r for %s' % (wrap, needle, slug))
+            continue
+        a = '<a class="%s" href="%s">%s</a>' % (cls, href, wrap)
+        escaped = escaped[:w] + a + escaped[w + len(wrap):]
+    return escaped
+
 def apply_essence(path, slug):
     s = open(path, encoding='utf-8').read()
     orig = s
@@ -833,7 +865,7 @@ def apply_essence(path, slug):
             raise SystemExit('essence for %s has %d words; keep it under 50' % (slug, words))
         m = XC_RE.search(s)
         body = ('<p class="essence-label" id="essence-label">TL;DR</p>'
-                '<p class="essence-text">%s</p>' % html.escape(text, quote=False))
+                '<p class="essence-text">%s</p>' % link_essence(html.escape(text, quote=False), slug))
         if m:
             card = '<aside class="essence" id="sec-essence" aria-labelledby="essence-label">%s%s</aside>' % (body, m.group(0))
             s = s[:m.start()] + card + s[m.end():]

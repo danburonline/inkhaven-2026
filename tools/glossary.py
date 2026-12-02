@@ -173,7 +173,7 @@ TERMS = [
             'means the remaining risk keeps falling fast enough that all the yearly risks add up to a finite total.'
         ),
         short='The goal that no one has to end; halting ageing stops dying but does not solve death.',
-        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme'],
+        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='functional-brain-isolation',
@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='deprivation-view',
@@ -263,7 +263,7 @@ TERMS = [
             'hit by a bus, still gets everybody in the end, only later.'
         ),
         short='Dying halted, so no internal clock runs out; step zero, not yet solving death.',
-        sources=['3-solving-death'],
+        sources=['3-solving-death', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='immortality',
@@ -553,7 +553,7 @@ TERMS = [
             'are, or about where you end up. That the world-line really goes on through such changes is a hypothesis.'
         ),
         short='The world-line never breaks, and nothing is traded against it, enhancement included; at every step it has to be still you.',
-        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism'],
+        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='substrate-independence',
@@ -1397,7 +1397,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(
         slug='phenometronics',
@@ -1437,12 +1437,14 @@ TERMS = [
         pattern=r'near-term urgency',
         sameAs=[],
         text=(
-            'One of the three Synconetics principles (17/30): the programme is about the deaths of people who are still '
+            'One of the three Synconetics principles (17/30, 20/30): the programme is about the deaths of people who are still '
             'alive today, so it must work with technology that is somewhat foreseeable now, even if something more elegant '
-            'becomes available in 50 or 100 years. Urgency does not trump first principles: if the two pull in opposing '
+            'becomes available in 50 or 100 years, and it must work on what can be done today. If something exists only in the '
+            'lab, it does not exist: a lab result is not something you could order or book. The hurry decides what to work on '
+            'today, never what one is allowed to believe. Urgency does not trump first principles: if the two pull in opposing '
             'directions, world-line fidelity wins, time included.'
         ),
-        short='Work with technology foreseeable today; urgency never trumps world-line fidelity.',
+        short='Work on what can be done today; a lab result is not something you can order, and urgency never trumps world-line fidelity.',
         sources=['17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
     ),
     dict(

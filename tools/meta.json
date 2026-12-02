@@ -15,7 +15,7 @@
   "item": "hybrid mind uploading"
  },
  "3-solving-death": {
-  "description": "Day 3 of 30: why I want to solve death, cause versus reason, where the lightbulb analogy breaks, and the deprivation view of why death is bad.",
+  "description": "Day 3 of 30: why I want to solve death, cause versus reason, where the lightbulb analogy breaks, and the deprivation view of why death is bad. Ageing isn't it.",
   "item": "solving death"
  },
  "4-measurements-models-theories": {
@@ -27,11 +27,11 @@
   "item": "transcend humanity"
  },
  "6-substrate-independence": {
-  "description": "Day 6 of 30: the first outcome, substrate independence, in the physical rather than computational sense: independent of biology, never of physics.",
+  "description": "Day 6 of 30: the first outcome, substrate independence, in the physical rather than computational sense: independent of biology, never of physics. Of tissue.",
   "item": "substrate independence"
  },
  "7-augmented-cognition": {
-  "description": "Day 7 of 30: the second outcome of the Ontology, augmented cognition, and why augmentation comes last: a baseline first, so we can see what changed.",
+  "description": "Day 7 of 30: the second outcome of the Ontology, augmented cognition, and why augmentation comes last: a baseline first, so we can see what changed, not first.",
   "item": "augmented cognition"
  },
  "8-collective-mind": {
@@ -45,36 +45,36 @@
   "item": "multiple realisability"
  },
  "10-continuer-migration": {
-  "description": "Day 10 of 30: the second requirement, continuer migration, and the only thing that I care about deeply: the continuity of the human brain.",
+  "description": "Day 10 of 30: the second requirement, continuer migration, and the only thing that I care about deeply: the continuity of the human brain, so it is still you.",
   "item": "continuer migration"
  },
  "11-morphological-independence": {
-  "description": "Day 11 of 30: morphological independence. Who says that a mechanistic neuron is literally the same size as the biological neuron that it replaces?",
+  "description": "Day 11 of 30: morphological independence. Who says that a mechanistic neuron is literally the same size as the biological neuron that it replaces? It need not.",
   "video_duration": "PT16S",
   "video_description": "Animation in five stages, Biological, Biohybrid, Biomimetic, Mechanistic and Smaller: one neuron in the whole brain is replaced until it runs at half the route length and half the carrier speed, so every delay (route length / carrier speed) is kept on the process world-line.",
   "item": "morphological independence"
  },
  "12-distributed-unification": {
-  "description": "Day 12 of 30: distributed unification. Every brain is already distributed, yet unified. How far can this be stretched, and what does the stretching?",
+  "description": "Day 12 of 30: distributed unification. Every brain is already distributed, yet unified. How far can this be stretched, and what does the stretching? The links?",
   "video_duration": "PT24S",
   "video_description": "Animation of three rules for a distributed brain, each with a case that stays one process and one that does not: 1. Join before leave, 2. No spares, 3. No fission.",
   "x": "2125438683243573702",
   "item": "distributed unification"
  },
  "13-brain-centredness": {
-  "description": "Day 13 of 30: brain-centredness, the first axiomatic requirement. Are you just your brain? And what about your body, or your environment?",
+  "description": "Day 13 of 30: brain-centredness, the first axiomatic requirement. Are you just your brain? And what about your body, or your environment? No brain, no you.",
   "x": "2125472977949192375",
   "item": "brain-centredness"
  },
  "14-methodological-physicalism": {
-  "description": "Day 14 of 30: methodological physicalism, the second axiomatic requirement. More a rule than a view, and why my electrode is a functionalist.",
+  "description": "Day 14 of 30: methodological physicalism, the second axiomatic requirement. More a rule than a view, and why my electrode is a functionalist. A lab rule.",
   "video_duration": "PT24S",
   "video_description": "Animation of a tree and its reading on a grid of 5 × 7 cells: different trees give the same T, finer cells make every tree read differently, and a scaffold around a young tree, which cuts whatever leaves it, grows the tree into the letter T.",
   "x": "2125826626118422701",
   "item": "methodological physicalism"
  },
  "15-non-organicism": {
-  "description": "Day 15 of 30: non-organicism, the third axiomatic requirement. Can the physics that biology runs be instantiated in something other than biology?",
+  "description": "Day 15 of 30: non-organicism, the third axiomatic requirement. Can the physics that biology runs be instantiated in something other than biology? Yes, it can.",
   "x": "2126204047166513391",
   "item": "non-organicism"
  },
@@ -92,7 +92,7 @@
  },
  "18-process-world-line": {
   "description": "Day 18 of 30: world-line fidelity, the first Synconetics principle. The process world-line is physical, dynamical, organised and bounded; it must never break.",
-  "video_duration": "PT14S",
+  "video_duration": "PT13S",
   "video_description": "Animation of a single line that ends at the first perturbation it cannot pass, against a bounded process world-line: a bundle of biological and engineered strands of activity, none running the whole length, that returns to its course after a perturbation. The four labels are physical, dynamical, organised and bounded.",
   "x": "2127593371594322251",
   "item": "process world-line"

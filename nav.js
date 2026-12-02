@@ -243,7 +243,7 @@
     location.href = '/' + to.slug + '/';
   });
 
-  fetch('/posts.json?v=7d7b75550f').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
+  fetch('/posts.json?v=ff8a61b01e').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
     order = posts.slice().sort(function (a, b) { return a.n - b.n; });
     build(posts);
   }).catch(function () {});
