@@ -568,6 +568,20 @@ def ensure_extras(path, topics):
         s = s.replace('<article>', '<main>\n    <article>', 1)
         end = '<!-- topics:end -->' if topics else '</article>'
         s = s.replace(end, end + '\n    </main>', 1)
+    # a new post skeleton may omit footer.site; put it after the pager (or main)
+    if '<footer class="site">' not in s:
+        footer = (
+            '    <footer class="site">\n'
+            '      <a href="/">&larr; All posts</a>'
+            '<a href="https://x.com/danburonline">@danburonline</a>\n'
+            '    </footer>\n'
+        )
+        if '<!-- pager:end -->' in s:
+            s = s.replace('<!-- pager:end -->', '<!-- pager:end -->\n' + footer, 1)
+        else:
+            s, n = re.subn(r'</main>\s*', '</main>\n' + footer, s, count=1)
+            if not n:
+                raise SystemExit('could not insert footer.site in %s' % path)
     # the footer's Glossary pill matches the home page one (book icon + label)
     s = re.sub(r'(<footer class="site">\s*<a href="/">[^<]*</a>)(?:<a href="/glossary/">.*?</a>)?', lambda m: m.group(1) + FOOTER_GLOSSARY, s, count=1, flags=re.S)
     open(path, 'w', encoding='utf-8').write(s)
@@ -1883,8 +1897,32 @@ html_files = [ip, os.path.join(gdir, 'index.html'), os.path.join(ROOT, '404.html
 HIGHLIGHT_TAG = '  <script defer src="/highlight.js"></script>\n'
 OUTLINE_TAG = '  <script defer src="/outline.js"></script>\n'
 TITLECOPY_TAG = '  <script defer src="/titlecopy.js"></script>\n'
+# Shared post chrome, in this order, in front of highlight.js. A new post
+# skeleton may omit them (lightbox, previews, the theme toggle, nav, embeds).
+POST_CHROME_SCRIPTS = [
+    ('nav.js', True),
+    ('theme.js', False),
+    ('preview.js', True),
+    ('lightbox.js', True),
+    ('embed-fit.js', True),
+]
 for f in html_files:
     t = open(f, encoding='utf-8').read()
+    if is_post_path(f):
+        changed = False
+        for name, defer in POST_CHROME_SCRIPTS:
+            if ('/' + name) in t:
+                continue
+            tag = '  <script %ssrc="/%s"></script>\n' % ('defer ' if defer else '', name)
+            if '/highlight.js' in t:
+                t, n = re.subn(r'(\s*<script[^>]+src="/highlight\.js)', tag + r'\1', t, count=1)
+                if not n:
+                    t = t.replace('</body>', tag + '</body>', 1)
+            else:
+                t = t.replace('</body>', tag + '</body>', 1)
+            changed = True
+        if changed:
+            open(f, 'w', encoding='utf-8').write(t)
     # every post gets highlight.js (copy link to highlight, #hl= landing)
     if is_post_path(f) and '/highlight.js' not in t:
         t = t.replace('</body>', HIGHLIGHT_TAG + '</body>', 1)
