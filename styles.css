@@ -451,6 +451,24 @@ a.ref {
 a.ref:hover {
   text-decoration: underline;
 }
+/* Running-text refs (glossary terms, names, handles) and every link in a
+   TL;DR keep the surrounding size, line-height and family. Only colour
+   and underline should differ, as they already do for a.int. */
+.essence-text a,
+a.ref.prose {
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  white-space: inherit;
+}
+.essence-text a.ref,
+a.ref.prose {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
 
 /* Link preview cards */
 .pv-card {

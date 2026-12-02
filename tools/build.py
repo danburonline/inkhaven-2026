@@ -824,7 +824,7 @@ ESSENCE_LINKS = {
         ('near-term urgency', '/20-insane-maniacal-sense-of-urgency-to-solve-death/', 'int'),
     ],
     '20-insane-maniacal-sense-of-urgency-to-solve-death': [
-        ('Near-term urgency', '/glossary/#near-term-urgency', 'ref'),
+        ('Near-term urgency', '/glossary/#near-term-urgency', 'ref prose'),
         ('fidelity wins', '/18-process-world-line/', 'int', 'fidelity'),
     ],
 }
