@@ -827,6 +827,9 @@ ESSENCE_LINKS = {
         ('Near-term urgency', '/glossary/#near-term-urgency', 'ref prose'),
         ('fidelity wins', '/18-process-world-line/', 'int', 'fidelity'),
     ],
+    '21-assisted-suicide-with-extra-steps': [
+        ('Copy-based survival', '/glossary/#copy-based-survival', 'ref prose'),
+    ],
 }
 
 def link_essence(escaped, slug):
@@ -1585,6 +1588,10 @@ def plain_text(article_html):
         if re.fullmatch(r'@\w+', tx) and re.fullmatch(r'https://x\.com/\w+/?', href) and href.rstrip('/').split('/')[-1].lower() == tx[1:].lower():
             return tx
         if 'ref' in cls:
+            # Running-text refs (glossary terms, names) keep their words;
+            # bracketed citation labels still expand to the raw URL.
+            if 'prose' in cls and tx and bare(tx) != bare(href):
+                return tx
             return href
         if not tx or bare(tx) == bare(href):
             return href

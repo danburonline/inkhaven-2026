@@ -40,7 +40,7 @@ TERMS = [
             'and is distinguished from classical mind uploading, which treats a copy as survival.'
         ),
         short='The mission: biological and engineered parts carrying one and the same process, with gradual replacement instead of copying.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='classical-mind-uploading',
@@ -55,7 +55,7 @@ TERMS = [
             'a separate instance reconstructed this way as the survival of the original consciousness.'
         ),
         short='Scan, store and simulate a brain on a computer; the series does not treat the resulting copy as survival.',
-        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme'],
+        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='mind-uploading',
@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -113,7 +113,7 @@ TERMS = [
             'uploading.'
         ),
         short='Swapping the brain\'s substrate out piece by piece without destroying the processes it carries.',
-        sources=['0-the-start', '12-distributed-unification'],
+        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='mechanistic-gradual-brain-replacement',
@@ -173,7 +173,7 @@ TERMS = [
             'means the remaining risk keeps falling fast enough that all the yearly risks add up to a finite total.'
         ),
         short='The goal that no one has to end; halting ageing stops dying but does not solve death.',
-        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
+        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='functional-brain-isolation',
@@ -1304,7 +1304,7 @@ TERMS = [
             'only experiments can tell. Possibly it is hybrid, with some aspects on the quantum level and some not.'
         ),
         short='To do science, a scale must not depend on every detail below it; the grain belongs to our models.',
-        sources=['16-scale-separation'],
+        sources=['16-scale-separation', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='physical-intrinsicality',
@@ -1397,7 +1397,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='phenometronics',
@@ -1454,12 +1454,14 @@ TERMS = [
         pattern=r'copy-based survival',
         sameAs=[],
         text=(
-            'One of the three Synconetics rejections (17/30). A copy is a new someone with a head start, the same way a '
-            'baby is a new world-line (5/30); a backup is a copy too (3/30). The programme will not treat scanning, '
-            'storing and simulating a brain as the survival of the original.'
+            'One of the three Synconetics rejections (17/30), and the first and main one (21/30). A copy is a new someone '
+            'with a head start, the same way a baby is a new world-line (5/30); a backup is a copy too (3/30). '
+            'Scan-and-emulate, backups, teleporters and restoring later from a preserved brain are the same in this '
+            'respect: the copy is a new process world-line from the moment it is switched on, and the original dies. '
+            'The programme will not treat this as the survival of the original.'
         ),
-        short='A copy is a new someone with a head start; a backup is a copy too.',
-        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme', '18-process-world-line'],
+        short='A copy is not you, and you die: it is a new process world-line, and a backup is a copy too.',
+        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '21-assisted-suicide-with-extra-steps'],
     ),
     dict(
         slug='existential-gambling',
