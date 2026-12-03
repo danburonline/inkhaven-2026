@@ -110,6 +110,8 @@
  "21-assisted-suicide-with-extra-steps": {
   "description": "Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.",
   "x_pending": true,
-  "item": "copy-based survival"
+  "item": "copy-based survival",
+  "part": "Part 1",
+  "continued": "The visualisation and the rest of this meditation will be posted soon."
  }
 }
