@@ -1181,5 +1181,27 @@
    "label": "Most people are not urgent enough",
    "starts": "And to bring it back"
   }
+ ],
+ "21-assisted-suicide-with-extra-steps": [
+  {
+   "label": "The first rejection",
+   "starts": "Today's item in the Ontology"
+  },
+  {
+   "label": "What it usually means",
+   "starts": "What does it usually mean?"
+  },
+  {
+   "label": "The original gets killed",
+   "starts": "I've spent years discussing this"
+  },
+  {
+   "label": "The faulty teleporter",
+   "starts": "The example that I always bring up"
+  },
+  {
+   "label": "The copy is not you",
+   "starts": "Now I take all your money"
+  }
  ]
 }
