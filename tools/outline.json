@@ -1203,5 +1203,31 @@
    "label": "The copy is not you",
    "starts": "Now I take all your money"
   }
+ ],
+ "22-it-would-say-that-wouldnt-it": [
+  {
+   "label": "The second rejection",
+   "starts": "Today's item in the Ontology"
+  },
+  {
+   "label": "We just don't build on it",
+   "starts": "I'll keep it short"
+  },
+  {
+   "label": "Why so strict?",
+   "starts": "Why so strict?"
+  },
+  {
+   "label": "The abstraction fallacy",
+   "starts": "And then there's Lerchner's"
+  },
+  {
+   "label": "Physical substrate independence",
+   "starts": "So what does the programme build on?"
+  },
+  {
+   "label": "What it costs us",
+   "starts": "What it costs us is convenience"
+  }
  ]
 }

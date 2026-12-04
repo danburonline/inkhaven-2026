@@ -601,7 +601,7 @@ TERMS = [
             'any material other than living cells can do the job is a question for experiments.'
         ),
         short='A mind depends on what its carrier physically does, so whatever does the same will do; independent of biology, never of physics.',
-        sources=['6-substrate-independence'],
+        sources=['6-substrate-independence', '22-it-would-say-that-wouldnt-it'],
     ),
     dict(
         slug='multiple-realisability',
@@ -1225,12 +1225,13 @@ TERMS = [
         pattern=r'computational functionalis|computational kind|capital[- ]F Functionalism|Functionalism \(capital F',
         sameAs=['https://en.wikipedia.org/wiki/Computational_theory_of_mind'],
         text=(
-            'The view that experience comes from the computation a system carries out, whatever it is made of. It is '
-            'listed in the Ontology under what Synconetics rejects; 14/30 calls taking a description of the brain for what '
-            'it is, "Capital-F Functionalism", the abstraction fallacy.'
+            'The view that experience comes from the computation a system carries out, whatever it is made of: the idea '
+            'that consciousness is the running of the right computation, whatever carries it. It is the second of the '
+            'three Synconetics rejections (22/30). The programme does not build on it. 14/30 calls taking a description '
+            'of the brain for what it is, "Capital-F Functionalism", the abstraction fallacy.'
         ),
-        short='Experience from computation alone; listed in the Ontology under what Synconetics rejects.',
-        sources=['14-methodological-physicalism', '15-non-organicism', '16-scale-separation', '17-synconetics-programme'],
+        short='Consciousness as the running of the right computation, whatever carries it; the programme does not build on it.',
+        sources=['14-methodological-physicalism', '15-non-organicism', '16-scale-separation', '17-synconetics-programme', '22-it-would-say-that-wouldnt-it'],
     ),
     dict(
         slug='abstraction-fallacy',
@@ -1245,7 +1246,7 @@ TERMS = [
             '"this is what it is".'
         ),
         short='Lerchner: no computation without a mapmaker; taking the description for the thing.',
-        sources=['6-substrate-independence', '13-brain-centredness', '14-methodological-physicalism', '16-scale-separation'],
+        sources=['6-substrate-independence', '13-brain-centredness', '14-methodological-physicalism', '16-scale-separation', '22-it-would-say-that-wouldnt-it'],
     ),
     dict(
         slug='pancomputationalism',
@@ -1397,7 +1398,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it'],
     ),
     dict(
         slug='phenometronics',

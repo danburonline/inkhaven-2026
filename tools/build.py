@@ -830,6 +830,9 @@ ESSENCE_LINKS = {
     '21-assisted-suicide-with-extra-steps': [
         ('Copy-based survival', '/glossary/#copy-based-survival', 'ref prose'),
     ],
+    '22-it-would-say-that-wouldnt-it': [
+        ('Computational functionalism', '/glossary/#computational-functionalism', 'ref prose'),
+    ],
 }
 
 def link_essence(escaped, slug):

@@ -5,8 +5,30 @@
     <link>https://consciousness.ink/</link>
     <description>Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.</description>
     <language>en-gb</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 -0800</lastBuildDate>
     <atom:link href="https://consciousness.ink/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>22/30 It Would Say That, Wouldn't It? · Meditations on Synthetic Consciousness</title>
+      <link>https://consciousness.ink/22-it-would-say-that-wouldnt-it/</link>
+      <guid isPermaLink="true">https://consciousness.ink/22-it-would-say-that-wouldnt-it/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 -0800</pubDate>
+      <dc:creator>Daniel Burger</dc:creator>
+      <category>mind uploading</category>
+      <category>whole brain emulation</category>
+      <category>substrate independence</category>
+      <category>physical substrate independence</category>
+      <category>computational functionalism</category>
+      <category>abstraction fallacy</category>
+      <category>Synconetics</category>
+      <description>Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.</description>
+      <content:encoded><![CDATA[<p>Today's item in the Ontology is the second rejection of the <a class="int" href="https://consciousness.ink/17-synconetics-programme/">Synconetics programme</a> =&gt; <a class="ref prose" href="https://consciousness.ink/glossary/#computational-functionalism">computational functionalism</a>, so the idea that consciousness is the running of the right computation, whatever carries it (the capital-F kind from <a class="int" href="https://consciousness.ink/14-methodological-physicalism/">day fourteen</a>). <a class="int" href="https://consciousness.ink/21-assisted-suicide-with-extra-steps/">Yesterday's rejection</a> was about <a class="ref prose" href="https://consciousness.ink/glossary/#copy-based-survival">copies</a>, and today's is the assumption that makes people believe that a simulated copy would be somebody in the first place.</p>
+<p>I'll keep it short, as it needs less than one would think. Is it false? I still don't know, and tbh I still don't care that much (<a class="int" href="https://consciousness.ink/17-synconetics-programme/">day seventeen</a>). We just don't build on it, and that's the whole rejection. So this doesn't mean that I reject functionalism with a small f (my electrode is a functionalist, <a class="int" href="https://consciousness.ink/14-methodological-physicalism/">day fourteen</a>), or simulations as a tool (I worked on brain simulations myself), or research on machine consciousness. Nothing in the programme is allowed to depend on it, that's all.</p>
+<p>Why so strict? Well, we have to ask ourselves a few things. How is calculating a process supposed to be(!) that process (<a class="int" href="https://consciousness.ink/6-substrate-independence/">day six</a>)? Should a piece of my brain count as replaced once a simulation of it is plugged in (Moravec's robot surgeon, <a class="int" href="https://consciousness.ink/6-substrate-independence/">same day</a>)? And should anybody put his existence on something that's mostly held as a faith rather than tested as a hypothesis (<a class="int" href="https://consciousness.ink/4-measurements-models-theories/">day four</a>)? In the essay we wrote that mind uploading and whole brain emulation "assume that consciousness can survive as a computational abstraction" (<a class="ref prose" href="https://danburonline.substack.com/p/death-is-an-engineering-challenge">https://danburonline.substack.com/p/death-is-an-engineering-challenge</a>), and that biology is still the only substrate that has been validated empirically. I'd still sign both. I don't see how one could verify that assumption from the outside either, as a simulation of me would tell you that it's conscious in any case.</p>
+<p>And then there's Lerchner's <a class="ref prose" href="https://consciousness.ink/glossary/#abstraction-fallacy">abstraction fallacy</a> (TL;DR: no computation without a mapmaker, <a class="int" href="https://consciousness.ink/14-methodological-physicalism/">day fourteen of the Meditations</a>), which says that if he's right, then the computation sits in my description of the brain =&gt; like the letter T that somebody grew "into" the tree.</p>
+<p>So what does the programme build on? On <a class="int" href="https://consciousness.ink/6-substrate-independence/">day six</a> I called it "<a class="ref prose" href="https://consciousness.ink/glossary/#physical-substrate-independence">physical substrate independence</a>", explaining that a mind (most likely) depends on what its carrier physically does, so whatever does the same will do. And here's why I can afford the rejection: a material that does/harnesses the same physics also runs the same computation along the way, but not the other way round! So if the computational functionalists are right, our replacement parts work anyway. If they're wrong, a simulation doesn't, and ours still might, which gets checked from the inside at every step (a replacement step has a "during" in which somebody can report, <a class="int" href="https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/">day nineteen</a>).</p>
+<p>What it costs us is convenience, as building a part that does the job is a lot harder than calculating one. That's it for today. And if you know of an experiment that could tell a simulation that's conscious from one that only says so, please write to me!</p>
+<p class="part-note">The visualisation and the rest of this meditation will be posted soon.</p>]]></content:encoded>
+    </item>
     <item>
       <title>21/30 Assisted Suicide with Extra Steps · Meditations on Synthetic Consciousness</title>
       <link>https://consciousness.ink/21-assisted-suicide-with-extra-steps/</link>

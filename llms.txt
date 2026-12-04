@@ -86,7 +86,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 - [Brain death](https://consciousness.ink/glossary/#brain-death): Death by neurologic criteria: the body can be kept going, the you is gone.
 - [Methodological physicalism](https://consciousness.ink/glossary/#methodological-physicalism): A rule, not a view: what matters for consciousness has to show up in something that can be measured or done to a brain.
 - [Mechanistic functionalism](https://consciousness.ink/glossary/#mechanistic-functionalism): Piccinini: the mind is the brain's functional organisation, meant mechanistically.
-- [Computational functionalism](https://consciousness.ink/glossary/#computational-functionalism): Experience from computation alone; listed in the Ontology under what Synconetics rejects.
+- [Computational functionalism](https://consciousness.ink/glossary/#computational-functionalism): Consciousness as the running of the right computation, whatever carries it; the programme does not build on it.
 - [Abstraction fallacy](https://consciousness.ink/glossary/#abstraction-fallacy): Lerchner: no computation without a mapmaker; taking the description for the thing.
 - [Pancomputationalism](https://consciousness.ink/glossary/#pancomputationalism): The universe itself computes; rejected in 14/30.
 - [Non-organicism](https://consciousness.ink/glossary/#non-organicism): A non-living carrier is not ruled out in advance; real physics, not a simulation of it.
@@ -128,6 +128,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 - [19/30 Meditations on Synthetic Consciousness: Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/): Day 19 of 30: empirical primacy, the second Synconetics principle. Don't assume what you cannot know; a YES for replacement is a prediction that can be checked.
 - [20/30 Meditations on Synthetic Consciousness: Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/): Day 20 of 30: near-term urgency, the third Synconetics principle. If it exists only in the lab, it doesn't exist; the hurry decides what to work on today.
 - [21/30 Meditations on Synthetic Consciousness: Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/): Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.
+- [22/30 Meditations on Synthetic Consciousness: It Would Say That, Wouldn't It?](https://consciousness.ink/22-it-would-say-that-wouldnt-it/): Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.
 
 ## Optional
 
