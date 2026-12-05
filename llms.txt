@@ -102,7 +102,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 - [Empirical primacy](https://consciousness.ink/glossary/#empirical-primacy): If it matters for consciousness, show what could be measured; when arguments disagree, decide at the bench.
 - [Near-term urgency](https://consciousness.ink/glossary/#near-term-urgency): Work on what can be done today; a lab result is not something you can order, and urgency never trumps world-line fidelity.
 - [Copy-based survival](https://consciousness.ink/glossary/#copy-based-survival): A copy is not you, and you die: it is a new process world-line, and a backup is a copy too.
-- [Existential gambling](https://consciousness.ink/glossary/#existential-gambling): Nobody should have to gamble their existence on a copy, or on something that merely behaves like them.
+- [Existential gambling](https://consciousness.ink/glossary/#existential-gambling): Nobody should have to gamble their existence on untested metaphysics; if the classical-upload bet is lost, that was it for us.
 
 ## Meditations
 
@@ -129,6 +129,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 - [20/30 Meditations on Synthetic Consciousness: Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/): Day 20 of 30: near-term urgency, the third Synconetics principle. If it exists only in the lab, it doesn't exist; the hurry decides what to work on today.
 - [21/30 Meditations on Synthetic Consciousness: Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/): Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.
 - [22/30 Meditations on Synthetic Consciousness: It Would Say That, Wouldn't It?](https://consciousness.ink/22-it-would-say-that-wouldnt-it/): Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.
+- [23/30 Meditations on Synthetic Consciousness: Classical Mind Uploading Is an Existential Risk to Humanity](https://consciousness.ink/23-classical-mind-uploading-is-an-existential-risk-to-humanity/): Day 23 of 30: existential gambling, the third and last Synconetics rejection. If everyone uploads the classical way and the bet is lost, that was it for us.
 
 ## Optional
 

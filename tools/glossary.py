@@ -55,7 +55,7 @@ TERMS = [
             'a separate instance reconstructed this way as the survival of the original consciousness.'
         ),
         short='Scan, store and simulate a brain on a computer; the series does not treat the resulting copy as survival.',
-        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps'],
+        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
     dict(
         slug='mind-uploading',
@@ -113,7 +113,7 @@ TERMS = [
             'uploading.'
         ),
         short='Swapping the brain\'s substrate out piece by piece without destroying the processes it carries.',
-        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps'],
+        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
     dict(
         slug='mechanistic-gradual-brain-replacement',
@@ -173,7 +173,7 @@ TERMS = [
             'means the remaining risk keeps falling fast enough that all the yearly risks add up to a finite total.'
         ),
         short='The goal that no one has to end; halting ageing stops dying but does not solve death.',
-        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps'],
+        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
     dict(
         slug='functional-brain-isolation',
@@ -1398,7 +1398,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
     dict(
         slug='phenometronics',
@@ -1462,7 +1462,7 @@ TERMS = [
             'The programme will not treat this as the survival of the original.'
         ),
         short='A copy is not you, and you die: it is a new process world-line, and a backup is a copy too.',
-        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '21-assisted-suicide-with-extra-steps'],
+        sources=['3-solving-death', '5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
     dict(
         slug='existential-gambling',
@@ -1471,13 +1471,14 @@ TERMS = [
         pattern=r'existential gambling',
         sameAs=[],
         text=(
-            'One of the three Synconetics rejections (17/30), and what the post says holds the other two together. Nobody '
-            'should be forced to gamble their existence on untested metaphysics: a "solution" that only produces a copy, '
+            'The third and last of the three Synconetics rejections (23/30), and what holds the other two together (17/30). '
+            'Nobody should be forced to gamble their existence on untested metaphysics: a "solution" that only produces a copy, '
             'or something that merely behaves like them. 3/30 called that worse than no solution at all, because people '
-            'would walk into it believing that they would go on.'
+            'would walk into it believing that they would go on. If nearly everyone uploads the classical way and the bet is '
+            'lost, that was it for us, and it happened because we wanted to solve death.'
         ),
-        short='Nobody should have to gamble their existence on a copy, or on something that merely behaves like them.',
-        sources=['3-solving-death', '17-synconetics-programme'],
+        short='Nobody should have to gamble their existence on untested metaphysics; if the classical-upload bet is lost, that was it for us.',
+        sources=['3-solving-death', '17-synconetics-programme', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
     ),
 ]
 

@@ -833,6 +833,9 @@ ESSENCE_LINKS = {
     '22-it-would-say-that-wouldnt-it': [
         ('Computational functionalism', '/glossary/#computational-functionalism', 'ref prose'),
     ],
+    '23-classical-mind-uploading-is-an-existential-risk-to-humanity': [
+        ('Existential gambling', '/glossary/#existential-gambling', 'ref prose'),
+    ],
 }
 
 def link_essence(escaped, slug):
