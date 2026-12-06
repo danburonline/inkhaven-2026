@@ -836,6 +836,9 @@ ESSENCE_LINKS = {
     '23-classical-mind-uploading-is-an-existential-risk-to-humanity': [
         ('Existential gambling', '/glossary/#existential-gambling', 'ref prose'),
     ],
+    '24-what-comes-after-solving-death': [
+        ('Phenometronics', '/glossary/#phenometronics', 'ref prose'),
+    ],
 }
 
 def link_essence(escaped, slug):
@@ -1629,7 +1632,13 @@ def plain_text(article_html):
                 for i, li in enumerate(c.find_all('li', recursive=False), 1):
                     t = clean(inline(li))
                     if t:
-                        items.append(('%d. ' % i if c.name == 'ol' else '- ') + t.replace('\n', '\n  '))
+                        if c.name == 'ol':
+                            prefix = '%d. ' % i
+                        elif t[:1] in ('–', '—') or t.startswith('- '):
+                            prefix = ''
+                        else:
+                            prefix = '- '
+                        items.append(prefix + t.replace('\n', '\n  '))
                 if items:
                     blocks.append('\n'.join(items))
             elif c.name in ('p', 'h1', 'h2', 'h3', 'h4', 'blockquote', 'pre', 'figcaption'):

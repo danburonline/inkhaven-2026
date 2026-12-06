@@ -173,7 +173,7 @@ TERMS = [
             'means the remaining risk keeps falling fast enough that all the yearly risks add up to a finite total.'
         ),
         short='The goal that no one has to end; halting ageing stops dying but does not solve death.',
-        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
+        sources=['3-solving-death', '5-transcending-biology', '11-morphological-independence', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='functional-brain-isolation',
@@ -294,7 +294,7 @@ TERMS = [
             'carries the process, but it cannot sidestep measuring.'
         ),
         short='The Ontology\'s second goal: reached at a model that can predict whether experience will change, not only at a full theory.',
-        sources=['4-measurements-models-theories', '5-transcending-biology'],
+        sources=['4-measurements-models-theories', '5-transcending-biology', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='measurement-theory',
@@ -452,7 +452,7 @@ TERMS = [
             'solving death brings and more understanding of consciousness than solving death does.'
         ),
         short='The Ontology\'s third goal: the same world-line going beyond the limits of biology, while the limits of physics stay.',
-        sources=['4-measurements-models-theories', '5-transcending-biology'],
+        sources=['4-measurements-models-theories', '5-transcending-biology', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='limits-of-biology',
@@ -520,7 +520,7 @@ TERMS = [
             'dreamt of without once having thought it.'
         ),
         short='A built carrier need not repeat every limit of the tissue it replaced, so substrate and phenomenology become steerable.',
-        sources=['5-transcending-biology'],
+        sources=['5-transcending-biology', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='lossless-q-storage',
@@ -652,7 +652,7 @@ TERMS = [
             'Ontology\'s order it comes late, after preservation.'
         ),
         short='The second outcome: expanding the baseline of human cognition and conscious experience on a built, steerable carrier; it comes late.',
-        sources=['7-augmented-cognition'],
+        sources=['7-augmented-cognition', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='baseline-first',
@@ -730,7 +730,7 @@ TERMS = [
             'exception. Whether one would then still be around as oneself is left open.'
         ),
         short='The third outcome: a merge into one giant, phenomenally conscious mind with one process world-line, instead of staying individuals.',
-        sources=['8-collective-mind', '12-distributed-unification'],
+        sources=['8-collective-mind', '12-distributed-unification', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='neurophenomenal-structuralism',
@@ -1398,7 +1398,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='phenometronics',
@@ -1408,13 +1408,14 @@ TERMS = [
         pattern=r'Phenometronics',
         sameAs=[],
         text=(
-            'The second programme in the Ontology (17/30), much less clear than Synconetics. It sits between the goals '
+            'The second programme in the Ontology (24/30), still much less clear than Synconetics. It sits between the goals '
             '"understand consciousness" and "transcending humanity", and between the outcomes "augmented cognition" '
             'and "collective mind": what comes after solving death, the steering (a substrate we can build is a '
-            'substrate we can steer).'
+            'substrate we can steer). The September placeholder is "the control science of phenomenal state spaces": '
+            'measure what an experience is like, model it, then steer it, in that order. No principles or rejections yet.'
         ),
-        short='The programme for what comes after solving death: the steering, on to collective mind.',
-        sources=['17-synconetics-programme'],
+        short='The programme for what comes after solving death: the steering, on a substrate we can build.',
+        sources=['17-synconetics-programme', '24-what-comes-after-solving-death'],
     ),
     dict(
         slug='empirical-primacy',

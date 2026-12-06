@@ -274,6 +274,19 @@ h1 {
 .post-date { display: block; margin-bottom: 1.5rem; font-size: 0.95rem; }
 article p { margin: 0 0 1.1rem; }
 article p:last-child { margin-bottom: 0; }
+/* En-dash lists in a meditation: markers live in the markup, so no bullets. */
+article ul.en-list {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+article ul.en-list li {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+article ul.en-list li:last-child { margin-bottom: 0; }
 /* top image / video: a captionless <figure>, spaced like the paragraph it replaced */
 article figure.post-media { margin: 0 0 1.1rem; }
 

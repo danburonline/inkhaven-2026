@@ -1255,5 +1255,31 @@
    "label": "The timescale mismatch",
    "starts": "What I find most interesting"
   }
+ ],
+ "24-what-comes-after-solving-death": [
+  {
+   "label": "The second programme",
+   "starts": "Today's item in the Ontology"
+  },
+  {
+   "label": "The short version",
+   "starts": "The short version:"
+  },
+  {
+   "label": "Why after solving death",
+   "starts": "Why would that come after solving death?"
+  },
+  {
+   "label": "What steering is and isn't",
+   "starts": "What I mean by"
+  },
+  {
+   "label": "17 × 24",
+   "starts": "17 × 24, for example"
+  },
+  {
+   "label": "An order, not principles",
+   "starts": "Principles: none so far"
+  }
  ]
 }
