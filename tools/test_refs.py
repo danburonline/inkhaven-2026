@@ -1,0 +1,147 @@
+"""Short citation labels for bare URLs, and a thinner link set on day 21.
+
+Run after tools/build.py.
+"""
+import re
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+
+X_STATUS_RE = re.compile(
+    r'^https?://(?:www\.)?(?:x|twitter)\.com/(?:[^/]+/status|i/web/status|i/status)/(\d+)',
+    re.I)
+MONTHS_EN = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+             'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+
+def x_snowflake_label(status_id):
+    ts_ms = (int(status_id) >> 22) + 1288834974657
+    dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc)
+    return '[%s %d]' % (MONTHS_EN[dt.month - 1], dt.year)
+
+
+def citation_label(href):
+    m = X_STATUS_RE.match((href or '').strip())
+    if m:
+        return x_snowflake_label(m.group(1))
+    host = (urlparse(href).hostname or '').lower()
+    if host.startswith('www.'):
+        host = host[4:]
+    return '[%s]' % host if host else None
+
+
+def _norm_href(u):
+    u = (u or '').strip()
+    u = re.sub(r'^https?://', '', u, flags=re.I)
+    u = re.sub(r'^www\.', '', u, flags=re.I)
+    return u.rstrip('/')
+
+
+def body_links(soup):
+    art = soup.select_one('article')
+    out = []
+    for a in art.select('a[href]'):
+        if a.find_parent(class_='x-callout') or a.find_parent(class_='tweet-embed') \
+                or a.find_parent(class_='essence') or 'author-link' in (a.get('class') or []) \
+                or 'x-callout' in (a.get('class') or []):
+            continue
+        out.append(a)
+    return out
+
+
+class CitationLabelTests(unittest.TestCase):
+    def test_x_status_uses_utc_month_year(self):
+        # The day-2 post cited from day 21, already labelled [Aug 2025] on day 2.
+        self.assertEqual(
+            citation_label('https://x.com/danburonline/status/1959952683374088678'),
+            '[Aug 2025]')
+        # Same id on twitter.com
+        self.assertEqual(
+            citation_label('https://twitter.com/danburonline/status/1959952683374088678'),
+            '[Aug 2025]')
+
+    def test_hostname_strips_www(self):
+        self.assertEqual(
+            citation_label('https://www.lesswrong.com/posts/RLScTpwc5W2gGGrL9/identity-isn-t-in-specific-atoms'),
+            '[lesswrong.com]')
+        self.assertEqual(
+            citation_label('https://frc.ri.cmu.edu/~hpm/project.archive/general.articles/1986/dualism.html'),
+            '[frc.ri.cmu.edu]')
+        self.assertEqual(
+            citation_label('https://danburonline.substack.com/p/death-is-an-engineering-challenge'),
+            '[danburonline.substack.com]')
+
+
+class BuiltSiteRefTests(unittest.TestCase):
+    def setUp(self):
+        self.day21 = ROOT / '21-assisted-suicide-with-extra-steps' / 'index.html'
+        self.soup = BeautifulSoup(self.day21.read_text(), 'html.parser')
+
+    def test_day_21_bare_urls_use_short_labels(self):
+        expected = {
+            'https://x.com/danburonline/status/1959952683374088678': '[Aug 2025]',
+            'https://frc.ri.cmu.edu/~hpm/project.archive/general.articles/1986/dualism.html': '[frc.ri.cmu.edu]',
+            'https://www.lesswrong.com/posts/RLScTpwc5W2gGGrL9/identity-isn-t-in-specific-atoms': '[lesswrong.com]',
+        }
+        found = {}
+        for a in body_links(self.soup):
+            href = a.get('href')
+            if href in expected:
+                found[href] = a
+        self.assertEqual(set(found), set(expected))
+        for href, label in expected.items():
+            a = found[href]
+            self.assertEqual(a.get_text('', strip=True), label, href)
+            classes = a.get('class') or []
+            self.assertIn('ref', classes, href)
+            self.assertNotIn('prose', classes, href)
+            self.assertIsNone(a.get('title'))
+
+    def test_day_21_keeps_link_prefix_on_moravec(self):
+        html = self.day21.read_text()
+        self.assertIn('(link: <a class="ref" href="https://frc.ri.cmu.edu/~hpm/project.archive/general.articles/1986/dualism.html">[frc.ri.cmu.edu]</a>)', html)
+
+    def test_day_21_body_has_no_repeat_internal_targets(self):
+        hrefs = [a['href'] for a in body_links(self.soup) if not a['href'].startswith('http')]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated internal targets')
+        # A small, helpful set only: first key glossary terms and the main day-18 cross-ref.
+        self.assertLessEqual(len(hrefs), 6)
+        self.assertIn('/glossary/#copy-based-survival', hrefs)
+        self.assertIn('/18-process-world-line/', hrefs)
+
+    def test_no_post_body_link_shows_its_own_url(self):
+        bare = []
+        for page in sorted(ROOT.glob('[0-9]*-*/index.html')):
+            soup = BeautifulSoup(page.read_text(), 'html.parser')
+            if not soup.select_one('article'):
+                continue
+            for a in body_links(soup):
+                href = a.get('href') or ''
+                text = a.get_text('', strip=True)
+                if href.startswith('http') and _norm_href(text) == _norm_href(href):
+                    bare.append((page.parent.name, href, text))
+        self.assertEqual(bare, [], 'body links must use a short label, not the raw URL')
+
+    def test_day_21_embed_has_measured_height(self):
+        wrap = self.soup.select_one('.tweet-embed')
+        self.assertIsNotNone(wrap)
+        dh = wrap.get('data-h') or ''
+        self.assertTrue(dh, 'day 21 tweet-embed needs a measured data-h series')
+        pts = []
+        for part in dh.split(','):
+            w, h = part.split(':')
+            pts.append((int(w), float(h)))
+        self.assertGreaterEqual(len(pts), 2)
+        widths = [w for w, _ in pts]
+        self.assertIn(276, widths)
+        self.assertIn(550, widths)
+        self.assertTrue(all(h > 200 for _, h in pts), 'reserved height should match a long note tweet')
+
+
+if __name__ == '__main__':
+    unittest.main()

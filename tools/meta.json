@@ -110,7 +110,8 @@
  "21-assisted-suicide-with-extra-steps": {
   "description": "Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.",
   "item": "copy-based survival",
-  "x": "2129806699120996695"
+  "x": "2129806699120996695",
+  "embed_h": "276:626,280:628,284:630,288:633,292:635,296:637,300:639,304:642,308:644,312:627,316:610,320:613,324:615,328:617,332:600,336:603,340:605,344:607,348:609,352:612,356:614,360:744,364:747,368:749,372:727,376:729,380:732,384:734,388:736,392:738,396:741,400:743,404:745,408:747,412:750,416:752,420:754,424:756,428:759,432:737,436:739,440:741,444:744,448:746,452:748,456:750,460:729,464:731,468:733,472:735,476:738,480:740,484:742,488:744,492:747,496:749,500:751,504:753,508:756,512:758,516:760,520:738,524:741,528:743,532:745,536:747,540:750,544:752,548:754,550:755"
  },
  "22-it-would-say-that-wouldnt-it": {
   "description": "Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.",

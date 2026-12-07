@@ -1,6 +1,6 @@
 # 23/30 Classical Mind Uploading Is an Existential Risk to Humanity
 
-By Daniel Burger, 4 December 2026, 669 words. Part of [Meditations on Synthetic Consciousness and Hybrid Mind Uploading](https://consciousness.ink/).
+By Daniel Burger, 4 December 2026, 665 words. Part of [Meditations on Synthetic Consciousness and Hybrid Mind Uploading](https://consciousness.ink/).
 
 *Part 1: an early version of this meditation. The visualisation and the rest of this meditation will be posted soon.*
 
@@ -14,7 +14,7 @@ My own route is a bet as well, I know ([days three](https://consciousness.ink/3-
 
 That was about me. Now add everybody else! On [day five](https://consciousness.ink/5-transcending-biology/) I wrote that a humanity which "transcends" via copies has simply ended, with something very convincing left behind, and that this is the risk that I take most seriously. If (nearly) everyone uploads the [classical way](https://consciousness.ink/glossary/#classical-mind-uploading) and the bet is lost, i.e., a copy is a newcomer ([day twenty-one](https://consciousness.ink/21-assisted-suicide-with-extra-steps/)) and/or nobody is home in a simulation ([day twenty-two](https://consciousness.ink/22-it-would-say-that-wouldnt-it/)), then that was it for us, and the ironic part is that it happened bc we wanted to [solve death](https://consciousness.ink/glossary/#solving-death). Hence the title.
 
-And it might be more than "just" an existential risk. In a public essay draft (<https://x.com/danburonline/status/2103997825839235148>) I went through four ways this can go, quick version:
+And it might be more than "just" an existential risk. In a public essay draft ([\[Sep 2026\]](https://x.com/danburonline/status/2103997825839235148)) I went through four ways this can go, quick version:
 
 (1) stable emulation / (2) fast collapse => early trials catch it, people can fix things / (3) stable drift => everything keeps working, but the uploads slowly change in ways their original designers would've counted as losing the person (grim, but on its own no explanation for an empty sky) / (4) delayed-onset collapse, the one I actually worry about => decades of uploads looking fine, the civilisation commits, and only THEN does the damage show. For (4), add the 10s of millions of deaths per year on top, and I find it pretty hard to imagine everyone waiting for a 500-year "soak test" once the first uploads have spent a decade apparently living perfectly good lives. This means that uptake precedes validation, the control group is no longer present, and the system's maintainers are subjected to the same failure as the people they are supposed to monitor. That's my candidate for the Great Filter, IF it also prevents recovery and any further expansion. Would nearly every civilisation end up there? No idea tbh (wanting not to die is about as universal a motive as mortal minds get, I'd guess).
 

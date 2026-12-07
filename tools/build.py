@@ -3,6 +3,7 @@
 Run from the repo root after adding or editing a post: python3 tools/build.py"""
 import html, json, os, re, io, hashlib, zipfile
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_esc
 from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw, ImageFont
@@ -104,6 +105,108 @@ def ensure_social_newtab(path):
         return tag[:-1] + ' target="_blank" rel="noopener">'
     s2, n = SOCIAL_ICON_RE.subn(add_blank, s)
     if n:
+        open(path, 'w', encoding='utf-8').write(s2)
+
+
+X_STATUS_RE = re.compile(
+    r'^https?://(?:www\.)?(?:x|twitter)\.com/(?:[^/]+/status|i/web/status|i/status)/(\d+)',
+    re.I)
+MONTHS_EN = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+             'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+def x_snowflake_label(status_id):
+    """Short [Mon YYYY] label from an X snowflake id, in UTC."""
+    ts_ms = (int(status_id) >> 22) + 1288834974657
+    dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc)
+    return '[%s %d]' % (MONTHS_EN[dt.month - 1], dt.year)
+
+def citation_label(href):
+    """Short citation text for a bare URL: [Mon YYYY] for X, [hostname] otherwise."""
+    if not href:
+        return None
+    m = X_STATUS_RE.match(href.strip())
+    if m:
+        return x_snowflake_label(m.group(1))
+    host = (urlparse(href).hostname or '').lower()
+    if host.startswith('www.'):
+        host = host[4:]
+    return '[%s]' % host if host else None
+
+def _norm_href(u):
+    u = (u or '').strip()
+    u = re.sub(r'^https?://', '', u, flags=re.I)
+    u = re.sub(r'^www\.', '', u, flags=re.I)
+    return u.rstrip('/')
+
+BARE_REF_RE = re.compile(
+    r'<a\b([^>]*\bhref="(https?://[^"]+)"[^>]*)>(https?://[^<]+)</a>',
+    re.I)
+
+def shorten_bare_refs(path):
+    """Replace a body link whose visible text is the URL itself with a short
+    [label], class="ref" (no prose). Preview tooltips stay keyed on the href.
+    Idempotent. Leaves author / essence / x-callout / tweet-embed links alone."""
+    s = open(path, encoding='utf-8').read()
+    m_art = re.search(r'<article\b.*?</article>', s, flags=re.S)
+    if not m_art:
+        return
+
+    def skip_span(art, pos):
+        for cls in ('essence', 'tweet-embed'):
+            for m in re.finditer(r'<[^>]*class="[^"]*\b%s\b[^"]*"[^>]*>' % cls, art):
+                start = m.start()
+                open_tag = m.group(0)
+                name = re.match(r'<(\w+)', open_tag).group(1)
+                close = art.find('</%s>' % name, m.end())
+                if close != -1 and start <= pos < close + len('</%s>' % name):
+                    return True
+        for m in re.finditer(r'<a\b[^>]*class="[^"]*\bx-callout\b[^"]*"[^>]*>', art):
+            close = art.find('</a>', m.end())
+            if close != -1 and m.start() <= pos < close + 4:
+                return True
+        return False
+
+    def in_article(m0):
+        art = m0.group(0)
+
+        def repl(m):
+            attrs, href, text = m.group(1), m.group(2), m.group(3)
+            if skip_span(art, m.start()):
+                return m.group(0)
+            if _norm_href(text) != _norm_href(href):
+                return m.group(0)
+            label = citation_label(href)
+            if not label or text == label:
+                return m.group(0)
+            if re.search(r'\bclass="', attrs):
+                attrs = re.sub(r'\bclass="[^"]*"', 'class="ref"', attrs, count=1)
+            else:
+                attrs = ' class="ref"' + attrs
+            attrs = re.sub(r'\s*\btitle="[^"]*"', '', attrs)
+            return '<a%s>%s</a>' % (attrs, label)
+        return BARE_REF_RE.sub(repl, art)
+
+    s2 = s[:m_art.start()] + in_article(m_art) + s[m_art.end():]
+    if s2 != s:
+        open(path, 'w', encoding='utf-8').write(s2)
+
+def apply_embed_height(path, slug):
+    """Copy a per-post measured tweet-card height series (meta embed_h) onto
+    the .tweet-embed so theme.js can reserve the right space while it loads."""
+    h = META.get(slug, {}).get('embed_h')
+    if not h:
+        return
+    s = open(path, encoding='utf-8').read()
+    orig = s
+
+    def repl(m):
+        tag = m.group(0)
+        if re.search(r'\bdata-h="', tag):
+            return re.sub(r'\bdata-h="[^"]*"', 'data-h="%s"' % h, tag, count=1)
+        return tag[:-1] + ' data-h="%s">' % h
+
+    s2, n = re.subn(r'<div class="tweet-embed"[^>]*>', repl, s, count=1)
+    if n and s2 != orig:
         open(path, 'w', encoding='utf-8').write(s2)
 
 NUM_WRAP_RE = re.compile(r'(<span class="num-wrap">.*?</span>)', re.S)
@@ -1001,6 +1104,8 @@ for d in sorted(os.listdir(ROOT)):
     apply_essence(p, d)
     apply_part_note(p, d)
     apply_outline(p, d)
+    shorten_bare_refs(p)
+    apply_embed_height(p, d)
     soup = BeautifulSoup(open(p, encoding='utf-8').read(), 'html.parser')
     art = soup.find('article')
     h1 = art.find('h1')

@@ -10,8 +10,8 @@
    - Pages carry "Vary: Accept" (Markdown is served on the same URLs), so cache
      lookups use ignoreVary: the cached copy is always the HTML page.
    VERSION and PRECACHE are filled in by tools/build.py. */
-const VERSION = 'efd42a920f';
-const PRECACHE = ["/offline/", "/manifest.webmanifest", "/favicon.svg?v=bd556e1b70", "/theme.js?v=96807dd5d4", "/nav.js?v=2642d22892", "/preview.js?v=857bf56629", "/lightbox.js?v=d9b0f1adcc", "/embed-fit.js?v=d979f65494", "/highlight.js?v=2c738ccc8e", "/outline.js?v=0471b63513", "/titlecopy.js?v=6061043ac7", "/copyall.js?v=0dc2fa633a"];
+const VERSION = '0fb0c94ae9';
+const PRECACHE = ["/offline/", "/manifest.webmanifest", "/favicon.svg?v=bd556e1b70", "/theme.js?v=96807dd5d4", "/nav.js?v=695934039b", "/preview.js?v=857bf56629", "/lightbox.js?v=d9b0f1adcc", "/embed-fit.js?v=d979f65494", "/highlight.js?v=2c738ccc8e", "/outline.js?v=0471b63513", "/titlecopy.js?v=6061043ac7", "/copyall.js?v=0dc2fa633a"];
 const PREFIX = 'ci-';
 const STATIC = PREFIX + 'static-' + VERSION;
 const PAGES = PREFIX + 'pages-' + VERSION;
