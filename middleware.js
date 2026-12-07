@@ -52,8 +52,9 @@ export function wantsMarkdown(accept) {
   return md > html || (md === html && mdAt < htmlAt);
 }
 
-function markdownResponse(body, status, request) {
-  return new Response(request.method === 'HEAD' ? null : body, {
+function markdownResponse(body, status) {
+  // HEAD gets the same body: the platform drops it, but a null body would also drop content-type
+  return new Response(body, {
     status,
     headers: {
       'content-type': MD_TYPE,
@@ -96,7 +97,7 @@ export default async function middleware(request) {
     const res = await load(url.origin, slashed ? path + 'index.md' : path + '/index.md');
     if (res.status === 200) {
       if (!slashed) return;
-      return markdownResponse(await res.text(), 200, request);
+      return markdownResponse(await res.text(), 200);
     }
     if (res.status === 404) {
       let body = FALLBACK_404;
@@ -106,7 +107,7 @@ export default async function middleware(request) {
       } catch (err) {
         // keep the built-in text
       }
-      return markdownResponse(body, 404, request);
+      return markdownResponse(body, 404);
     }
   } catch (err) {
     // fall through to the normal page

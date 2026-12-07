@@ -101,7 +101,7 @@ class NegotiationTests(unittest.TestCase):
             self.assertEqual(o['vary'], 'Accept')
         self.assertEqual(out[0]['body'], '# Home page markdown')
         self.assertEqual(out[1]['body'], '# Glossary markdown')
-        self.assertEqual(out[2]['body'], '')  # HEAD has no body
+        self.assertEqual(out[2]['type'], 'text/markdown; charset=utf-8')  # HEAD keeps the content type
 
     def test_html_and_other_requests_pass_through(self):
         cases = [['GET', SITE + '/', 'text/html'], ['GET', SITE + '/', '*/*'], ['GET', SITE + '/', None],
