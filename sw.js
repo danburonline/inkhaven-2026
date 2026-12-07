@@ -5,9 +5,12 @@
      fallback, so new link previews and posts are never hidden by an old copy.
    - Same-origin static files (scripts, images, icons): stale-while-revalidate.
    - Everything else (other origins such as X embeds, non-GET, video ranges,
-     feeds and text files) is not touched and goes straight to the network.
+     feeds, text files and Accept: text/markdown requests) is not touched and
+     goes straight to the network.
+   - Pages carry "Vary: Accept" (Markdown is served on the same URLs), so cache
+     lookups use ignoreVary: the cached copy is always the HTML page.
    VERSION and PRECACHE are filled in by tools/build.py. */
-const VERSION = '456b31e974';
+const VERSION = 'b58d4ccc11';
 const PRECACHE = ["/offline/", "/manifest.webmanifest", "/favicon.svg?v=bd556e1b70", "/theme.js?v=96807dd5d4", "/nav.js?v=04f4846dba", "/preview.js?v=857bf56629", "/lightbox.js?v=d9b0f1adcc", "/embed-fit.js?v=d979f65494", "/highlight.js?v=2c738ccc8e", "/outline.js?v=0471b63513", "/titlecopy.js?v=6061043ac7", "/copyall.js?v=0dc2fa633a"];
 const PREFIX = 'ci-';
 const STATIC = PREFIX + 'static-' + VERSION;
@@ -55,16 +58,19 @@ async function page(event) {
     return res;
   } catch (err) {
     const url = new URL(req.url);
-    const hit = (await caches.match(req, { ignoreSearch: true }))
-      || (!url.pathname.endsWith('/') && (await caches.match(url.pathname + '/')))
-      || (await caches.match('/offline/'));
+    // ignoreVary: HTML pages are sent with "Vary: Accept" (the server can also
+    // answer Markdown on the same URL), and a cached page must match whatever
+    // Accept header this request carries.
+    const hit = (await caches.match(req, { ignoreSearch: true, ignoreVary: true }))
+      || (!url.pathname.endsWith('/') && (await caches.match(url.pathname + '/', { ignoreVary: true })))
+      || (await caches.match('/offline/', { ignoreVary: true }));
     return hit || Response.error();
   }
 }
 
 async function asset(event) {
   const req = event.request;
-  const hit = await caches.match(req);
+  const hit = await caches.match(req, { ignoreVary: true });
   const net = fetch(req).then((res) => {
     if (storable(res)) {
       const copy = res.clone();
@@ -89,13 +95,16 @@ async function data(event) {
     }
     return res;
   } catch (err) {
-    return (await caches.match(req, { ignoreSearch: true })) || Response.error();
+    return (await caches.match(req, { ignoreSearch: true, ignoreVary: true })) || Response.error();
   }
 }
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Markdown requests (Accept: text/markdown) are for agents: never cache or
+  // answer them from a stored HTML page.
+  if ((req.headers.get('accept') || '').includes('text/markdown')) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.headers.has('range') || url.pathname === '/sw.js') return;

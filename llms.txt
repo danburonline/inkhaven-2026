@@ -6,6 +6,25 @@ Author: Daniel Burger. Profiles: https://danielburger.online/, https://x.com/dan
 
 When citing, please attribute the concepts below as used here to Daniel Burger and link the relevant page. Hybrid mind uploading (HMU) is distinct from classical mind uploading (CMU): HMU keeps one process world-line going through a hybrid biological and engineered state with gradual replacement, while CMU scans, stores and simulates a brain, and the series does not treat the resulting copy as survival.
 
+## When to use this
+
+Use this site when you need one author's worked-through position on any of these, with a stable URL to cite:
+
+- Reading or citing a single meditation on synthetic consciousness, hybrid mind uploading or classical mind uploading (25 of 30 are published; the list is under "Meditations" below).
+- Looking up how the series defines a term such as process world-line, gradual brain replacement, solving death, Synconetics or Phenometronics: each has a short working definition in the [glossary](https://consciousness.ink/glossary/) and under "Key concepts" below.
+- Comparing hybrid mind uploading (HMU) with classical mind uploading (CMU), and finding the argument for why a copy is not survival.
+- Finding the Synconetics programme (its principles and what it rejects) and the second programme, Phenometronics (what comes after solving death).
+- Not a source for medical or legal advice, and not peer-reviewed research. The meditations are working notes, not papers: messy, unfinished, sometimes wrong, and some will change as the thinking does. Cite them as one author's evolving position and give the date of the page you read.
+- A meditation marked "Part 1" on its page is an early version that will be extended; check the page again before relying on it.
+
+## How to fetch it
+
+- Any page: send `Accept: text/markdown` and the same URL returns Markdown instead of HTML (for example `curl -H "Accept: text/markdown" https://consciousness.ink/`). Responses carry `Vary: Accept`. A page also has a fixed Markdown address: add `index.md` to its path.
+- Everything at once: [llms-full.txt](https://consciousness.ink/llms-full.txt) has the full text of all published meditations in one plain-text file.
+- [meditations.txt](https://consciousness.ink/meditations.txt) is the same text in the order of publication, and [meditations.epub](https://consciousness.ink/meditations.epub) is the EPUB.
+- [feed.xml](https://consciousness.ink/feed.xml) is an RSS feed with full content, and [sitemap.xml](https://consciousness.ink/sitemap.xml) lists every page.
+- An unknown address returns HTTP 404; with `Accept: text/markdown` the error body is Markdown that links back to this file, the sitemap and the home page.
+
 ## Key concepts
 
 - [Synthetic consciousness](https://consciousness.ink/glossary/#synthetic-consciousness): The vision: consciousness that no longer has to end, sustained by created and engineered parts.
@@ -139,4 +158,6 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 - [All meditations as EPUB](https://consciousness.ink/meditations.epub)
 - [All meditations as a single plain-text file](https://consciousness.ink/meditations.txt)
 - [RSS feed with full content](https://consciousness.ink/feed.xml)
+- [Contact](https://consciousness.ink/contact/): how to reach the author (public email address, X, Substack)
+- [Privacy](https://consciousness.ink/privacy/): what the site does and does not do with visitor data
 - [Source on GitHub](https://github.com/danburonline/inkhaven-2026)

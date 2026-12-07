@@ -555,6 +555,16 @@ def article_hash(text):
 # same markup as the home page's Glossary pill
 FOOTER_GLOSSARY = '<a href="/glossary/">' + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 1.5 1.5 0 0 0 1.5 1.5H20"/><path d="M8 7.5h8M8 11h6"/></svg>' + '<span>Glossary</span></a>'
 
+# Contact and Privacy pills at the end of every footer.site
+FOOTER_LEGAL = '<a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>'
+
+def add_legal_footer(s):
+    m = re.search(r'<footer class="site">.*?</footer>', s, flags=re.S)
+    if not m or '/privacy/' in m.group(0):
+        return s
+    block = re.sub(r'(\s*)</footer>$', lambda k: FOOTER_LEGAL + k.group(1) + '</footer>', m.group(0))
+    return s[:m.start()] + block + s[m.end():]
+
 def ensure_extras(path, topics):
     """Glossary link in the footer and the Topics line after the article."""
     s = open(path, encoding='utf-8').read()
@@ -584,6 +594,7 @@ def ensure_extras(path, topics):
                 raise SystemExit('could not insert footer.site in %s' % path)
     # the footer's Glossary pill matches the home page one (book icon + label)
     s = re.sub(r'(<footer class="site">\s*<a href="/">[^<]*</a>)(?:<a href="/glossary/">.*?</a>)?', lambda m: m.group(1) + FOOTER_GLOSSARY, s, count=1, flags=re.S)
+    s = add_legal_footer(s)
     open(path, 'w', encoding='utf-8').write(s)
 
 READ_WPM = 230  # twitter:data1 reading time
@@ -639,6 +650,7 @@ def common_head(title, desc, canonical):
         '  <link rel="canonical" href="%s">' % canonical,
         FEED_LINK,
         '  <link rel="alternate" type="text/plain" title="llms.txt" href="%s/llms.txt">' % SITE_URL,
+        '  <link rel="alternate" type="text/markdown" title="Markdown version" href="%sindex.md">' % canonical,
         REL_ME,
         ICONS,
     ]
@@ -1304,12 +1316,32 @@ if nitems:
 else:
     print('WARNING: could not insert ontology items into the home explainer')
 
+s = add_legal_footer(s)
 open(ip, 'w', encoding='utf-8').write(s)
 
 home_desc = HOME_DESC
 home_og_name = write_og(compose_home_og(), ROOT)
 home_og_url = SITE_URL + '/' + home_og_name
 about_terms = [{'@id': GLOSSARY_URL + '#' + x['slug']} for x in TERMS]
+# Product and brand terms first (what the site is called and is about), then every
+# glossary term. Only names that really appear on the site: its own name, its
+# title, the author, the Inkhaven residency it was written for, and the core topics.
+HOME_KEYWORD_LEAD = ['consciousness.ink', SITE_TITLE, 'synthetic consciousness', 'hybrid mind uploading',
+                     'mind uploading', 'daily meditations', 'Synconetics', 'Phenometronics', AUTHOR, 'Inkhaven 2026']
+_term_names = [topic_name(x) for x in TERMS]
+_seen = set()
+HOME_KEYWORDS = []
+for _k in HOME_KEYWORD_LEAD + _term_names:
+    if _k.lower() not in _seen:
+        _seen.add(_k.lower())
+        HOME_KEYWORDS.append(_k)
+# schema.org knowsAbout for the site and series: plain-text topics a reader or an
+# agent can match, limited to topics that are glossary terms.
+_lower_terms = {n.lower() for n in _term_names}
+HOME_KNOWS_ABOUT = [k for k in ['synthetic consciousness', 'hybrid mind uploading', 'classical mind uploading',
+                                'mind uploading', 'whole brain emulation', 'gradual brain replacement',
+                                'Synconetics', 'Phenometronics', 'process world-line', 'solving death']
+                    if k.lower() in _lower_terms]
 home_ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -1317,13 +1349,15 @@ home_ld = {
             '@type': 'WebSite', '@id': WEBSITE_ID, 'name': SITE, 'alternateName': SITE_TITLE,
             'url': SITE_URL + '/', 'description': home_desc, 'inLanguage': 'en-GB',
             'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID},
+            'knowsAbout': HOME_KNOWS_ABOUT, 'keywords': ', '.join(HOME_KEYWORD_LEAD[:6]),
         },
         {
             '@type': ['Blog', 'CreativeWorkSeries'], '@id': BLOG_ID, 'name': SITE_TITLE, 'url': SITE_URL + '/',
             'description': home_desc, 'inLanguage': 'en-GB', 'isPartOf': {'@id': WEBSITE_ID},
             'author': {'@id': PERSON_ID}, 'publisher': {'@id': PERSON_ID},
             'image': image_obj(home_og_url, OG_W, OG_H, SITE_TITLE, home_desc), 'dateModified': last_mod, 'numberOfItems': len(posts),
-            'keywords': ', '.join(topic_name(x) for x in TERMS),
+            'keywords': ', '.join(HOME_KEYWORDS),
+            'knowsAbout': HOME_KNOWS_ABOUT,
             'about': about_terms,
             'blogPost': [{'@type': 'BlogPosting', '@id': q['url'] + '#post', 'headline': q['title'][:110],
                           'url': q['url'], 'datePublished': q['iso'], 'author': {'@id': PERSON_ID}}
@@ -1338,7 +1372,7 @@ home_ld = {
     ] + [term_ref(x) for x in TERMS],
 }
 set_head(ip, common_head(HOME_TITLE, home_desc, SITE_URL + '/') + [
-    '  <meta name="keywords" content="%s">' % html.escape(', '.join(topic_name(x) for x in TERMS)),
+    '  <meta name="keywords" content="%s">' % html.escape(', '.join(HOME_KEYWORDS)),
     '  <meta property="og:type" content="website">',
     '  <meta property="og:title" content="%s">' % html.escape(HOME_TITLE),
     '  <meta property="og:description" content="%s">' % html.escape(home_desc),
@@ -1425,7 +1459,7 @@ gl_body = f'''<body>
 {chr(10).join(sections)}
     </main>
     <footer class="site">
-      <a href="/">&larr; All posts</a><a href="https://x.com/danburonline">@danburonline</a>
+      <a href="/">&larr; All posts</a><a href="https://x.com/danburonline">@danburonline</a>{FOOTER_LEGAL}
     </footer>
   </div>
   <script src="/theme.js"></script>
@@ -1471,6 +1505,59 @@ gl_head = common_head(gl_title, gl_desc, GLOSSARY_URL) + [
 open(os.path.join(gdir, 'index.html'), 'w', encoding='utf-8').write(
     '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n' + '\n'.join(gl_head) + '\n</head>\n' + gl_body)
 
+# ---------------------------------------------------------------------------
+# Contact and privacy pages (content in tools/agentmd.py; same design as the
+# glossary: slim nav, one main column, footer pills).
+import agentmd
+CONTACT_URL = SITE_URL + '/contact/'
+PRIVACY_URL = SITE_URL + '/privacy/'
+INFO_PAGES = []   # (slug, h1, desc, body html, url)
+
+def build_info_page(slug, h1, desc, body_html, page_node):
+    url = SITE_URL + '/' + slug + '/'
+    title = h1 + ' \u00b7 ' + SERIES
+    node = dict(page_node, **{'@id': url, 'url': url, 'name': h1, 'description': desc, 'inLanguage': 'en-GB',
+                              'isPartOf': {'@id': WEBSITE_ID}, 'dateModified': last_mod})
+    graph = {'@context': 'https://schema.org', '@graph': [node, dict(PERSON, email=agentmd.EMAIL)]}
+    head = common_head(title, desc, url) + [
+        '  <meta property="og:type" content="website">',
+        '  <meta property="og:title" content="%s">' % html.escape(title),
+        '  <meta property="og:description" content="%s">' % html.escape(desc),
+        '  <meta property="og:url" content="%s">' % url,
+        '  <meta property="og:site_name" content="%s">' % SITE,
+        '  <meta property="og:locale" content="en_GB">',
+        '  <meta property="og:image" content="%s">' % home_og_url,
+        '  <meta property="og:image:width" content="%s">' % OG_W,
+        '  <meta property="og:image:height" content="%s">' % OG_H,
+        '  <meta property="og:image:type" content="image/jpeg">',
+        '  <meta property="og:image:alt" content="%s">' % html.escape(SITE_TITLE),
+        '  <meta name="twitter:card" content="summary_large_image">',
+        '  <meta name="twitter:site" content="@danburonline">',
+        '  <meta name="twitter:creator" content="@danburonline">',
+        '  <meta name="twitter:title" content="%s">' % html.escape(title),
+        '  <meta name="twitter:description" content="%s">' % html.escape(desc),
+        '  <meta name="twitter:image" content="%s">' % home_og_url,
+        '  <meta name="twitter:image:alt" content="%s">' % html.escape(SITE_TITLE),
+        ld(graph),
+        THEME_HEAD,
+    ]
+    page = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n' + '\n'.join(head) + '\n</head>\n'
+            + '<body>\n  <div class="wrap info">\n' + slim_nav_html() + '\n    <main>\n      <h1>' + html.escape(h1)
+            + '</h1>\n' + body_html + '\n    </main>\n    <footer class="site">\n      <a href="/">&larr; All posts</a>'
+            + FOOTER_GLOSSARY + '<a href="https://x.com/danburonline">@danburonline</a>' + FOOTER_LEGAL
+            + '\n    </footer>\n  </div>\n  <script src="/theme.js"></script>\n</body>\n</html>\n')
+    d = os.path.join(ROOT, slug)
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, 'index.html')
+    open(p, 'w', encoding='utf-8').write(page)
+    INFO_PAGES.append((slug, h1, desc, body_html, url))
+    return p
+
+info_paths = [
+    build_info_page('contact', agentmd.CONTACT_TITLE, agentmd.CONTACT_DESC, agentmd.CONTACT_HTML, {'@type': 'ContactPage', 'mainEntity': {'@id': PERSON_ID}}),
+    build_info_page('privacy', agentmd.PRIVACY_TITLE, agentmd.PRIVACY_DESC, agentmd.PRIVACY_HTML, {'@type': 'WebPage', 'datePublished': agentmd.PRIVACY_UPDATED_ISO}),
+]
+
 # 404 page
 nf_head = [
     '  <meta charset="utf-8">',
@@ -1501,6 +1588,8 @@ smap = ['<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 smap.append('  <url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>' % (SITE_URL, last_mod))
 smap.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (GLOSSARY_URL, last_mod))
+smap.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (CONTACT_URL, last_mod))
+smap.append('  <url><loc>%s</loc><lastmod>%s</lastmod></url>' % (PRIVACY_URL, last_mod))
 smap.append('  <url><loc>%s/meditations.txt</loc><lastmod>%s</lastmod></url>' % (SITE_URL, last_mod))
 smap.append('  <url><loc>%s/meditations.epub</loc><lastmod>%s</lastmod></url>' % (SITE_URL, last_mod))
 for q in posts:
@@ -1557,7 +1646,23 @@ llms = [
     'Hybrid mind uploading (HMU) is distinct from classical mind uploading (CMU): HMU keeps one process '
     'world-line going through a hybrid biological and engineered state with gradual replacement, while CMU '
     'scans, stores and simulates a brain, and the series does not treat the resulting copy as survival.' % AUTHOR, '',
-    '## Key concepts', '',
+    '## When to use this', '',
+    'Use this site when you need one author\'s worked-through position on any of these, with a stable URL to cite:', '',
+    '- Reading or citing a single meditation on synthetic consciousness, hybrid mind uploading or classical mind uploading (%d of 30 are published; the list is under "Meditations" below).' % len(posts),
+    '- Looking up how the series defines a term such as process world-line, gradual brain replacement, solving death, Synconetics or Phenometronics: each has a short working definition in the [glossary](%s) and under "Key concepts" below.' % GLOSSARY_URL,
+    '- Comparing hybrid mind uploading (HMU) with classical mind uploading (CMU), and finding the argument for why a copy is not survival.',
+    '- Finding the Synconetics programme (its principles and what it rejects) and the second programme, Phenometronics (what comes after solving death).',
+    '- Not a source for medical or legal advice, and not peer-reviewed research. The meditations are working notes, not papers: messy, unfinished, sometimes wrong, and some will change as the thinking does. Cite them as one author\'s evolving position and give the date of the page you read.',
+]
+if any(META.get(q['slug'], {}).get('part') for q in posts):
+    llms.append('- A meditation marked "Part 1" on its page is an early version that will be extended; check the page again before relying on it.')
+llms += ['', '## How to fetch it', '',
+    '- Any page: send `Accept: text/markdown` and the same URL returns Markdown instead of HTML (for example `curl -H "Accept: text/markdown" %s/`). Responses carry `Vary: Accept`. A page also has a fixed Markdown address: add `index.md` to its path.' % SITE_URL,
+    '- Everything at once: [llms-full.txt](%s/llms-full.txt) has the full text of all published meditations in one plain-text file.' % SITE_URL,
+    '- [meditations.txt](%s/meditations.txt) is the same text in the order of publication, and [meditations.epub](%s/meditations.epub) is the EPUB.' % (SITE_URL, SITE_URL),
+    '- [feed.xml](%s/feed.xml) is an RSS feed with full content, and [sitemap.xml](%s/sitemap.xml) lists every page.' % (SITE_URL, SITE_URL),
+    '- An unknown address returns HTTP 404; with `Accept: text/markdown` the error body is Markdown that links back to this file, the sitemap and the home page.',
+    '', '## Key concepts', '',
 ]
 for x in TERMS:
     llms.append('- [%s](%s#%s): %s' % (x['name'], GLOSSARY_URL, x['slug'], x['short']))
@@ -1570,6 +1675,8 @@ llms += ['', '## Optional', '',
          '- [All meditations as EPUB](%s/meditations.epub)' % SITE_URL,
          '- [All meditations as a single plain-text file](%s/meditations.txt)' % SITE_URL,
          '- [RSS feed with full content](%s/feed.xml)' % SITE_URL,
+         '- [Contact](%s): how to reach the author (public email address, X, Substack)' % CONTACT_URL,
+         '- [Privacy](%s): what the site does and does not do with visitor data' % PRIVACY_URL,
          '- [Source on GitHub](https://github.com/danburonline/inkhaven-2026)', '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(llms))
 
@@ -1878,6 +1985,103 @@ for q in chron:
 open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write('\n'.join(full))
 
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Markdown for agents. Each HTML page has a build-time .md twin (index.md next
+# to its index.html, 404.md for errors). middleware.js serves it on the same
+# URL when the request says "Accept: text/markdown"; it is also directly
+# fetchable as /<page>/index.md. Built from the same article HTML as the RSS
+# feed, so the text is identical. No em dashes are added.
+def md_write(rel, text):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(text.rstrip('\n') + '\n')
+
+MD_LINKS = [
+    '[Home](%s/)' % SITE_URL, '[Glossary](%s)' % GLOSSARY_URL,
+    '[llms.txt](%s/llms.txt)' % SITE_URL, '[Full text](%s/llms-full.txt)' % SITE_URL,
+    '[RSS](%s/feed.xml)' % SITE_URL, '[Sitemap](%s/sitemap.xml)' % SITE_URL,
+]
+def md_title(q):
+    h = BeautifulSoup(open(q['path'], encoding='utf-8').read(), 'html.parser').select_one('article h1')
+    return '%s/30 %s' % (q['n'], re.sub(r'\s+', ' ', h.get_text(' ')).strip().replace(' ?', '?').replace(' ,', ','))
+MD_TITLE = {q['slug']: md_title(q) for q in posts}
+n_pub = len(posts)
+total_words = sum(q['words'] for q in posts)
+home_soup = BeautifulSoup(open(ip, encoding='utf-8').read(), 'html.parser')
+intro_md = []
+_intro = home_soup.select_one('p.intro')
+if _intro is not None:
+    intro_md.append(agentmd.html_to_md(str(_intro), SITE_URL))
+for _p in home_soup.select('.about-extra > p'):
+    if 'about-items' not in (_p.get('class') or []):
+        intro_md.append(agentmd.html_to_md(str(_p), SITE_URL))
+home_md = ['# %s' % SITE_TITLE, '', '> %s' % home_desc, '',
+           'Published so far: %d meditations (days %d to %d), %s words in total.' % (n_pub, min(q['n'] for q in posts), max(q['n'] for q in posts), format(total_words, ',')), '']
+for b in intro_md:
+    home_md += [b, '']
+home_md += ['## Meditations', '']
+for q in reversed(chron):
+    home_md.append('- [%s](%s) (%s, %s words): %s' % (MD_TITLE[q['slug']], q['url'], q['date'], format(q['words'], ','), q['desc']))
+home_md += ['', '## Glossary', '', 'Working definitions of the terms the meditations use: [%s](%s).' % ('Glossary', GLOSSARY_URL), '',
+            '## For agents and readers', '',
+            '- [llms.txt](%s/llms.txt): summary, when to use this site and how to fetch it' % SITE_URL,
+            '- [llms-full.txt](%s/llms-full.txt): the full text of every meditation' % SITE_URL,
+            '- [meditations.txt](%s/meditations.txt) and [meditations.epub](%s/meditations.epub): everything in one file' % (SITE_URL, SITE_URL),
+            '- [RSS feed](%s/feed.xml) and [sitemap](%s/sitemap.xml)' % (SITE_URL, SITE_URL),
+            '- Any page here returns Markdown when requested with `Accept: text/markdown`.', '',
+            '## About this site', '',
+            '- [Contact](%s)' % CONTACT_URL, '- [Privacy](%s)' % PRIVACY_URL]
+md_write('index.md', '\n'.join(home_md))
+
+for q in posts:
+    soup = BeautifulSoup(open(q['path'], encoding='utf-8').read(), 'html.parser')
+    ess = soup.select_one('.essence-text')
+    xc = soup.select_one('a.x-callout')
+    meta = META.get(q['slug'], {})
+    lines = ['# %s' % MD_TITLE[q['slug']], '',
+             'By %s, %s, %s words. Part of [%s](%s/).' % (AUTHOR, q['date'], format(q['words'], ','), SITE_TITLE, SITE_URL)]
+    if meta.get('part'):
+        lines += ['', '*%s: an early version of this meditation. %s*' % (meta['part'], meta.get('continued', ''))]
+    lines += ['', 'Canonical page: %s' % q['url']]
+    if ess is not None:
+        lines += ['', '> **TL;DR:** ' + agentmd.html_to_md(str(ess), SITE_URL).replace('\n', ' ')]
+    if xc is not None and xc.get('href'):
+        lines += ['', 'Originally posted on X: <%s>' % xc['href']]
+    lines += ['', agentmd.html_to_md(q['html'], SITE_URL)]
+    if q['topics']:
+        lines += ['', '## Topics', '', ', '.join('[%s](%s#%s)' % (topic_name(t), GLOSSARY_URL, t['slug']) for t in q['topics'])]
+    lines += ['', '---', '', ' | '.join(MD_LINKS)]
+    md_write(q['slug'] + '/index.md', '\n'.join(lines))
+
+gl_md = ['# Glossary', '',
+         'Terms as they are used in [%s](%s/) by %s. These are working definitions and will change as the series does.' % (SITE_TITLE, SITE_URL, AUTHOR), '']
+for x in TERMS:
+    gl_md += ['## %s' % x['name'], '', agentmd.html_to_md('<p>%s</p>' % html.escape(x['text']), SITE_URL), '']
+    if x.get('also'):
+        gl_md += ['Also: %s' % ', '.join(x['also']), '']
+    used = [by_slug[sl] for sl in x['sources'] if sl in by_slug]
+    used += [q for q in sorted(posts, key=lambda q: q['n']) if x in q['topics'] and q not in used]
+    used = sorted(used, key=lambda q: q['n'])
+    if used:
+        gl_md += ['Discussed in: ' + ', '.join('[%s/30 %s](%s)' % (q['n'], q['short'], q['url']) for q in used), '']
+gl_md += ['---', '', ' | '.join(MD_LINKS)]
+md_write('glossary/index.md', '\n'.join(gl_md))
+
+for slug, h1, desc, body_html, url in INFO_PAGES:
+    md_write(slug + '/index.md', '\n'.join(['# %s' % h1, '', '> %s' % desc, '', agentmd.html_to_md(body_html, SITE_URL), '', '---', '', ' | '.join(MD_LINKS)]))
+
+md_write('404.md', '\n'.join([
+    '# 404: Page not found', '',
+    'There is no page at the address you requested on %s. The HTTP status of this response is 404.' % SITE, '',
+    'Where to go instead:', '',
+    '- [Home page](%s/): all %d meditations on synthetic consciousness and hybrid mind uploading' % (SITE_URL, n_pub),
+    '- [llms.txt](%s/llms.txt): a summary of the site, what it is for and how to fetch it' % SITE_URL,
+    '- [sitemap.xml](%s/sitemap.xml): every page, for crawlers' % SITE_URL,
+    '- [Glossary](%s)' % GLOSSARY_URL,
+    '- [llms-full.txt](%s/llms-full.txt): the full text of every meditation' % SITE_URL, '',
+    'Every page here can be requested as Markdown with the header `Accept: text/markdown`.']))
+
+# ---------------------------------------------------------------------------
 # PWA: offline page, web app manifest, service worker, versioned script URLs
 off_dir = os.path.join(ROOT, 'offline')
 os.makedirs(off_dir, exist_ok=True)
@@ -1947,7 +2151,7 @@ ASSETS = ['theme.js', 'nav.js', 'preview.js', 'lightbox.js', 'embed-fit.js', 'hi
 ASSET_V = {a: hashlib.sha1(open(os.path.join(ROOT, a), 'rb').read()).hexdigest()[:10] for a in ASSETS}
 ASSET_RE = re.compile(r'(src|href)="/(%s)(?:\?v=[0-9a-f]+)?"' % '|'.join(re.escape(a) for a in ASSETS))
 html_files = [ip, os.path.join(gdir, 'index.html'), os.path.join(ROOT, '404.html'),
-              os.path.join(off_dir, 'index.html')] + [q['path'] for q in posts]
+              os.path.join(off_dir, 'index.html')] + info_paths + [q['path'] for q in posts]
 HIGHLIGHT_TAG = '  <script defer src="/highlight.js"></script>\n'
 OUTLINE_TAG = '  <script defer src="/outline.js"></script>\n'
 TITLECOPY_TAG = '  <script defer src="/titlecopy.js"></script>\n'
