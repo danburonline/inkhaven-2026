@@ -252,7 +252,7 @@
     location.href = '/' + to.slug + '/';
   });
 
-  fetch('/posts.json?v=e0a7331e37').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
+  fetch('/posts.json?v=35c5185eda').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
     // Oldest (0/30 The Start) at the top, newest at the bottom.
     // Shift+arrows already use this same order (left = previous / older).
     order = posts.slice().sort(function (a, b) { return a.n - b.n; });

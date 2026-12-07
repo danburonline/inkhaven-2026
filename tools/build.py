@@ -972,6 +972,9 @@ ESSENCE_LINKS = {
     '24-what-comes-after-solving-death': [
         ('Phenometronics', '/glossary/#phenometronics', 'ref prose'),
     ],
+    '25-operational-consciousness-mechanics': [
+        ('Operational Consciousness Mechanics', '/glossary/#operational-consciousness-mechanics', 'ref prose'),
+    ],
 }
 
 def link_essence(escaped, slug):

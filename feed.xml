@@ -8,6 +8,33 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 -0800</lastBuildDate>
     <atom:link href="https://consciousness.ink/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>25/30 Operationalising Consciousness in a Mechanical Framework · Meditations on Synthetic Consciousness</title>
+      <link>https://consciousness.ink/25-operational-consciousness-mechanics/</link>
+      <guid isPermaLink="true">https://consciousness.ink/25-operational-consciousness-mechanics/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 -0800</pubDate>
+      <dc:creator>Daniel Burger</dc:creator>
+      <category>hybrid mind uploading</category>
+      <category>process world-line</category>
+      <category>gradual brain replacement</category>
+      <category>consciousness engineering</category>
+      <category>Synconetics</category>
+      <category>Phenometronics</category>
+      <category>Operational Consciousness Mechanics</category>
+      <description>Day 25 of 30: Operational Consciousness Mechanics, the Ontology's only framework so far. Operationalising consciousness in a mechanical way, starting from the process world-line as an abstract mathematical object.</description>
+      <content:encoded><![CDATA[<p>Today's Meditation is about an item in the Ontology that's so far "on its own": <a class="ref prose" href="https://consciousness.ink/glossary/#operational-consciousness-mechanics">Operational Consciousness Mechanics</a> (OCM). It sits next to the programmes, of which <a class="ref prose" href="https://consciousness.ink/glossary/#synconetics">Synconetics</a> and <a class="ref prose" href="https://consciousness.ink/glossary/#phenometronics">Phenometronics</a> are part of, and it's currently the only framework. Framework in the sense of "what toolset of things do I need to create and/or define in order to work towards the mission of <a class="ref prose" href="https://consciousness.ink/glossary/#hybrid-mind-uploading">hybrid mind uploading</a>". And one of them is the operationalising of consciousness in a mechanical framework. What does this mean, and where do I come from with this?</p>
+<p>First historically. The <a class="ref prose" href="https://consciousness.ink/glossary/#process-world-line">process world-line</a> got its definition on <a class="int" href="https://consciousness.ink/18-process-world-line/">day eighteen</a> (a physical, dynamical, organised and bounded thing, plus its history through spacetime), and that definition was philosophical and, as I admitted right there, pretty ad hoc. What matters for today is the PS of that day tho =&gt; technically the thing has nothing to do with the brain or with consciousness, as a candle flame has all four properties and so does a hurricane, and "per se it's just an abstract object with certain properties that one can investigate mathematically, before anybody decides what to apply it to". OK, so let's do exactly that:</p>
+<p>Is it a novel mathematical object? I really wanted to write "yes" here, but, as it usually is the case; it's very hard to create novel things... I don't claim that any of the ingredients is mine, but I do claim that I couldn't find the whole thing anywhere else (somebody might have it under another name btw, in some corner of maths that I don't read nor understand, and if you know where, please tell me as I'd rather cite than reinvent the wheel). Here are the ingredients that I found and where one usually finds them:</p>
+<ul class="en-list">
+<li>– The tube =&gt; general relativity, world tubes of extended bodies</li>
+<li>– The inside =&gt; distributions over states, so information geometry and optimal transport (nobody knows the exact microstate of a living brain, and how would one even measure that?!)</li>
+<li>– What holds it together =&gt; pullback attractors, from non-autonomous dynamical systems. Waddington's homeorhesis (talked about on day eighteen of the Meditations) in maths, more or less...</li>
+<li>– When it breaks =&gt; rate-induced tipping (<a class="ref" href="https://arxiv.org/abs/2111.15497">[arxiv.org]</a>), my favourite one, more on it below!</li>
+</ul>
+<p>In a gradual brain replacement procedure the fine-grained state space is exactly what does NOT stay as it gets swapped out piece by piece (a neuronal cell – and whatever replaces it – doesn't even have the same variables to begin with), and the whole thing has to keep running throughout all of it, so the obvious candidate, some path through one fixed space of distributions (or a section of a bundle over the time axis, for the geometers), stops working at the first replaced piece. "Dynamical systems"-people do have words for sameness btw; conjugacy for "the same system", and a factor for "the same at a coarser grain" (which is <a class="int" href="https://consciousness.ink/16-scale-separation/">day sixteen</a> again!), but both of them compare two finished systems, and mine is one system that's being rebuilt while it runs. The same up to WHAT, then? No idea yet tbh. If there's new maths in any of this, I'd bet that it's hiding here (putting four known things into one definition is just bookkeeping, I don't count that).</p>
+<p>That was the defining aspect, so the "pure maths"-part of it. Now, one can also go away from pure maths to applied maths, meaning, into the aspects of it being used within consciousness engineering.</p>
+<p class="part-note">The visualisation and the rest of this meditation will be posted soon.</p>]]></content:encoded>
+    </item>
+    <item>
       <title>24/30 What Comes after Solving Death? · Meditations on Synthetic Consciousness</title>
       <link>https://consciousness.ink/24-what-comes-after-solving-death/</link>
       <guid isPermaLink="true">https://consciousness.ink/24-what-comes-after-solving-death/</guid>

@@ -2,7 +2,7 @@
 
 > Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.
 
-Published so far: 25 meditations (days 0 to 24), 51,486 words in total.
+Published so far: 26 meditations (days 0 to 25), 52,060 words in total.
 
 By [Daniel Burger](https://danielburger.online/). Thirty days of writing for [Inkhaven](https://inkhaven.blog), 11 November to 10 December 2026.
 
@@ -37,6 +37,7 @@ They are working notes, not papers: messy, unfinished, sometimes wrong, and some
 - [22/30 It Would Say That, Wouldn't It?](https://consciousness.ink/22-it-would-say-that-wouldnt-it/) (3 December 2026, 574 words): Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.
 - [23/30 Classical Mind Uploading Is an Existential Risk to Humanity](https://consciousness.ink/23-classical-mind-uploading-is-an-existential-risk-to-humanity/) (4 December 2026, 765 words): Day 23 of 30: existential gambling, the third and last Synconetics rejection. If everyone uploads the classical way and the bet is lost, that was it for us.
 - [24/30 What Comes after Solving Death?](https://consciousness.ink/24-what-comes-after-solving-death/) (5 December 2026, 575 words): Day 24 of 30: Phenometronics, the second programme. What comes after solving death is the steering: a substrate we can build is a substrate we can steer.
+- [25/30 Operationalising Consciousness in a Mechanical Framework](https://consciousness.ink/25-operational-consciousness-mechanics/) (6 December 2026, 574 words): Day 25 of 30: Operational Consciousness Mechanics, the Ontology's only framework so far. Operationalising consciousness in a mechanical way, starting from the process world-line as an abstract mathematical object.
 
 ## Glossary
 

@@ -40,7 +40,7 @@ TERMS = [
             'and is distinguished from classical mind uploading, which treats a copy as survival.'
         ),
         short='The mission: biological and engineered parts carrying one and the same process, with gradual replacement instead of copying.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='classical-mind-uploading',
@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -113,7 +113,7 @@ TERMS = [
             'uploading.'
         ),
         short='Swapping the brain\'s substrate out piece by piece without destroying the processes it carries.',
-        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
+        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='mechanistic-gradual-brain-replacement',
@@ -373,7 +373,7 @@ TERMS = [
             'science mindset, though the measurement problem of consciousness may be solved from this work.'
         ),
         short='Engineering that couples with the living brain so experience can extend across both parts and eventually host synthetic consciousness.',
-        sources=['4-measurements-models-theories'],
+        sources=['4-measurements-models-theories', '25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='biomimetic-neuromorphics',
@@ -1398,7 +1398,7 @@ TERMS = [
             'programme does not belong to the Organisation.'
         ),
         short='A programme under hybrid mind uploading: three principles and three rejections for solving death.',
-        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '24-what-comes-after-solving-death'],
+        sources=['17-synconetics-programme', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '21-assisted-suicide-with-extra-steps', '22-it-would-say-that-wouldnt-it', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '24-what-comes-after-solving-death', '25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='phenometronics',
@@ -1415,7 +1415,26 @@ TERMS = [
             'measure what an experience is like, model it, then steer it, in that order. No principles or rejections yet.'
         ),
         short='The programme for what comes after solving death: the steering, on a substrate we can build.',
-        sources=['17-synconetics-programme', '24-what-comes-after-solving-death'],
+        sources=['17-synconetics-programme', '24-what-comes-after-solving-death', '25-operational-consciousness-mechanics'],
+    ),
+    dict(
+        slug='operational-consciousness-mechanics',
+        proper='Operational Consciousness Mechanics',
+        name='Operational Consciousness Mechanics',
+        also=['OCM'],
+        pattern=r'Operational Consciousness Mechanics|\bOCM\b',
+        sameAs=[],
+        text=(
+            'An item in the Ontology that sits on its own, next to the programmes (25/30), and currently the only framework: '
+            'a toolset of things to create and/or define in order to work towards the mission of hybrid mind uploading. '
+            'One of them is the operationalising of consciousness in a mechanical framework. The process world-line, '
+            'defined on day eighteen, is treated as an abstract mathematical object (a candle flame or a hurricane has '
+            'the same four properties). Its ingredients are known (world tubes, distributions over states, pullback '
+            'attractors, rate-induced tipping); if there is new maths, it may be hiding in what sameness means for one '
+            'system that is being rebuilt while it runs.'
+        ),
+        short='The Ontology\'s only framework so far: a toolset for operationalising consciousness mechanically, towards hybrid mind uploading.',
+        sources=['25-operational-consciousness-mechanics'],
     ),
     dict(
         slug='empirical-primacy',

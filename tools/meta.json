@@ -130,5 +130,12 @@
   "item": "Phenometronics",
   "x": "2129827727842877445",
   "embed_h": "276:820,280:803,284:805,288:808,292:810,296:812,300:795,304:798,308:781,312:764,316:766,320:770,324:771,328:773,332:756,336:759,340:761,344:763,348:746,352:749,356:751,360:908,364:911,368:913,372:895,376:897,380:900,384:902,388:880,392:882,396:885,400:887,404:889,408:891,412:894,416:872,420:874,424:876,428:879,432:861,436:863,440:865,444:868,448:870,452:872,456:874,460:853,464:855,468:857,472:859,476:862,480:864,484:866,488:868,492:851,496:853,500:855,504:857,508:860,512:862,516:840,520:822,524:825,528:827,532:829,536:831,540:834,544:836,548:838,550:839"
+ },
+ "25-operational-consciousness-mechanics": {
+  "description": "Day 25 of 30: Operational Consciousness Mechanics, the Ontology's only framework so far. Operationalising consciousness in a mechanical way, starting from the process world-line as an abstract mathematical object.",
+  "x_pending": true,
+  "item": "Operational Consciousness Mechanics",
+  "part": "Part 1",
+  "continued": "The visualisation and the rest of this meditation will be posted soon."
  }
 }

@@ -258,18 +258,43 @@ class Day24PublishTests(unittest.TestCase):
         self.assertIsNotNone(img)
         self.assertIn('off-the-map', img.get('src', ''))
 
-    def test_no_stubs_remain(self):
+    def test_days_through_24_are_not_stubs(self):
         meta = json.loads((ROOT / 'tools/meta.json').read_text())
         leftover = [slug for slug, m in meta.items()
-                    if any(k in m for k in ('part', 'continued', 'x_pending'))]
+                    if any(k in m for k in ('part', 'continued', 'x_pending'))
+                    and int(slug.split('-', 1)[0]) <= 24]
         self.assertEqual(leftover, [], leftover)
         for page in sorted(ROOT.glob('[0-9]*-*/index.html')):
+            n = int(page.parent.name.split('-', 1)[0])
+            if n >= 25:
+                continue
             soup = BeautifulSoup(page.read_text(), 'html.parser')
             self.assertIsNone(soup.select_one('.post-part'), page.parent.name)
             self.assertIsNone(soup.select_one('article .part-note'), page.parent.name)
         home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
         self.assertNotIn('Part 1', home.get_text())
         self.assertIsNone(home.select_one('.part-note'))
+
+    def test_day_25_is_a_coming_soon_stub(self):
+        slug = '25-operational-consciousness-mechanics'
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta[slug]
+        self.assertEqual(m.get('part'), 'Part 1')
+        self.assertTrue(m.get('x_pending'))
+        self.assertEqual(m.get('continued'),
+                         'The visualisation and the rest of this meditation will be posted soon.')
+        self.assertNotIn('x', m)
+        page = ROOT / slug / 'index.html'
+        soup = BeautifulSoup(page.read_text(), 'html.parser')
+        self.assertEqual(soup.select_one('header.post-header .post-part').get_text(strip=True), 'Part 1')
+        note = soup.select_one('article .part-note')
+        self.assertIsNotNone(note)
+        self.assertEqual(note.get_text(strip=True), m['continued'])
+        self.assertIsNone(soup.select_one('a.x-callout'))
+        self.assertIsNone(soup.select_one('.tweet-embed'))
+        # fade is on the paragraph immediately before the soon-note
+        css = (ROOT / 'styles.css').read_text(encoding='utf-8')
+        self.assertIn('article p:has(+ .part-note)', css)
 
     def test_day_24_x_refs_use_short_labels(self):
         expected = {

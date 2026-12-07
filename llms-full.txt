@@ -550,6 +550,12 @@ The second programme in the Ontology (24/30), still much less clear than Syncone
 
 Source: https://consciousness.ink/glossary/#phenometronics
 
+### Operational Consciousness Mechanics
+
+An item in the Ontology that sits on its own, next to the programmes (25/30), and currently the only framework: a toolset of things to create and/or define in order to work towards the mission of hybrid mind uploading. One of them is the operationalising of consciousness in a mechanical framework. The process world-line, defined on day eighteen, is treated as an abstract mathematical object (a candle flame or a hurricane has the same four properties). Its ingredients are known (world tubes, distributions over states, pullback attractors, rate-induced tipping); if there is new maths, it may be hiding in what sameness means for one system that is being rebuilt while it runs.
+
+Source: https://consciousness.ink/glossary/#operational-consciousness-mechanics
+
 ### Empirical primacy
 
 One of the three Synconetics principles (17/30): the rule from 14/30, now for a whole programme. If somebody says that something matters for consciousness, the question is what could be measured, or what could be done to a brain, so that it shows up (a report counts). "Primacy" adds an order: if two arguments disagree and both sound nice, it should be decided at the bench. What cannot be decided that way remains open.
@@ -1414,3 +1420,32 @@ Principles: none so far. Rejections: none either. Synconetics took six days for 
 And if I had to bet => the Synconetics principles simply stay, bc steering a part of my brain is still replacing a part of my brain (I'd just do it bc I want something, and no longer bc I'm dying), so same line and same checks, and I'd really like a way back.
 
 How far it goes is a whole other post btw (or a whole other series), and tbh I don't know it myself yet.
+
+---
+
+## 25/30 Meditations on Synthetic Consciousness: Operationalising Consciousness in a Mechanical Framework
+
+URL: https://consciousness.ink/25-operational-consciousness-mechanics/
+Author: Daniel Burger
+Published: 2026-12-06
+Topics: hybrid mind uploading, process world-line, gradual brain replacement, consciousness engineering, Synconetics, Phenometronics, Operational Consciousness Mechanics
+
+Today's Meditation is about an item in the Ontology that's so far "on its own": Operational Consciousness Mechanics (OCM). It sits next to the programmes, of which Synconetics and Phenometronics are part of, and it's currently the only framework. Framework in the sense of "what toolset of things do I need to create and/or define in order to work towards the mission of hybrid mind uploading ". And one of them is the operationalising of consciousness in a mechanical framework. What does this mean, and where do I come from with this?
+
+First historically. The process world-line got its definition on day eighteen (a physical, dynamical, organised and bounded thing, plus its history through spacetime), and that definition was philosophical and, as I admitted right there, pretty ad hoc. What matters for today is the PS of that day tho => technically the thing has nothing to do with the brain or with consciousness, as a candle flame has all four properties and so does a hurricane, and "per se it's just an abstract object with certain properties that one can investigate mathematically, before anybody decides what to apply it to". OK, so let's do exactly that:
+
+Is it a novel mathematical object? I really wanted to write "yes" here, but, as it usually is the case; it's very hard to create novel things... I don't claim that any of the ingredients is mine, but I do claim that I couldn't find the whole thing anywhere else (somebody might have it under another name btw, in some corner of maths that I don't read nor understand, and if you know where, please tell me as I'd rather cite than reinvent the wheel). Here are the ingredients that I found and where one usually finds them:
+
+– The tube => general relativity, world tubes of extended bodies
+
+– The inside => distributions over states, so information geometry and optimal transport (nobody knows the exact microstate of a living brain, and how would one even measure that?!)
+
+– What holds it together => pullback attractors, from non-autonomous dynamical systems. Waddington's homeorhesis (talked about on day eighteen of the Meditations) in maths, more or less...
+
+– When it breaks => rate-induced tipping ( [arxiv.org] ), my favourite one, more on it below!
+
+In a gradual brain replacement procedure the fine-grained state space is exactly what does NOT stay as it gets swapped out piece by piece (a neuronal cell – and whatever replaces it – doesn't even have the same variables to begin with), and the whole thing has to keep running throughout all of it, so the obvious candidate, some path through one fixed space of distributions (or a section of a bundle over the time axis, for the geometers), stops working at the first replaced piece. "Dynamical systems"-people do have words for sameness btw; conjugacy for "the same system", and a factor for "the same at a coarser grain" (which is day sixteen again!), but both of them compare two finished systems, and mine is one system that's being rebuilt while it runs. The same up to WHAT, then? No idea yet tbh. If there's new maths in any of this, I'd bet that it's hiding here (putting four known things into one definition is just bookkeeping, I don't count that).
+
+That was the defining aspect, so the "pure maths"-part of it. Now, one can also go away from pure maths to applied maths, meaning, into the aspects of it being used within consciousness engineering.
+
+The visualisation and the rest of this meditation will be posted soon.
