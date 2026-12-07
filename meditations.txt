@@ -702,7 +702,6 @@ The short version: Synconetics is about solving death according to a few princip
 Why would that come after solving death? Because of the one sentence that I keep repeating since September: a substrate we can build is a substrate we can steer (https://x.com/danburonline/status/2100608380771381677). Day five had the long version of it. A carrier that gets built (and is no longer born) can be built differently, so each time a piece of tissue gets swapped for something engineered, that one piece doesn't have to repeat every limit of the tissue that it replaced ... memory first, I'd say, as tissue compresses what it stores and rebuilds what it recalls, and we're so used to it that we hardly count it as a limit. Piece by piece the substrate becomes steerable. And with it the phenomenology (and I mean phenomenology, not just phenomenal space or qualia, but actually phenomenology).
 
 What I mean by "steering", and what I don't:
-
 – Better tools around a person => no, that's Engelbart (1962)
 – Computers that adapt to their user => no, that's DARPA (both on day seven)
 – The phenomenal space itself => yes, e.g. colours that don't exist in the spectrum (we all see one of them already btw, magenta!)

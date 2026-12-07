@@ -240,6 +240,76 @@ class Day23PublishTests(unittest.TestCase):
         self.assertTrue(all(h > 200 for _, h in pts), 'reserved height should match a long note tweet')
 
 
+class Day24PublishTests(unittest.TestCase):
+    def setUp(self):
+        self.page = ROOT / '24-what-comes-after-solving-death' / 'index.html'
+        self.soup = BeautifulSoup(self.page.read_text(), 'html.parser')
+
+    def test_day_24_is_no_longer_a_stub(self):
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta['24-what-comes-after-solving-death']
+        self.assertNotIn('part', m)
+        self.assertNotIn('continued', m)
+        self.assertNotIn('x_pending', m)
+        self.assertEqual(m.get('x'), '2129827727842877445')
+        self.assertIsNone(self.soup.select_one('.post-part'))
+        self.assertIsNone(self.soup.select_one('.part-note'))
+        img = self.soup.select_one('figure.post-media img')
+        self.assertIsNotNone(img)
+        self.assertIn('off-the-map', img.get('src', ''))
+
+    def test_no_stubs_remain(self):
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        leftover = [slug for slug, m in meta.items()
+                    if any(k in m for k in ('part', 'continued', 'x_pending'))]
+        self.assertEqual(leftover, [], leftover)
+        for page in sorted(ROOT.glob('[0-9]*-*/index.html')):
+            soup = BeautifulSoup(page.read_text(), 'html.parser')
+            self.assertIsNone(soup.select_one('.post-part'), page.parent.name)
+            self.assertIsNone(soup.select_one('article .part-note'), page.parent.name)
+        home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
+        self.assertNotIn('Part 1', home.get_text())
+        self.assertIsNone(home.select_one('.part-note'))
+
+    def test_day_24_x_refs_use_short_labels(self):
+        expected = {
+            'https://x.com/danburonline/status/2100608380771381677': '[Sep 2026]',
+            'https://x.com/danburonline/status/2103087394266182045': '[Sep 2026]',
+        }
+        found = {a.get('href'): a for a in body_links(self.soup) if a.get('href') in expected}
+        self.assertEqual(set(found), set(expected))
+        for href, label in expected.items():
+            a = found[href]
+            self.assertEqual(a.get_text('', strip=True), label, href)
+            self.assertIn('ref', a.get('class') or [])
+            self.assertNotIn('prose', a.get('class') or [])
+
+    def test_day_24_body_links_are_first_mention_only(self):
+        hrefs = [a['href'] for a in body_links(self.soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        self.assertLessEqual(len(hrefs), 10)
+        self.assertIn('/glossary/#phenometronics', hrefs)
+        self.assertIn('/17-synconetics-programme/', hrefs)
+        # "day seventeen" must not swallow a nested day-seven link
+        html = self.page.read_text()
+        self.assertNotIn('day seven</a>teen', html)
+
+    def test_day_24_embed_has_measured_height(self):
+        wrap = self.soup.select_one('.tweet-embed')
+        self.assertIsNotNone(wrap)
+        dh = wrap.get('data-h') or ''
+        self.assertTrue(dh, 'day 24 tweet-embed needs a measured data-h series')
+        pts = []
+        for part in dh.split(','):
+            w, h = part.split(':')
+            pts.append((int(w), float(h)))
+        self.assertGreaterEqual(len(pts), 2)
+        widths = [w for w, _ in pts]
+        self.assertIn(276, widths)
+        self.assertIn(550, widths)
+        self.assertTrue(all(h > 200 for _, h in pts), 'reserved height should match a long note tweet')
+
+
 
 if __name__ == '__main__':
     unittest.main()
