@@ -122,7 +122,7 @@ The irreversible end of a conscious process world-line; seen from the engineerin
 
 Also: irreversible end
 
-Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/)
+Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/)
 
 ## Amortality
 
@@ -270,7 +270,7 @@ Discussed in: [5/30 Transcending Biology, but not Physics](https://consciousness
 
 Also: continuity over similarity
 
-Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [10/30 I Care Deeply about the Continuity of the Human Brain](https://consciousness.ink/10-continuer-migration/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [18/30 The Process World-Line](https://consciousness.ink/18-process-world-line/), [19/30 Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/)
+Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [10/30 I Care Deeply about the Continuity of the Human Brain](https://consciousness.ink/10-continuer-migration/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [18/30 The Process World-Line](https://consciousness.ink/18-process-world-line/), [19/30 Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/), [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/)
 
 ## Substrate independence
 
@@ -376,7 +376,7 @@ If one can go back into a past experiential state, one can also decide different
 
 Also: directed acyclic graph of selves
 
-Discussed in: [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/)
+Discussed in: [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/)
 
 ## Distributed unification
 

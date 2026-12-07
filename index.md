@@ -2,7 +2,7 @@
 
 > Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.
 
-Published so far: 25 meditations (days 0 to 24), 50,112 words in total.
+Published so far: 25 meditations (days 0 to 24), 51,369 words in total.
 
 By [Daniel Burger](https://danielburger.online/). Thirty days of writing for [Inkhaven](https://inkhaven.blog), 11 November to 10 December 2026.
 
@@ -33,7 +33,7 @@ They are working notes, not papers: messy, unfinished, sometimes wrong, and some
 - [18/30 The Process World-Line](https://consciousness.ink/18-process-world-line/) (29 November 2026, 2,091 words): Day 18 of 30: world-line fidelity, the first Synconetics principle. The process world-line is physical, dynamical, organised and bounded; it must never break.
 - [19/30 Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/) (30 November 2026, 1,874 words): Day 19 of 30: empirical primacy, the second Synconetics principle. Don't assume what you cannot know; a YES for replacement is a prediction that can be checked.
 - [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/) (1 December 2026, 1,507 words): Day 20 of 30: near-term urgency, the third Synconetics principle. If it exists only in the lab, it doesn't exist; the hurry decides what to work on today.
-- [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/) (2 December 2026, 1,044 words): Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.
+- [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/) (2 December 2026, 2,301 words): Day 21 of 30: copy-based survival, the first of the three Synconetics rejections. A scan-and-emulate copy is not you: you die, and it is a new world-line.
 - [22/30 It Would Say That, Wouldn't It?](https://consciousness.ink/22-it-would-say-that-wouldnt-it/) (3 December 2026, 527 words): Day 22 of 30: computational functionalism, the second of the three Synconetics rejections. The programme does not build on it, whatever a simulation would say.
 - [23/30 Classical Mind Uploading Is an Existential Risk to Humanity](https://consciousness.ink/23-classical-mind-uploading-is-an-existential-risk-to-humanity/) (4 December 2026, 669 words): Day 23 of 30: existential gambling, the third and last Synconetics rejection. If everyone uploads the classical way and the bet is lost, that was it for us.
 - [24/30 What Comes after Solving Death?](https://consciousness.ink/24-what-comes-after-solving-death/) (5 December 2026, 583 words): Day 24 of 30: Phenometronics, the second programme. What comes after solving death is the steering: a substrate we can build is a substrate we can steer.
