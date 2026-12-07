@@ -52,10 +52,11 @@ THEME_HEAD = '''  <meta name="color-scheme" content="light dark">
 # First visit and no-JS: gallery (grid). A saved home-view or ?view= still wins.
 VIEW_HEAD = (
     '  <script>(function(){document.documentElement.classList.add("js");'
-    'try{var m=location.search.match(/[?&]view=(grid|list)(?:&|$)/),'
+    'try{var m=location.search.match(/[?&]view=(grid|list|tldr)(?:&|$)/),'
     'v=m?m[1]:(localStorage.getItem("home-view")||"grid");'
-    'if(v==="grid")document.documentElement.setAttribute("data-home-view","grid");'
-    'else document.documentElement.removeAttribute("data-home-view")}'
+    'if(v!=="grid"&&v!=="list"&&v!=="tldr")v="grid";'
+    'if(v==="list")document.documentElement.removeAttribute("data-home-view");'
+    'else document.documentElement.setAttribute("data-home-view",v)}'
     'catch(e){}})()</script>'
 )
 FEED_LINK = '  <link rel="alternate" type="application/rss+xml" title="%s" href="%s/feed.xml">' % (
@@ -1324,17 +1325,36 @@ for q in posts:
 
 # ---------------------------------------------------------------------------
 # Home
-# Oldest to newest in both list and gallery (they share this one list). The
+# Oldest to newest in list, gallery and TL;DR (they share this one list). The
 # sort menu can still switch to newest-first or by length. Feed and sitemap
 # keep using `posts`, which stays newest first.
+def essence_text_html(path):
+    """Inner HTML of the post's TL;DR paragraph, or '' if it has none."""
+    m = re.search(r'<p class="essence-text">(.*?)</p>',
+                  open(path, encoding='utf-8').read(), flags=re.S)
+    return m.group(1).strip() if m else ''
+
 items = []
 for q in sorted(posts, key=lambda x: x['n']):
-    items.append(f'''        <li data-n="{q['n']}" data-words="{q['words']}" data-search="{html.escape((q['title'] + ' ' + q['date']).lower())}">
+    summary = essence_text_html(q['path'])
+    search = ' '.join((q['title'], q['date'], re.sub(r'<[^>]+>', ' ', summary))).lower()
+    search = re.sub(r'\s+', ' ', html.unescape(search)).strip()
+    tldr = ''
+    if summary:
+        tldr = (
+            f'<aside class="essence essence-solo home-tldr">'
+            f'<p class="essence-label">TL;DR</p>'
+            f'<h2 class="tldr-heading"><a href="/{q["slug"]}/">{q["n"]}/30 {html.escape(q["short"])}</a></h2>'
+            f'<p class="essence-text">{summary}</p>'
+            f'</aside>'
+        )
+    items.append(f'''        <li data-n="{q['n']}" data-words="{q['words']}" data-search="{html.escape(search)}">
           <div class="thumb"><img src="{q['thumb']}" srcset="{q['thumb_srcset']}" sizes="(max-width: 35.99rem) calc(50vw - 1.7rem), 13rem" width="360" height="240" alt="" loading="lazy" decoding="async"></div>
           <div class="post-info">
             <h2 class="title-h"><a class="title" href="/{q['slug']}/" title="{q['n']}/30 {html.escape(q['short'])}"><span class="day">{q['n']}/30</span> <span class="title-text">{html.escape(q['short'])}</span></a></h2>
             <span class="meta"><time datetime="{q['iso']}">{q['date']}</time><span class="dot" aria-hidden="true">&middot;</span>{q['words']:,} words</span>
           </div>
+          {tldr}
         </li>''')
 total = sum(q['words'] for q in posts)
 view_toggle = (
@@ -1350,21 +1370,27 @@ view_toggle = (
     '<rect x="9" y="2.5" width="4.5" height="4.5" rx="0.6"/>'
     '<rect x="2.5" y="9" width="4.5" height="4.5" rx="0.6"/>'
     '<rect x="9" y="9" width="4.5" height="4.5" rx="0.6"/></svg></button>'
+    '<button type="button" class="view-btn" data-view="tldr" aria-pressed="false" aria-label="TL;DR" title="TL;DR">'
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" '
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<rect x="3" y="2.5" width="10" height="11" rx="1.2"/>'
+    '<path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg></button>'
     '</div>'
 )
 view_sync = (
     '      <script>(function(){'
-    'var grid=document.documentElement.getAttribute("data-home-view")==="grid";'
-    'var s=grid?"(max-width: 35.99rem) calc(50vw - 1.7rem), 13rem":"(max-width: 520px) 84px, 108px",'
+    'var view=document.documentElement.getAttribute("data-home-view");'
+    'if(view!=="grid"&&view!=="tldr")view="list";'
+    'var s=view==="grid"?"(max-width: 35.99rem) calc(50vw - 1.7rem), 13rem":"(max-width: 520px) 84px, 108px",'
     'imgs=document.querySelectorAll(".post-list .thumb img");'
     'for(var i=0;i<imgs.length;i++)imgs[i].sizes=s;'
     'var btns=document.querySelectorAll(".view-btn");'
     'for(var i=0;i<btns.length;i++)'
-    'btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-view")===(grid?"grid":"list")?"true":"false");'
+    'btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-view")===view?"true":"false");'
     '})();</script>\n'
 )
 block = ('<!-- posts:start -->\n'
-         f'      <div class="list-tools"><div class="filter-wrap"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><div class="sort-wrap"><select class="sort" aria-label="Sort meditations"><option value="new">Newest first</option><option value="old" selected>Oldest first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select><button type="button" class="sort-btn" aria-label="Sort" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4"/></svg></button></div></div>{view_toggle}<span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
+         f'      <div class="list-tools"><div class="filter-wrap"><input class="filter" type="search" placeholder="Filter meditations" aria-label="Filter meditations"><div class="sort-wrap"><select class="sort" aria-label="Sort meditations"><option value="old" selected>First to last</option><option value="new">Last to first</option><option value="long">Longest first</option><option value="short">Shortest first</option></select><button type="button" class="sort-btn" aria-label="Sort" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4"/></svg></button></div></div>{view_toggle}<span class="list-count" data-total="{len(posts)}">{len(posts)} of 30 published &middot; {total:,} words</span></div>\n'
          '      <ul class="post-list">\n' + '\n'.join(items) + '\n      </ul>\n'
          + view_sync +
          '      <p class="no-match" hidden>No meditations match that.</p>\n'
@@ -2323,7 +2349,7 @@ for f in html_files:
     ensure_social_newtab(f)
     # Homepage HTML defaults to gallery so a first visit (and no-JS) shows it
     # before the VIEW_HEAD script runs. That script still honours a saved
-    # list preference or ?view=list by removing the attribute.
+    # list or TL;DR preference, or ?view=list / ?view=tldr.
     if os.path.abspath(f) == os.path.abspath(ip):
         t = open(f, encoding='utf-8').read()
         t2, n = re.subn(r'<html lang="en-GB"(?: data-home-view="grid")?>',

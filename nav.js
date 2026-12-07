@@ -96,10 +96,11 @@
     var viewBtns = [].slice.call(document.querySelectorAll('.view-btn'));
     var viewGroup = document.querySelector('.view-toggle');
     function currentView() {
-      return document.documentElement.getAttribute('data-home-view') === 'grid' ? 'grid' : 'list';
+      var v = document.documentElement.getAttribute('data-home-view');
+      return (v === 'grid' || v === 'tldr') ? v : 'list';
     }
     function applyView(view, save) {
-      if (view === 'grid') document.documentElement.setAttribute('data-home-view', 'grid');
+      if (view === 'grid' || view === 'tldr') document.documentElement.setAttribute('data-home-view', view);
       else document.documentElement.removeAttribute('data-home-view');
       viewBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
@@ -119,7 +120,10 @@
     if (viewGroup) viewGroup.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      var next = currentView() === 'grid' ? 'list' : 'grid';
+      var order = viewBtns.map(function (b) { return b.getAttribute('data-view'); });
+      var i = order.indexOf(currentView());
+      if (i < 0) i = 0;
+      var next = order[(i + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length];
       applyView(next, true);
       var focus = viewGroup.querySelector('.view-btn[data-view="' + next + '"]');
       if (focus) focus.focus();

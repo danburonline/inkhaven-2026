@@ -1300,6 +1300,7 @@ body:has(.num-wrap.open) .post-nav::before {
   .view-btn { width: 2.75rem; height: 2.75rem; }
 }
 @media (max-width: 40rem) {
+  .list-tools { gap: 0.5rem 0.6rem; }
   .filter-wrap { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1920,6 +1921,95 @@ html[data-home-view="grid"] .post-list li:hover .thumb img { transform: scale(1.
 @media (prefers-reduced-motion: reduce) {
   html[data-home-view="grid"] .post-list li:hover .thumb img { transform: none; }
   html[data-home-view="grid"] .post-list li { transition: none; }
+}
+
+
+/* Home TL;DR view: the same essence cards as on each meditation, stacked,
+   labelled with day number and title, and linking to the post. Thumbs and
+   the list/grid title row stay in the markup for the other views. */
+html[data-home-view="tldr"] .post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+html[data-home-view="tldr"] .post-list li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: default;
+  gap: 0;
+}
+html[data-home-view="tldr"] .post-list li:last-child { border: 0; }
+html[data-home-view="tldr"] .post-list li[hidden] { display: none !important; }
+html[data-home-view="tldr"] .post-list .thumb,
+html[data-home-view="tldr"] .post-list .post-info { display: none; }
+html[data-home-view="tldr"] .post-list li::before,
+html[data-home-view="tldr"] .post-list a.title::after { display: none; }
+html:not([data-home-view="tldr"]) .home-tldr { display: none; }
+html[data-home-view="tldr"] .home-tldr {
+  position: relative;
+  margin: 0;
+}
+html[data-home-view="tldr"] .essence-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html[data-home-view="tldr"] .tldr-heading {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: inherit;
+}
+html[data-home-view="tldr"] .tldr-heading a {
+  color: inherit;
+  text-decoration: none;
+}
+html[data-home-view="tldr"] .tldr-heading a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+html[data-home-view="tldr"] .tldr-heading a:focus { outline: none; }
+html[data-home-view="tldr"] .tldr-heading a:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* The title link covers the card; glossary links in the summary sit above it. */
+html[data-home-view="tldr"] .tldr-heading a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+html[data-home-view="tldr"] .tldr-heading a:focus-visible::after {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+html[data-home-view="tldr"] .essence-text {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: left;
+  hyphens: manual;
+}
+html[data-home-view="tldr"] .essence-text a { position: relative; z-index: 3; }
+html[data-home-view="tldr"] .home-tldr:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--muted) 50%, transparent);
+}
+@media (max-width: 520px) {
+  html[data-home-view="tldr"] .essence-text { font-size: 1rem; }
+  html[data-home-view="tldr"] .tldr-heading { font-size: 1rem; }
 }
 
 
