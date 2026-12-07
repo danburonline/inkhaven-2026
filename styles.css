@@ -659,6 +659,46 @@ footer.site {
   }
 }
 
+/* Contact and Privacy: a quiet line under the pill row, not more pills. */
+footer.site .footer-legal {
+  flex: 1 0 100%;
+  width: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+footer.site .footer-legal a {
+  display: inline;
+  align-items: inherit;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  transition: none;
+}
+footer.site .footer-legal a:hover,
+footer.site .footer-legal a:focus-visible {
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+footer.site .footer-legal a:focus { outline: none; }
+footer.site .footer-legal a:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+footer.site .footer-legal .sep { color: var(--muted); }
+
 /* Theme toggle (Auto / Light / Dark) */
 .back { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .theme-toggle {

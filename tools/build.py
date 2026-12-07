@@ -555,14 +555,24 @@ def article_hash(text):
 # same markup as the home page's Glossary pill
 FOOTER_GLOSSARY = '<a href="/glossary/">' + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 1.5 1.5 0 0 0 1.5 1.5H20"/><path d="M8 7.5h8M8 11h6"/></svg>' + '<span>Glossary</span></a>'
 
-# Contact and Privacy pills at the end of every footer.site
-FOOTER_LEGAL = '<a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>'
+# Contact and Privacy sit under the footer pills, as a quiet line of text
+# links (not more pills). A middle dot separates them.
+FOOTER_LEGAL = (
+    '<p class="footer-legal">'
+    '<a href="/contact/">Contact</a>'
+    '<span class="sep" aria-hidden="true"> \u00b7 </span>'
+    '<a href="/privacy/">Privacy</a>'
+    '</p>'
+)
 
 def add_legal_footer(s):
     m = re.search(r'<footer class="site">.*?</footer>', s, flags=re.S)
-    if not m or '/privacy/' in m.group(0):
+    if not m:
         return s
-    block = re.sub(r'(\s*)</footer>$', lambda k: FOOTER_LEGAL + k.group(1) + '</footer>', m.group(0))
+    block = m.group(0)
+    block = re.sub(r'<p class="footer-legal">.*?</p>', '', block, flags=re.S)
+    block = re.sub(r'<a href="/(?:contact|privacy)/">[^<]*</a>', '', block)
+    block = re.sub(r'(\s*)</footer>$', lambda k: FOOTER_LEGAL + k.group(1) + '</footer>', block)
     return s[:m.start()] + block + s[m.end():]
 
 def ensure_extras(path, topics):

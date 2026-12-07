@@ -315,9 +315,22 @@ class InfoPagesTests(unittest.TestCase):
             str(p.relative_to(ROOT)) for p in POSTS]
         for rel in pages:
             soup = BeautifulSoup(read(rel), 'html.parser')
-            hrefs = [a['href'] for a in soup.select('footer.site a[href]')]
-            self.assertIn('/contact/', hrefs, rel)
-            self.assertIn('/privacy/', hrefs, rel)
+            legal = soup.select_one('footer.site .footer-legal')
+            self.assertIsNotNone(legal, rel)
+            self.assertEqual([a['href'] for a in legal.select('a[href]')], ['/contact/', '/privacy/'], rel)
+            self.assertIn('\u00b7', legal.get_text(), rel)
+            # they are a text line under the pills, not more pills in the button row
+            row = [a['href'] for a in soup.select('footer.site > a[href]')]
+            self.assertNotIn('/contact/', row, rel)
+            self.assertNotIn('/privacy/', row, rel)
+
+    def test_home_action_buttons_are_unchanged(self):
+        footer = BeautifulSoup(read('index.html'), 'html.parser').select_one('footer.site')
+        self.assertIsNotNone(footer.select_one('a.export-epub[href="/meditations.epub"]'))
+        self.assertIsNotNone(footer.select_one('a.copy-all[href="/meditations.txt"]'))
+        self.assertEqual([a['href'] for a in footer.select(':scope > a')],
+                         ['/meditations.epub', '/meditations.txt'])
+        self.assertNotIn('\u2014', str(footer))
 
     def test_sitemap_lists_them(self):
         sm = read('sitemap.xml')
