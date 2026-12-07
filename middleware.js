@@ -52,15 +52,24 @@ export function wantsMarkdown(accept) {
   return md > html || (md === html && mdAt < htmlAt);
 }
 
-function markdownResponse(body, status, head) {
-  const headers = {
-    'content-type': MD_TYPE,
-    vary: 'Accept',
-    'cache-control': 'public, max-age=0, must-revalidate',
-    'x-content-type-options': 'nosniff',
-  };
-  if (head) headers['content-length'] = String(new TextEncoder().encode(body).length);
-  return new Response(head ? null : body, { status, headers });
+function markdownResponse(body, status) {
+  return new Response(body, {
+    status,
+    headers: {
+      'content-type': MD_TYPE,
+      vary: 'Accept',
+      'cache-control': 'public, max-age=0, must-revalidate',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
+
+// Vercel drops content-type from a bodyless response made here, so a HEAD request
+// for an existing page is rewritten to the static .md file instead (the platform
+// then adds that file's real headers). This is what NextResponse.rewrite and
+// @vercel/functions rewrite() send.
+function rewriteTo(url) {
+  return new Response(null, { headers: { 'x-middleware-rewrite': String(url) } });
 }
 
 const FALLBACK_404 = [
@@ -95,7 +104,8 @@ export default async function middleware(request) {
     const res = await load(url.origin, slashed ? path + 'index.md' : path + '/index.md');
     if (res.status === 200) {
       if (!slashed) return;
-      return markdownResponse(await res.text(), 200, request.method === 'HEAD');
+      if (request.method === 'HEAD') return rewriteTo(url.origin + path + 'index.md');
+      return markdownResponse(await res.text(), 200);
     }
     if (res.status === 404) {
       let body = FALLBACK_404;
@@ -105,7 +115,7 @@ export default async function middleware(request) {
       } catch (err) {
         // keep the built-in text
       }
-      return markdownResponse(body, 404, request.method === 'HEAD');
+      return markdownResponse(body, 404);
     }
   } catch (err) {
     // fall through to the normal page

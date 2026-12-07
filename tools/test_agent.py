@@ -48,7 +48,7 @@ async function run(method, url, accept) {
   const headers = accept === null ? {} : { accept };
   const res = await mod.default(new Request(url, { method, headers }));
   if (res === undefined) return { passthrough: true, calls: calls.splice(0) };
-  return { status: res.status, type: res.headers.get('content-type'), vary: res.headers.get('vary'),
+  return { status: res.status, rewrite: res.headers.get('x-middleware-rewrite'), type: res.headers.get('content-type'), vary: res.headers.get('vary'),
            body: await res.text(), calls: calls.splice(0) };
 }
 const cases = JSON.parse(process.argv[4]);
@@ -95,14 +95,14 @@ class NegotiationTests(unittest.TestCase):
         out = self.run_node(self.FILES, [['GET', SITE + '/', 'text/markdown'],
                                          ['GET', SITE + '/glossary/', 'text/markdown, text/html;q=0.5'],
                                          ['HEAD', SITE + '/', 'text/markdown']])['out']
-        for o in out:
+        for o in out[:2]:
             self.assertEqual(o['status'], 200)
             self.assertTrue(o['type'].startswith('text/markdown'), o)
             self.assertEqual(o['vary'], 'Accept')
         self.assertEqual(out[0]['body'], '# Home page markdown')
         self.assertEqual(out[1]['body'], '# Glossary markdown')
-        self.assertEqual(out[2]['type'], 'text/markdown; charset=utf-8')  # HEAD keeps the content type
-        self.assertEqual(out[2]['body'], '')
+        # HEAD: rewritten to the static file, which carries the real headers
+        self.assertEqual(out[2]['rewrite'], SITE + '/index.md')
 
     def test_html_and_other_requests_pass_through(self):
         cases = [['GET', SITE + '/', 'text/html'], ['GET', SITE + '/', '*/*'], ['GET', SITE + '/', None],
