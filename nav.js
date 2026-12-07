@@ -247,9 +247,11 @@
     location.href = '/' + to.slug + '/';
   });
 
-  fetch('/posts.json?v=d1d1ef7627').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
+  fetch('/posts.json?v=f312639589').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (posts) {
+    // Oldest (0/30 The Start) at the top, newest at the bottom.
+    // Shift+arrows already use this same order (left = previous / older).
     order = posts.slice().sort(function (a, b) { return a.n - b.n; });
-    build(posts);
+    build(order);
   }).catch(function () {});
 
   // Previous / next line: fade a title only when it actually overflows.
