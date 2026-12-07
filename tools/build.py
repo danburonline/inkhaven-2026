@@ -49,14 +49,19 @@ CSS_INLINE = min_css(open(os.path.join(ROOT, 'styles.css'), encoding='utf-8').re
 THEME_HEAD = '''  <meta name="color-scheme" content="light dark">
   <script>(function(){var r=document.documentElement;window.__inkTheme=function(t){var x=t==='light'||t==='dark',m=document.querySelectorAll('meta[name="theme-color"]'),c=document.querySelector('meta[name="color-scheme"]');if(x){r.setAttribute('data-theme',t);r.style.colorScheme=t}else{r.removeAttribute('data-theme');r.style.removeProperty('color-scheme')}for(var i=0;i<m.length;i++){m[i].content=x?(t==='dark'?'#15130f':'#f6f1e8'):(i===0?'#f6f1e8':'#15130f');if(x)m[i].removeAttribute('media');else m[i].setAttribute('media','(prefers-color-scheme: '+(i===0?'light':'dark')+')')}if(c)c.content=x?t:'light dark'};var t='auto';try{t=localStorage.getItem('theme')||'auto'}catch(e){}window.__inkTheme(t)})()</script>
   <style>%s</style>''' % CSS_INLINE
-# First visit and no-JS: gallery (grid). A saved home-view or ?view= still wins.
+# First visit and no-JS: gallery (grid), first-to-last sort. A saved
+# home-view / home-sort or ?view= / ?sort= still wins.
 VIEW_HEAD = (
     '  <script>(function(){document.documentElement.classList.add("js");'
     'try{var m=location.search.match(/[?&]view=(grid|list|tldr)(?:&|$)/),'
     'v=m?m[1]:(localStorage.getItem("home-view")||"grid");'
     'if(v!=="grid"&&v!=="list"&&v!=="tldr")v="grid";'
     'if(v==="list")document.documentElement.removeAttribute("data-home-view");'
-    'else document.documentElement.setAttribute("data-home-view",v)}'
+    'else document.documentElement.setAttribute("data-home-view",v);'
+    'var sm=location.search.match(/[?&]sort=(old|new|long|short)(?:&|$)/),'
+    's=sm?sm[1]:(localStorage.getItem("home-sort")||"old");'
+    'if(s!=="old"&&s!=="new"&&s!=="long"&&s!=="short")s="old";'
+    'document.documentElement.setAttribute("data-home-sort",s)}'
     'catch(e){}})()</script>'
 )
 FEED_LINK = '  <link rel="alternate" type="application/rss+xml" title="%s" href="%s/feed.xml">' % (
@@ -1387,6 +1392,13 @@ view_sync = (
     'var btns=document.querySelectorAll(".view-btn");'
     'for(var i=0;i<btns.length;i++)'
     'btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-view")===view?"true":"false");'
+    'var sortEl=document.querySelector(".sort"),list=document.querySelector(".post-list"),'
+    'k=document.documentElement.getAttribute("data-home-sort");'
+    'if(k!=="new"&&k!=="long"&&k!=="short")k="old";'
+    'if(sortEl){sortEl.value=k;for(var i=0;i<sortEl.options.length;i++)sortEl.options[i].selected=sortEl.options[i].value===k}'
+    'if(list&&k!=="old"){var key=k==="new"||k==="old"?"data-n":"data-words",dir=k==="old"||k==="short"?1:-1,'
+    'lis=[].slice.call(list.querySelectorAll("li"));'
+    'lis.sort(function(a,b){return dir*(+a.getAttribute(key)-+b.getAttribute(key))}).forEach(function(li){list.appendChild(li)})}'
     '})();</script>\n'
 )
 block = ('<!-- posts:start -->\n'

@@ -27,6 +27,19 @@ console.log(JSON.stringify(cases.map((c) => resolve(c[0], c[1]))));
 '''
 
 
+# Mirrors the sort half of VIEW_HEAD. Query wins; invalid values fall back.
+RESOLVE_SORT = r'''
+function resolveSort(search, stored) {
+  var m = String(search).match(/[?&]sort=(old|new|long|short)(?:&|$)/);
+  var s = m ? m[1] : (stored || "old");
+  if (s !== "old" && s !== "new" && s !== "long" && s !== "short") s = "old";
+  return s;
+}
+const cases = JSON.parse(process.argv[1]);
+console.log(JSON.stringify(cases.map((c) => resolveSort(c[0], c[1]))));
+'''
+
+
 class HomeDefaultsTests(unittest.TestCase):
     def setUp(self):
         self.soup = BeautifulSoup((ROOT / 'index.html').read_text(encoding='utf-8'), 'html.parser')
@@ -167,6 +180,52 @@ class HomeDefaultsTests(unittest.TestCase):
         css = (ROOT / 'styles.css').read_text(encoding='utf-8')
         self.assertIn('html:not([data-home-view="tldr"]) .home-tldr { display: none; }', css)
         self.assertIn('html[data-home-view="tldr"] .post-list', css)
+
+    def test_sort_script_persists_like_view(self):
+        # early head script reads home-sort; the blocking script after the list
+        # applies it before first paint, so the order does not flash.
+        self.assertIn('localStorage.getItem("home-sort")||"old"', self.html)
+        self.assertIn('setAttribute("data-home-sort",s)', self.html)
+        self.assertRegex(self.html, r'sort=\(old\|new\|long\|short\)')
+        self.assertIn("localStorage.setItem('home-sort', k)", (ROOT / 'nav.js').read_text())
+        # applied next to the list, not only in deferred nav.js
+        after_list = self.html.split('<ul class="post-list">', 1)[1].split('<!-- posts:end -->', 1)[0]
+        self.assertIn('data-home-sort', after_list)
+        self.assertIn('list.appendChild(li)', after_list)
+
+    def test_sort_resolution(self):
+        if not NODE:
+            self.skipTest('node is not installed')
+        cases = [
+            ['', ''],              # first visit
+            ['', None],
+            ['', 'old'],           # saved first-to-last
+            ['', 'new'],           # saved last-to-first
+            ['', 'long'],
+            ['', 'short'],
+            ['?sort=new', 'old'],  # query wins
+            ['?sort=old', 'new'],
+            ['?sort=long', 'short'],
+            ['?sort=short', 'long'],
+            ['?view=tldr&sort=new', 'old'],
+            ['?sort=new&view=list', 'grid'],
+            ['?sort=new&ref=1', 'old'],
+            ['?sort=other', ''],       # ignored, first visit
+            ['?sort=other', 'new'],    # ignored, saved new
+            ['?sort=other', 'long'],
+            ['', 'weird'],             # unknown stored value -> default old
+        ]
+        payload = [[s, ('' if st is None else st)] for s, st in cases]
+        r = subprocess.run([NODE, '-e', RESOLVE_SORT, json.dumps(payload)],
+                           capture_output=True, text=True, timeout=20)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout.strip()), [
+            'old', 'old', 'old', 'new', 'long', 'short',
+            'new', 'old', 'long', 'short',
+            'new', 'new', 'new',
+            'old', 'new', 'long', 'old',
+        ])
+
 
 
 if __name__ == '__main__':
