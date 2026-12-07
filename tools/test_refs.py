@@ -191,6 +191,55 @@ class Day22PublishTests(unittest.TestCase):
         self.assertTrue(all(h > 200 for _, h in pts), 'reserved height should match a long note tweet')
 
 
+class Day23PublishTests(unittest.TestCase):
+    def setUp(self):
+        self.page = ROOT / '23-classical-mind-uploading-is-an-existential-risk-to-humanity' / 'index.html'
+        self.soup = BeautifulSoup(self.page.read_text(), 'html.parser')
+
+    def test_day_23_is_no_longer_a_stub(self):
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())['23-classical-mind-uploading-is-an-existential-risk-to-humanity']
+        self.assertNotIn('part', meta)
+        self.assertNotIn('continued', meta)
+        self.assertNotIn('x_pending', meta)
+        self.assertEqual(meta.get('x'), '2129819585700647238')
+        self.assertIsNone(self.soup.select_one('.post-part'))
+        self.assertIsNone(self.soup.select_one('.part-note'))
+        img = self.soup.select_one('figure.post-media img')
+        self.assertIsNotNone(img)
+        self.assertIn('timescale-mismatch', img.get('src', ''))
+
+    def test_day_23_essay_draft_uses_a_short_label(self):
+        href = 'https://x.com/danburonline/status/2103997825839235148'
+        found = [a for a in body_links(self.soup) if a.get('href') == href]
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0].get_text('', strip=True), '[Sep 2026]')
+        self.assertIn('ref', found[0].get('class') or [])
+        self.assertNotIn('prose', found[0].get('class') or [])
+
+    def test_day_23_body_links_are_first_mention_only(self):
+        hrefs = [a['href'] for a in body_links(self.soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        self.assertLessEqual(len(hrefs), 10)
+        self.assertIn('/17-synconetics-programme/', hrefs)
+        self.assertIn('/glossary/#existential-gambling', hrefs)
+        self.assertIn('/22-it-would-say-that-wouldnt-it/', hrefs)
+
+    def test_day_23_embed_has_measured_height(self):
+        wrap = self.soup.select_one('.tweet-embed')
+        self.assertIsNotNone(wrap)
+        dh = wrap.get('data-h') or ''
+        self.assertTrue(dh, 'day 23 tweet-embed needs a measured data-h series')
+        pts = []
+        for part in dh.split(','):
+            w, h = part.split(':')
+            pts.append((int(w), float(h)))
+        self.assertGreaterEqual(len(pts), 2)
+        widths = [w for w, _ in pts]
+        self.assertIn(276, widths)
+        self.assertIn(550, widths)
+        self.assertTrue(all(h > 200 for _, h in pts), 'reserved height should match a long note tweet')
+
+
 
 if __name__ == '__main__':
     unittest.main()
