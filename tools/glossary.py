@@ -40,7 +40,7 @@ TERMS = [
             'and is distinguished from classical mind uploading, which treats a copy as survival.'
         ),
         short='The mission: biological and engineered parts carrying one and the same process, with gradual replacement instead of copying.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader'],
     ),
     dict(
         slug='classical-mind-uploading',
@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -113,7 +113,7 @@ TERMS = [
             'uploading.'
         ),
         short='Swapping the brain\'s substrate out piece by piece without destroying the processes it carries.',
-        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '25-operational-consciousness-mechanics'],
+        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '25-operational-consciousness-mechanics', '26-the-bootloader'],
     ),
     dict(
         slug='mechanistic-gradual-brain-replacement',
@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader'],
     ),
     dict(
         slug='deprivation-view',
@@ -553,7 +553,7 @@ TERMS = [
             'are, or about where you end up. That the world-line really goes on through such changes is a hypothesis.'
         ),
         short='The world-line never breaks, and nothing is traded against it, enhancement included; at every step it has to be still you.',
-        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death'],
+        sources=['5-transcending-biology', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader'],
     ),
     dict(
         slug='substrate-independence',

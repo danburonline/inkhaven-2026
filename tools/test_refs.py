@@ -296,6 +296,39 @@ class Day24PublishTests(unittest.TestCase):
         css = (ROOT / 'styles.css').read_text(encoding='utf-8')
         self.assertIn('article p:has(+ .part-note)', css)
 
+    def test_day_26_is_a_coming_soon_stub(self):
+        slug = '26-the-bootloader'
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta[slug]
+        self.assertEqual(m.get('part'), 'Part 1')
+        self.assertTrue(m.get('x_pending'))
+        self.assertEqual(m.get('continued'),
+                         'The visualisation and the rest of this meditation will be posted soon.')
+        self.assertNotIn('x', m)
+        page = ROOT / slug / 'index.html'
+        soup = BeautifulSoup(page.read_text(), 'html.parser')
+        self.assertEqual(soup.select_one('header.post-header .post-part').get_text(strip=True), 'Part 1')
+        note = soup.select_one('article .part-note')
+        self.assertIsNotNone(note)
+        self.assertEqual(note.get_text(strip=True), m['continued'])
+        self.assertIsNone(soup.select_one('a.x-callout'))
+        self.assertIsNone(soup.select_one('.tweet-embed'))
+        self.assertEqual(soup.select_one('time.post-date')['datetime'], '2026-12-07')
+        hrefs = [a['href'] for a in body_links(soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        self.assertLess(len(hrefs), 10)
+        for href in (
+            '/17-synconetics-programme/',
+            '/13-brain-centredness/',
+            'https://x.com/eightsixscience',
+            '/glossary/#world-line-fidelity',
+            '/18-process-world-line/',
+            '/3-solving-death/',
+            '/20-insane-maniacal-sense-of-urgency-to-solve-death/',
+            '/11-morphological-independence/',
+        ):
+            self.assertIn(href, hrefs)
+
     def test_day_24_x_refs_use_short_labels(self):
         expected = {
             'https://x.com/danburonline/status/2100608380771381677': '[Sep 2026]',
