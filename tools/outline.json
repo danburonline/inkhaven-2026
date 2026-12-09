@@ -1361,5 +1361,19 @@
   "label": "Which C",
   "starts": "So that's pretty much it for this item"
  }
+],
+ "27-isolated-from-what": [
+ {
+  "label": "The name",
+  "starts": "Today's item in the Ontology"
+ },
+ {
+  "label": "The natural-kind state",
+  "starts": "Philosophically I start"
+ },
+ {
+  "label": "Word by word",
+  "starts": "How I'd say the next part quickly"
+ }
 ]
 }

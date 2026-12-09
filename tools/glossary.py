@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader', '27-isolated-from-what'],
     ),
     dict(
         slug='deprivation-view',
@@ -1144,7 +1144,7 @@ TERMS = [
             'if the notebook counts, then so does a phone or a spouse, and the definition of a mind becomes blurry.'
         ),
         short='Clark and Chalmers: Otto\'s notebook as part of his mind; in 13/30 a sign that the word "mind" gets blurry.',
-        sources=['13-brain-centredness'],
+        sources=['13-brain-centredness', '27-isolated-from-what'],
     ),
     dict(
         slug='islands-of-awareness',

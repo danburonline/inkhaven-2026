@@ -173,7 +173,7 @@ class HomeDefaultsTests(unittest.TestCase):
             self.assertNotIn('Part 1', card.get_text())
             # every published day, including a coming-soon stub, still has a card
         stub_ns = {int(li['data-n']) for li in items}
-        for n in (22, 23, 24, 25, 26):
+        for n in (22, 23, 24, 25, 26, 27):
             self.assertIn(n, stub_ns)
 
     def test_tldr_is_hidden_outside_tldr_view(self):

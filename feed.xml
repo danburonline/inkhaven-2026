@@ -5,8 +5,27 @@
     <link>https://consciousness.ink/</link>
     <description>Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 -0800</lastBuildDate>
     <atom:link href="https://consciousness.ink/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>27/30 Isolated from What? · Meditations on Synthetic Consciousness</title>
+      <link>https://consciousness.ink/27-isolated-from-what/</link>
+      <guid isPermaLink="true">https://consciousness.ink/27-isolated-from-what/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0800</pubDate>
+      <dc:creator>Daniel Burger</dc:creator>
+      <category>functional brain isolation</category>
+      <category>extended mind</category>
+      <description>Day 27 of 30: Isolated from What? Functional brain isolation, a name not settled yet. The brain is already isolated from the body; functional isolation changes who supplies the life support and how long the channels are.</description>
+      <content:encoded><![CDATA[<p>Today's item in the Ontology was originally called functional whole brain extraction, but nowadays I just call it functional brain isolation. I'm still not settled on this name completely, but so far, if you look at the history of this line of work, isolation is usually the right word, especially when it's about the brain and not the entire CNS (Bremer's "encéphale isolé" from the 1930s was literally a brain cut off from its spinal cord, although in his preparations the body stayed the life support, so it's the same word for a different isolation). Extraction also only names one act, the taking out, and what I care about is the state that a brain is in before, during and after that.</p>
+<p>Philosophically I start from the state that all of us are in right now, the natural-kind state so to speak. Your brain is already isolated from the rest of your body to a surprising degree =&gt; it sits in bone, behind the meninges, in its own fluid and behind the blood-brain barrier, and what connects it to the body are, more or less, nerves and blood. It's perfused via blood and kept alive with our biological, natural-kind life support system, which is the body (see <a class="int" href="https://consciousness.ink/26-the-bootloader/">day twenty-six</a> of the Meditations), and the behaviour is acted upon onto the body from the brain, at the same location. With functional isolation, as far as I can see, only two things about this change: (1) who supplies the life support, so a machine or something biohybrid instead of the organism, and (2) how long the channels are, bc the body that the brain senses and acts through can then be somewhere else! That's the garden from <a class="int" href="https://consciousness.ink/7-augmented-cognition/">day seven</a> btw (<a class="ref" href="https://x.com/danburonline/status/2082061666993238220">[Jul 2026]</a>).</p>
+<p>How I'd say the next part quickly: the point being is that you're immobile, dislocated from the body you're embodied in, and then remotely controlling it, so the mind expands over distances, esp. if the extended mind hypothesis is true. Tbh, every part of that sentence is a bit sloppy, so let me be more careful for once (and nothing about the scene is new btw; Dennett had exactly this in "Where Am I?" back in 1978 =&gt; brain in a vat in Houston, body walking around somewhere else, and him wondering where he is. Putnam's vat is three years younger, see <a class="int" href="https://consciousness.ink/6-substrate-independence/">day six</a> of my Meditations). Word by word then:</p>
+<ul class="en-list">
+<li>– "Dislocated". This is true from the outside, and actually only from there. As from the inside, "here" is wherever the lived body perceives and moves, which Husserl calls the "zero-point of orientation". My own take on that, "Leib vs Körper", is in a post from April: <a class="ref" href="https://x.com/danburonline/status/2045374753444188486">[Apr 2026]</a>. Nobody walks around saying "I'm steering my hand from inside my skull", however, that's literally our situation today lol</li>
+<li>– "Remotely controlling". This sounds a lot like a pilot, but there is no pilot! What there is are channels, the brain acts on a body through them (right now, while you're reading this, it does exactly that) and within the isolation procedure those channels get longer. That's basically all</li>
+<li>– "The mind expands over distances". Hmm. I can only say this if Clark and Chalmers are right with their extended mind hypothesis (Otto and his notebook, <a class="int" href="https://consciousness.ink/13-brain-centredness/">day thirteen</a> of my Meditations), and even then it's about tools becoming a part of the mind, where distance plays no role whatsoever. If they're right, the distant body counts at least as much as Otto's notebook does. I don't need them to be right tho, as nothing below hangs on it</li>
+</ul>
+<p class="part-note">The visualisation and the rest of this meditation will be posted soon.</p>]]></content:encoded>
+    </item>
     <item>
       <title>26/30 The Bootloader · Meditations on Synthetic Consciousness</title>
       <link>https://consciousness.ink/26-the-bootloader/</link>

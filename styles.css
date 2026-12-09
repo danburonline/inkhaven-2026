@@ -2015,7 +2015,8 @@ html[data-home-view="tldr"] .home-tldr:hover {
 
 /* A meditation published in parts: the text fades out over its last lines and
    a quiet note says the rest follows (tools/meta.json "continued"). */
-article p:has(+ .part-note) {
+article p:has(+ .part-note),
+article ul.en-list:has(+ .part-note) {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5.2em), rgba(0, 0, 0, 0.14) 100%);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 5.2em), rgba(0, 0, 0, 0.14) 100%);
 }

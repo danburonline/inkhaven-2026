@@ -92,7 +92,7 @@ Taking a living brain out of its body and keeping it alive outside of it for as 
 
 Also: functionally isolated brain, brain isolation
 
-Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/)
+Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/), [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/)
 
 ## Deprivation view of death
 
@@ -544,7 +544,7 @@ Andy Clark and David Chalmers's hypothesis that a mind can reach beyond the skul
 
 Also: extended mind hypothesis
 
-Discussed in: [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/)
+Discussed in: [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/)
 
 ## Islands of awareness
 

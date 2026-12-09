@@ -329,6 +329,40 @@ class Day24PublishTests(unittest.TestCase):
         ):
             self.assertIn(href, hrefs)
 
+    def test_day_27_is_a_coming_soon_stub(self):
+        slug = '27-isolated-from-what'
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta[slug]
+        self.assertEqual(m.get('part'), 'Part 1')
+        self.assertTrue(m.get('x_pending'))
+        self.assertEqual(m.get('continued'),
+                         'The visualisation and the rest of this meditation will be posted soon.')
+        self.assertNotIn('x', m)
+        page = ROOT / slug / 'index.html'
+        soup = BeautifulSoup(page.read_text(), 'html.parser')
+        self.assertEqual(soup.select_one('header.post-header .post-part').get_text(strip=True), 'Part 1')
+        note = soup.select_one('article .part-note')
+        self.assertIsNotNone(note)
+        self.assertEqual(note.get_text(strip=True), m['continued'])
+        self.assertIsNone(soup.select_one('a.x-callout'))
+        self.assertIsNone(soup.select_one('.tweet-embed'))
+        self.assertEqual(soup.select_one('time.post-date')['datetime'], '2026-12-08')
+        self.assertIsNotNone(soup.select_one('article ul.en-list'))
+        hrefs = [a['href'] for a in body_links(soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        self.assertLess(len(hrefs), 10)
+        for href in (
+            '/26-the-bootloader/',
+            '/7-augmented-cognition/',
+            '/6-substrate-independence/',
+            '/13-brain-centredness/',
+            'https://x.com/danburonline/status/2082061666993238220',
+            'https://x.com/danburonline/status/2045374753444188486',
+        ):
+            self.assertIn(href, hrefs)
+        # no glossary link on the unsettled name
+        self.assertFalse(any('functional-brain-isolation' in h for h in hrefs))
+
     def test_day_24_x_refs_use_short_labels(self):
         expected = {
             'https://x.com/danburonline/status/2100608380771381677': '[Sep 2026]',
