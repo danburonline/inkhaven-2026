@@ -363,6 +363,39 @@ class Day24PublishTests(unittest.TestCase):
         # no glossary link on the unsettled name
         self.assertFalse(any('functional-brain-isolation' in h for h in hrefs))
 
+    def test_day_28_is_a_coming_soon_stub(self):
+        slug = '28-reorganisation-on-purpose'
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta[slug]
+        self.assertEqual(m.get('part'), 'Part 1')
+        self.assertTrue(m.get('x_pending'))
+        self.assertEqual(m.get('continued'),
+                         'The visualisation and the rest of this meditation will be posted soon.')
+        self.assertNotIn('x', m)
+        page = ROOT / slug / 'index.html'
+        soup = BeautifulSoup(page.read_text(), 'html.parser')
+        self.assertEqual(soup.select_one('header.post-header .post-part').get_text(strip=True), 'Part 1')
+        note = soup.select_one('article .part-note')
+        self.assertIsNotNone(note)
+        self.assertEqual(note.get_text(strip=True), m['continued'])
+        self.assertIsNone(soup.select_one('a.x-callout'))
+        self.assertIsNone(soup.select_one('.tweet-embed'))
+        self.assertEqual(soup.select_one('time.post-date')['datetime'], '2026-12-09')
+        self.assertIsNotNone(soup.select_one('article ul.en-list'))
+        hrefs = [a['href'] for a in body_links(soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        self.assertLess(len(hrefs), 10)
+        for href in (
+            '/11-morphological-independence/',
+            '/26-the-bootloader/',
+            'https://doi.org/10.1093/bjps/axs011',
+            '/9-multiple-realisability/',
+            'https://www.nature.com/articles/nature20113',
+            '/25-operational-consciousness-mechanics/',
+            '/19-abracadabra-is-not-a-brain-mechanism/',
+        ):
+            self.assertIn(href, hrefs)
+
     def test_day_24_x_refs_use_short_labels(self):
         expected = {
             'https://x.com/danburonline/status/2100608380771381677': '[Sep 2026]',

@@ -14,7 +14,7 @@ The mission of this series and the route to synthetic consciousness. Rather than
 
 Also: HMU
 
-Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [1/30 Causa Finalis](https://consciousness.ink/1-causa-finalis/), [2/30 What Could Be Hybrid about Mind Uploading?](https://consciousness.ink/2-hybrid-mind-uploading/), [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [4/30 Measurements, Models and Theories](https://consciousness.ink/4-measurements-models-theories/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [7/30 Augmented Cognition Needs a Baseline First](https://consciousness.ink/7-augmented-cognition/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [14/30 My Electrode Is a Functionalist](https://consciousness.ink/14-methodological-physicalism/), [16/30 Physical Intrinsicality and the Measurement Problem of the Brain](https://consciousness.ink/16-scale-separation/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [18/30 The Process World-Line](https://consciousness.ink/18-process-world-line/), [19/30 Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/), [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/), [25/30 Operationalising Consciousness in a Mechanical Framework](https://consciousness.ink/25-operational-consciousness-mechanics/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/)
+Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [1/30 Causa Finalis](https://consciousness.ink/1-causa-finalis/), [2/30 What Could Be Hybrid about Mind Uploading?](https://consciousness.ink/2-hybrid-mind-uploading/), [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [4/30 Measurements, Models and Theories](https://consciousness.ink/4-measurements-models-theories/), [5/30 Transcending Biology, but not Physics](https://consciousness.ink/5-transcending-biology/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [7/30 Augmented Cognition Needs a Baseline First](https://consciousness.ink/7-augmented-cognition/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [14/30 My Electrode Is a Functionalist](https://consciousness.ink/14-methodological-physicalism/), [16/30 Physical Intrinsicality and the Measurement Problem of the Brain](https://consciousness.ink/16-scale-separation/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [18/30 The Process World-Line](https://consciousness.ink/18-process-world-line/), [19/30 Abracadabra Is Not a Brain Mechanism](https://consciousness.ink/19-abracadabra-is-not-a-brain-mechanism/), [21/30 Assisted Suicide with Extra Steps](https://consciousness.ink/21-assisted-suicide-with-extra-steps/), [25/30 Operationalising Consciousness in a Mechanical Framework](https://consciousness.ink/25-operational-consciousness-mechanics/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/), [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/)
 
 ## Classical mind uploading (CMU)
 
@@ -76,7 +76,7 @@ Barrett's (2013) principle, cited in 0/30 together with the serial lesion effect
 
 Also: gradual reorganization principle, GRP
 
-Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/)
+Discussed in: [0/30 The Start](https://consciousness.ink/0-the-start/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [8/30 Who Says Individuality Will Stay Forever?](https://consciousness.ink/8-collective-mind/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/)
 
 ## Solving death
 
@@ -92,7 +92,7 @@ Taking a living brain out of its body and keeping it alive outside of it for as 
 
 Also: functionally isolated brain, brain isolation
 
-Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/), [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/)
+Discussed in: [3/30 Solving Death](https://consciousness.ink/3-solving-death/), [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [13/30 Are You Just Your Brain?](https://consciousness.ink/13-brain-centredness/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [20/30 Insane, Maniacal Sense of Urgency to Solve Death](https://consciousness.ink/20-insane-maniacal-sense-of-urgency-to-solve-death/), [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/), [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/), [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/)
 
 ## Deprivation view of death
 
@@ -298,7 +298,7 @@ Putnam's argument in "Psychological Predicates" (1967): pain cannot be one parti
 
 Also: multiple realizability, weak multiple realisability
 
-Discussed in: [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [10/30 I Care Deeply about the Continuity of the Human Brain](https://consciousness.ink/10-continuer-migration/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [14/30 My Electrode Is a Functionalist](https://consciousness.ink/14-methodological-physicalism/), [15/30 No Bird Ever Broke the Sound Barrier](https://consciousness.ink/15-non-organicism/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/)
+Discussed in: [6/30 Computational Vs. Physical Substrate Independence](https://consciousness.ink/6-substrate-independence/), [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [10/30 I Care Deeply about the Continuity of the Human Brain](https://consciousness.ink/10-continuer-migration/), [11/30 Does My NCC Look Big in This Substrate?](https://consciousness.ink/11-morphological-independence/), [14/30 My Electrode Is a Functionalist](https://consciousness.ink/14-methodological-physicalism/), [15/30 No Bird Ever Broke the Sound Barrier](https://consciousness.ink/15-non-organicism/), [17/30 The Synconetics Programme](https://consciousness.ink/17-synconetics-programme/), [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/)
 
 ## Medium independence
 
@@ -398,7 +398,7 @@ The strong form of the Ontology's first requirement (9/30). Weak multiple realis
 
 Also: de novo tissue
 
-Discussed in: [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/)
+Discussed in: [9/30 Weak and Strong Multiple Realisability](https://consciousness.ink/9-multiple-realisability/), [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/)
 
 ## Operational and axiomatic requirements
 

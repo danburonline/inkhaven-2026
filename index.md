@@ -2,7 +2,7 @@
 
 > Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.
 
-Published so far: 28 meditations (days 0 to 27), 53,211 words in total.
+Published so far: 29 meditations (days 0 to 28), 53,866 words in total.
 
 By [Daniel Burger](https://danielburger.online/). Thirty days of writing for [Inkhaven](https://inkhaven.blog), 11 November to 10 December 2026.
 
@@ -40,6 +40,7 @@ They are working notes, not papers: messy, unfinished, sometimes wrong, and some
 - [25/30 Operationalising Consciousness in a Mechanical Framework](https://consciousness.ink/25-operational-consciousness-mechanics/) (6 December 2026, 574 words): Day 25 of 30: Operational Consciousness Mechanics, the Ontology's only framework so far. Operationalising consciousness in a mechanical way, starting from the process world-line as an abstract mathematical object.
 - [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/) (7 December 2026, 558 words): Day 26 of 30: The Bootloader. Progressive Extracorporeal Cognitive Preservation (pECP), one of the approaches in the Ontology, progressively isolates the brain so it can later be gradually replaced.
 - [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/) (8 December 2026, 593 words): Day 27 of 30: Isolated from What? Functional brain isolation, a name not settled yet. The brain is already isolated from the body; functional isolation changes who supplies the life support and how long the channels are.
+- [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/) (9 December 2026, 655 words): Day 28 of 30: Reorganisation on Purpose. Gradual biohybrid brain replacement: do on purpose what a slowly growing lesion does by accident, so the brain can reorganise into new living tissue.
 
 ## Glossary
 

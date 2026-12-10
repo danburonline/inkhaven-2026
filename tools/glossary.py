@@ -40,7 +40,7 @@ TERMS = [
             'and is distinguished from classical mind uploading, which treats a copy as survival.'
         ),
         short='The mission: biological and engineered parts carrying one and the same process, with gradual replacement instead of copying.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader', '28-reorganisation-on-purpose'],
     ),
     dict(
         slug='classical-mind-uploading',
@@ -156,7 +156,7 @@ TERMS = [
             'different substrate taking over, which is still open.'
         ),
         short='Barrett (2013): a different piece of brain can take over a function; it does not show that a different substrate can.',
-        sources=['0-the-start', '9-multiple-realisability'],
+        sources=['0-the-start', '9-multiple-realisability', '28-reorganisation-on-purpose'],
     ),
     dict(
         slug='solving-death',
@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader', '27-isolated-from-what'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader', '27-isolated-from-what', '28-reorganisation-on-purpose'],
     ),
     dict(
         slug='deprivation-view',
@@ -618,7 +618,7 @@ TERMS = [
             'realisability) it is evidenced; whether a different kind of substrate can take over is still open.'
         ),
         short='Many kinds of matter can realise the same mental state; evidenced bio-to-bio, open for a different kind of substrate.',
-        sources=['6-substrate-independence', '9-multiple-realisability', '14-methodological-physicalism', '15-non-organicism'],
+        sources=['6-substrate-independence', '9-multiple-realisability', '14-methodological-physicalism', '15-non-organicism', '28-reorganisation-on-purpose'],
     ),
     dict(
         slug='medium-independence',
@@ -842,7 +842,7 @@ TERMS = [
             'same functions. If only living de novo tissue can, hybrid mind uploading has to go towards extreme biology.'
         ),
         short='De novo tissue, never part of that brain and maybe not biological, can store and implement the same functions.',
-        sources=['9-multiple-realisability'],
+        sources=['9-multiple-realisability', '28-reorganisation-on-purpose'],
     ),
     dict(
         slug='operational-and-axiomatic-requirements',
