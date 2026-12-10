@@ -2,7 +2,7 @@
 
 > Daniel Burger's 30 meditations on synthetic consciousness and hybrid mind uploading, in Descartes' sense: one item of my ontology a day, not settled claims.
 
-Published so far: 29 meditations (days 0 to 28), 53,866 words in total.
+Published so far: 30 meditations (days 0 to 29), 54,592 words in total.
 
 By [Daniel Burger](https://danielburger.online/). Thirty days of writing for [Inkhaven](https://inkhaven.blog), 11 November to 10 December 2026.
 
@@ -41,6 +41,7 @@ They are working notes, not papers: messy, unfinished, sometimes wrong, and some
 - [26/30 The Bootloader](https://consciousness.ink/26-the-bootloader/) (7 December 2026, 558 words): Day 26 of 30: The Bootloader. Progressive Extracorporeal Cognitive Preservation (pECP), one of the approaches in the Ontology, progressively isolates the brain so it can later be gradually replaced.
 - [27/30 Isolated from What?](https://consciousness.ink/27-isolated-from-what/) (8 December 2026, 593 words): Day 27 of 30: Isolated from What? Functional brain isolation, a name not settled yet. The brain is already isolated from the body; functional isolation changes who supplies the life support and how long the channels are.
 - [28/30 Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/) (9 December 2026, 655 words): Day 28 of 30: Reorganisation on Purpose. Gradual biohybrid brain replacement: do on purpose what a slowly growing lesion does by accident, so the brain can reorganise into new living tissue.
+- [29/30 A WBE Person, but Not via Simulations](https://consciousness.ink/29-a-wbe-person-but-not-via-simulations/) (10 December 2026, 726 words): Day 29 of 30: A WBE Person, but Not via Simulations. Whole brain emulation via hardware, a non-self-standing thing that integrates with the brain as part of the pECP process.
 
 ## Glossary
 

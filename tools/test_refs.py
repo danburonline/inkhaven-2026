@@ -396,6 +396,43 @@ class Day24PublishTests(unittest.TestCase):
         ):
             self.assertIn(href, hrefs)
 
+    def test_day_29_is_a_coming_soon_stub(self):
+        slug = '29-a-wbe-person-but-not-via-simulations'
+        meta = json.loads((ROOT / 'tools/meta.json').read_text())
+        m = meta[slug]
+        self.assertEqual(m.get('part'), 'Part 1')
+        self.assertTrue(m.get('x_pending'))
+        self.assertEqual(m.get('continued'),
+                         'The visualisation and the rest of this meditation will be posted soon.')
+        self.assertNotIn('x', m)
+        page = ROOT / slug / 'index.html'
+        soup = BeautifulSoup(page.read_text(), 'html.parser')
+        self.assertEqual(soup.select_one('header.post-header .post-part').get_text(strip=True), 'Part 1')
+        note = soup.select_one('article .part-note')
+        self.assertIsNotNone(note)
+        self.assertEqual(note.get_text(strip=True), m['continued'])
+        self.assertIsNone(soup.select_one('a.x-callout'))
+        self.assertIsNone(soup.select_one('.tweet-embed'))
+        self.assertEqual(soup.select_one('time.post-date')['datetime'], '2026-12-10')
+        hrefs = [a['href'] for a in body_links(soup)]
+        self.assertEqual(hrefs, list(dict.fromkeys(hrefs)), 'no repeated targets')
+        for href in (
+            '/2-hybrid-mind-uploading/',
+            '/6-substrate-independence/',
+            '/12-distributed-unification/',
+            '/4-measurements-models-theories/',
+            '/7-augmented-cognition/',
+            '/18-process-world-line/',
+            '/11-morphological-independence/',
+            '/28-reorganisation-on-purpose/',
+            'https://x.com/danburonline/status/1939742893691781259',
+            'https://x.com/danburonline/status/2045451947109478566',
+            'https://x.com/danburonline/status/2104351025863840183',
+            'https://x.com/danburonline/status/1939759548446695785',
+            'https://doi.org/10.1016/j.isci.2019.07.046',
+        ):
+            self.assertIn(href, hrefs)
+
     def test_day_24_x_refs_use_short_labels(self):
         expected = {
             'https://x.com/danburonline/status/2100608380771381677': '[Sep 2026]',

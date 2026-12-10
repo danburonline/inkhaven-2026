@@ -1401,5 +1401,35 @@
   "label": "A case of a memory",
   "starts": "To conclude for today"
  }
+],
+ "29-a-wbe-person-but-not-via-simulations": [
+ {
+  "label": "The item in one sentence",
+  "starts": "Today's item in the Ontology"
+ },
+ {
+  "label": "A WBE person, not via simulations",
+  "starts": "Yes, I know."
+ },
+ {
+  "label": "Hardware, not calculation",
+  "starts": "The proposition is fairly simple"
+ },
+ {
+  "label": "Non-self-standing",
+  "starts": "Now to the non-self-standing part"
+ },
+ {
+  "label": "Part of the pECP process",
+  "starts": "Why as part of the pECP process?"
+ },
+ {
+  "label": "A material that isn't alive",
+  "starts": "Does it work with a material"
+ },
+ {
+  "label": "Feedback",
+  "starts": "To conclude for today"
+ }
 ]
 }

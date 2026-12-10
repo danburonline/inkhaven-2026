@@ -55,7 +55,7 @@ TERMS = [
             'a separate instance reconstructed this way as the survival of the original consciousness.'
         ),
         short='Scan, store and simulate a brain on a computer; the series does not treat the resulting copy as survival.',
-        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity'],
+        sources=['1-causa-finalis', '2-hybrid-mind-uploading', '17-synconetics-programme', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='mind-uploading',
@@ -83,7 +83,7 @@ TERMS = [
             'called classical mind uploading.'
         ),
         short='The academic name for the scan-and-simulate approach; the series files it under classical mind uploading.',
-        sources=['2-hybrid-mind-uploading'],
+        sources=['2-hybrid-mind-uploading', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='process-world-line',
@@ -98,7 +98,7 @@ TERMS = [
             'series, death is the irreversible end of the process world-line.'
         ),
         short='The 4D trajectory of the physical processes that constitute a brain; its irreversible end is death.',
-        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader'],
+        sources=['0-the-start', '1-causa-finalis', '2-hybrid-mind-uploading', '3-solving-death', '5-transcending-biology', '8-collective-mind', '12-distributed-unification', '17-synconetics-programme', '18-process-world-line', '19-abracadabra-is-not-a-brain-mechanism', '21-assisted-suicide-with-extra-steps', '25-operational-consciousness-mechanics', '26-the-bootloader', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='gradual-brain-replacement',
@@ -113,7 +113,7 @@ TERMS = [
             'uploading.'
         ),
         short='Swapping the brain\'s substrate out piece by piece without destroying the processes it carries.',
-        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '25-operational-consciousness-mechanics', '26-the-bootloader'],
+        sources=['0-the-start', '12-distributed-unification', '21-assisted-suicide-with-extra-steps', '23-classical-mind-uploading-is-an-existential-risk-to-humanity', '25-operational-consciousness-mechanics', '26-the-bootloader', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='mechanistic-gradual-brain-replacement',
@@ -128,7 +128,7 @@ TERMS = [
             'work. 3/30 says whether a world-line truly went on via a replacement has to be shown physically.'
         ),
         short='The core of hybrid mind uploading; whether a different substrate can take over, and whether a world-line went on via replacement, still has to be shown.',
-        sources=['0-the-start', '3-solving-death', '11-morphological-independence', '14-methodological-physicalism'],
+        sources=['0-the-start', '3-solving-death', '11-morphological-independence', '14-methodological-physicalism', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='serial-lesion-effect',
@@ -187,7 +187,7 @@ TERMS = [
             'humans. In this series it is step zero on the route to solving death, before gradual replacement.'
         ),
         short='Keeping a living brain alive outside its body for as long as possible; step zero towards solving death.',
-        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader', '27-isolated-from-what', '28-reorganisation-on-purpose'],
+        sources=['3-solving-death', '11-morphological-independence', '13-brain-centredness', '17-synconetics-programme', '20-insane-maniacal-sense-of-urgency-to-solve-death', '26-the-bootloader', '27-isolated-from-what', '28-reorganisation-on-purpose', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='deprivation-view',
@@ -387,7 +387,7 @@ TERMS = [
             'a good model of consciousness here as useful enough to say that we understand consciousness.'
         ),
         short='In hybrid mind uploading, the counterpart to the slot that whole brain emulation has in classical mind uploading.',
-        sources=['4-measurements-models-theories'],
+        sources=['4-measurements-models-theories', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='sidestepping',
@@ -570,7 +570,7 @@ TERMS = [
             're-creation of the brain\'s constraints in another material, which it calls physical substrate independence.'
         ),
         short='The first outcome of the Ontology: mind no longer tied to biological substrate, read as re-creating the brain\'s constraints in another material.',
-        sources=['5-transcending-biology', '6-substrate-independence'],
+        sources=['5-transcending-biology', '6-substrate-independence', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='computational-substrate-independence',
@@ -601,7 +601,7 @@ TERMS = [
             'any material other than living cells can do the job is a question for experiments.'
         ),
         short='A mind depends on what its carrier physically does, so whatever does the same will do; independent of biology, never of physics.',
-        sources=['6-substrate-independence', '22-it-would-say-that-wouldnt-it'],
+        sources=['6-substrate-independence', '22-it-would-say-that-wouldnt-it', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='multiple-realisability',
@@ -1085,7 +1085,7 @@ TERMS = [
             'was taken out.'
         ),
         short='Block\'s nation of radio operators playing neurons; 12/30 separates carrying the signals from doing the sums.',
-        sources=['12-distributed-unification'],
+        sources=['12-distributed-unification', '29-a-wbe-person-but-not-via-simulations'],
     ),
     dict(
         slug='braid',

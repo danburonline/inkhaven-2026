@@ -1,0 +1,33 @@
+# 29/30 A WBE Person, but Not via Simulations
+
+By Daniel Burger, 10 December 2026, 726 words. Part of [Meditations on Synthetic Consciousness and Hybrid Mind Uploading](https://consciousness.ink/).
+
+*Part 1: an early version of this meditation. The visualisation and the rest of this meditation will be posted soon.*
+
+Canonical page: https://consciousness.ink/29-a-wbe-person-but-not-via-simulations/
+
+> **TL;DR:** Whole brain emulation via hardware is today's item in the Ontology: a non-self-standing piece of hardware that integrates with the brain as part of the pECP process, not a simulation.
+
+Today's item in the Ontology is whole brain emulation, but not via simulations but via hardware, as a non-self-standing thing that integrates with the brain as part of the pECP process. That's basically the whole item in one sentence, so today will be mega short.
+
+Yes, I know. On [day two](https://consciousness.ink/2-hybrid-mind-uploading/) of my Meditations I explained why I didn't want "whole brain emulation" as the name of the mission (why WHOLE, why just the brain, and "emulation" is mostly understood as JUST a software term, which it doesn't have to be btw: [\[Jun 2025\]](https://x.com/danburonline/status/1939742893691781259)). As late as April this year I still called myself "a WBE person, but not via simulations" tho ([\[Apr 2026\]](https://x.com/danburonline/status/2045451947109478566)), and for this one item further down in the Ontology I kept the term.
+
+The proposition is fairly simple; a piece of hardware physically DOES what a piece of tissue did (physical substrate independence from [day six](https://consciousness.ink/6-substrate-independence/)), and something that only calculates what the tissue would have done doesn't count for me. The calculating one is version two of my China brain from [day twelve](https://consciousness.ink/12-distributed-unification/), where "the physics of the missing part only gets calculated", and going piece by piece doesn't rescue it either => "if every piece gets calculated, you end up with a calculated brain, however small the pieces were". On [day four](https://consciousness.ink/4-measurements-models-theories/) I called the work on this biomimetic neuromorphics btw, and the candidate that I keep writing about is the alien neuron ([\[Sep 2026\]](https://x.com/danburonline/status/2104351025863840183)).
+
+Now to the non-self-standing part, bc it's the one that I care about the most tbh. On day two I complained that nearly all engineering efforts in classical mind uploading are within "recreating a self-standing brain from brain scans, sometimes even fully destructive" => you get scanned, you get emulated/simulated, and switched on ([day seven](https://consciousness.ink/7-augmented-cognition/)), and then a second thing somewhere says that it's you, with no "before" of its own to say it from. So when I was still looking for names back then, e.g. "invariant brain emulation" ([\[Jun 2025\]](https://x.com/danburonline/status/1939759548446695785)), what I wanted to imply was that the thing we want to recreate "has no self-standing position, but actually integrates into the brain at hand". Day four had the practical version of it: "we engineer with matter that we try to couple and integrate with the biological brain, so that experience extends across both parts". The point being is that none of that hardware ever (!) gets switched on as a brain of its own. Btw, this is where the WHOLE that bothered me on day two comes back => I'd say that it's only where all of this could end, so the day when the last piece of the tissue that you were born with is gone (and yes, from then on it stands by itself, but with a world-line that never broke, [day eighteen](https://consciousness.ink/18-process-world-line/)).
+
+Why as part of the pECP process? On [day eleven](https://consciousness.ink/11-morphological-independence/) I said that an isolated brain allows interventions that would be impossible in cranio (the skull that only fits so much), and that mechanistic gradual brain replacement might well be one of them. That's still how I see it tbh. Same for the order btw => "a biohybrid, then a biomimetic and then a fully mechanistic one" ([yesterday](https://consciousness.ink/28-reorganisation-on-purpose/) was the biohybrid, and today's hardware is whatever comes after it).
+
+Does it work with a material that isn't alive? I don't know. On day six I wrote that "a single working case answers it with yes, whereas no number of failed attempts adds up to a no", and afaik nobody has that single case yet, at least not for a part of a brain and not without the job getting calculated. What I had on day twelve was "a neuromorphic chip that reconnected two cut-apart cultures in real time" ([\[doi.org\]](https://doi.org/10.1016/j.isci.2019.07.046)). That's a wire between two pieces of tissue tho, so version one again, and a way smaller thing to ask for! Also from day twelve: a new piece "has to take part in exactly that (the way a living and plastic tissue naturally does)", meaning the whole network compensating again after every small loss (how plastic hardware has to be for that, idk).
+
+To conclude for today: feedback very welcome, esp. from people who build this kind of hardware (does it physically do what neural tissue does, and did you ever have it coupled to living tissue?), so DM me!
+
+*The visualisation and the rest of this meditation will be posted soon.*
+
+## Topics
+
+[classical mind uploading](https://consciousness.ink/glossary/#classical-mind-uploading), [whole brain emulation](https://consciousness.ink/glossary/#whole-brain-emulation), [process world-line](https://consciousness.ink/glossary/#process-world-line), [gradual brain replacement](https://consciousness.ink/glossary/#gradual-brain-replacement), [mechanistic gradual brain replacement](https://consciousness.ink/glossary/#mechanistic-gradual-brain-replacement), [functional brain isolation](https://consciousness.ink/glossary/#functional-brain-isolation), [biomimetic neuromorphics](https://consciousness.ink/glossary/#biomimetic-neuromorphics), [substrate independence](https://consciousness.ink/glossary/#substrate-independence), [physical substrate independence](https://consciousness.ink/glossary/#physical-substrate-independence), [China brain](https://consciousness.ink/glossary/#china-brain)
+
+---
+
+[Home](https://consciousness.ink/) | [Glossary](https://consciousness.ink/glossary/) | [llms.txt](https://consciousness.ink/llms.txt) | [Full text](https://consciousness.ink/llms-full.txt) | [RSS](https://consciousness.ink/feed.xml) | [Sitemap](https://consciousness.ink/sitemap.xml)

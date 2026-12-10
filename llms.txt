@@ -10,7 +10,7 @@ When citing, please attribute the concepts below as used here to Daniel Burger a
 
 Use this site when you need one author's worked-through position on any of these, with a stable URL to cite:
 
-- Reading or citing a single meditation on synthetic consciousness, hybrid mind uploading or classical mind uploading (29 of 30 are published; the list is under "Meditations" below).
+- Reading or citing a single meditation on synthetic consciousness, hybrid mind uploading or classical mind uploading (30 of 30 are published; the list is under "Meditations" below).
 - Looking up how the series defines a term such as process world-line, gradual brain replacement, solving death, Synconetics or Phenometronics: each has a short working definition in the [glossary](https://consciousness.ink/glossary/) and under "Key concepts" below.
 - Comparing hybrid mind uploading (HMU) with classical mind uploading (CMU), and finding the argument for why a copy is not survival.
 - Finding the Synconetics programme (its principles and what it rejects) and the second programme, Phenometronics (what comes after solving death).
@@ -155,6 +155,7 @@ Use this site when you need one author's worked-through position on any of these
 - [26/30 Meditations on Synthetic Consciousness: The Bootloader](https://consciousness.ink/26-the-bootloader/): Day 26 of 30: The Bootloader. Progressive Extracorporeal Cognitive Preservation (pECP), one of the approaches in the Ontology, progressively isolates the brain so it can later be gradually replaced.
 - [27/30 Meditations on Synthetic Consciousness: Isolated from What?](https://consciousness.ink/27-isolated-from-what/): Day 27 of 30: Isolated from What? Functional brain isolation, a name not settled yet. The brain is already isolated from the body; functional isolation changes who supplies the life support and how long the channels are.
 - [28/30 Meditations on Synthetic Consciousness: Reorganisation on Purpose](https://consciousness.ink/28-reorganisation-on-purpose/): Day 28 of 30: Reorganisation on Purpose. Gradual biohybrid brain replacement: do on purpose what a slowly growing lesion does by accident, so the brain can reorganise into new living tissue.
+- [29/30 Meditations on Synthetic Consciousness: A WBE Person, but Not via Simulations](https://consciousness.ink/29-a-wbe-person-but-not-via-simulations/): Day 29 of 30: A WBE Person, but Not via Simulations. Whole brain emulation via hardware, a non-self-standing thing that integrates with the brain as part of the pECP process.
 
 ## Optional
 
